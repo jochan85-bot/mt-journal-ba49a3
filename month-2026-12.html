@@ -202,20 +202,26 @@ h1 .secw { margin-left:8px; }
   .rt .prl.pl2 .p2 .pos, .rt .prl.pl2 .p2 .neg, .rt .prl.pl2 .p2 .dim { font-size:.78rem; }
 }
 
-/* [JOURNAL-CARD-ENTRYFONT-20261202-R2] 왼쪽 진입 줄 = 항상 두 줄(윗줄 진입일 / 아랫줄 주수 @ 진입가), 크기 = 현재가와 같게, 아랫줄이 안 들어가는 카드만 85% 하한까지 연속 축소. 기본(cqw 미지원) = 85% */
+/* [JOURNAL-CARD-ENTRYFONT-20261202-R3] 왼쪽 진입 줄 = 한 줄(진입일 + 주수 @ 진입가, nowrap), 390px 14px·안 들어가면 12px 하한까지 연속 축소·하한에서도 불가면 넘침 없는 크기. 오른쪽 현재가 15px·괄호 12px */
 .efw { container-type:inline-size; container-name:efw; }
-.l2.pl-in.pl-ef { font-size:.952rem; row-gap:1px; }
-.l2.pl-in.pl-ef .pe { flex:0 0 100%; white-space:nowrap; }
-@media (max-width:520px) { .l2.pl-in.pl-ef { font-size:.85rem; } }
+.l2.pl-in.pl-ef { white-space:nowrap; flex-wrap:nowrap; gap:.3em; font-size:.75rem; }
+.l2.pl-in.pl-ef .pe { flex:0 0 auto; white-space:nowrap; }
+@media (max-width:520px) { .rt .prl.pl2 .px { font-size:.9375rem; } .rt .prl.pl2 .dc { font-size:.75rem; } }
+@media (min-width:521px) { .rt .prl.pl2 .px { font-size:1.05rem; } .rt .prl.pl2 .dc { font-size:.84rem; } }
+/* 아랫줄 맨 앞에 시장 배지가 들어와 생기는 폭 부족을 글자 크기가 아니라 배지 안쪽 여백·간격으로 흡수(글자 크기 현행 유지) */
+@media (max-width:520px) { .l2.pl-l2b.pl-lead { gap:1px; } .l2.pl-l2b.pl-lead .badge { padding:1px 2px; } }
+@media (min-width:521px) { .l2.pl-l2b.pl-lead { gap:3px; } .l2.pl-l2b.pl-lead .badge { padding:2px 4px; } }
 
-@media (max-width:520px){.l2.pl-in.pl-ef[data-ew="55"]{font-size:0.850rem;font-size:clamp(0.850rem,calc(100cqw / 7.219),1rem)}.l2.pl-in.pl-ef[data-ew="59"]{font-size:0.850rem;font-size:clamp(0.850rem,calc(100cqw / 7.744),1rem)}}
-@media (min-width:521px){.l2.pl-in.pl-ef[data-ew="55"]{font-size:0.952rem;font-size:clamp(0.952rem,calc(100cqw / 7.116),1.12rem)}.l2.pl-in.pl-ef[data-ew="59"]{font-size:0.952rem;font-size:clamp(0.952rem,calc(100cqw / 7.633),1.12rem)}}
+@media (max-width:375px){.l2.pl-in.pl-ef[data-ew="88"]{font-size:0.75rem;font-size:min(0.875rem,calc(100cqw / 11.935))}.l2.pl-in.pl-ef[data-ew="92"]{font-size:0.75rem;font-size:min(0.875rem,calc(100cqw / 12.477))}}
+@media (min-width:376px) and (max-width:520px){.l2.pl-in.pl-ef[data-ew="88"]{font-size:0.75rem;font-size:min(0.875rem,calc(100cqw / 11.660))}.l2.pl-in.pl-ef[data-ew="92"]{font-size:0.75rem;font-size:min(0.875rem,calc(100cqw / 12.190))}}
+@media (min-width:521px) and (max-width:800px){.l2.pl-in.pl-ef[data-ew="88"]{font-size:0.84rem;font-size:min(0.98rem,calc(100cqw / 11.660))}.l2.pl-in.pl-ef[data-ew="92"]{font-size:0.84rem;font-size:min(0.98rem,calc(100cqw / 12.190))}}
+@media (min-width:801px){.l2.pl-in.pl-ef[data-ew="88"]{font-size:0.84rem;font-size:min(0.98rem,calc(100cqw / 11.385))}.l2.pl-in.pl-ef[data-ew="92"]{font-size:0.84rem;font-size:min(0.98rem,calc(100cqw / 11.902))}}
 </style></head>
 <body>
 <h1>📓 매매일지 · 2026-12</h1>
 <div class="dim">매수일 기준 월별 기록 · 2026-09-07 이후 정상 거래 · Prototype 제외</div>
 <div class="nav"><a class="nv" href="index.html">보유중</a><a class="nv" href="all.html">전체 거래</a><select class="nvsel on" onchange="if(this.value)location.href=this.value"><option value="">월별 거래 ▾</option><option value="month-2026-12.html" selected>2026.12</option><option value="month-2026-11.html">2026.11</option><option value="month-2026-10.html">2026.10</option><option value="month-2026-09.html">2026.09</option></select><a class="nv" href="rebuy.html">재매수 대상 (0)</a><a class="nv proto" href="prototype.html" style="margin-left:auto">🧪 Prototype</a></div><div class="card perf"><div class="ph">전체 실적<span class="dim"> (계좌 기준 + 일지 집계 · Prototype 제외)</span></div><div class="prow"><span class="pl">보유 11건</span><span class="pl">청산 108건</span><span class="pl">승률 21%</span><span class="pl">평균 -3.55%</span><span class="pl dim" title="청산건 개별 수익률의 자 — 브로커 평단(원장 정정열) 우선, 없으면 전기간 매수 가중평균 [CLEANUP-SETTLE-20260927-B2 #06]">브로커 평단 82 · 전기간 평균 26</span></div><div class="prow"><span class="badge kr">KR</span><span class="tag">계좌</span><span class="pl" title="현금 53,554원 + 평가 0원">총자산 53,554원</span><span class="dim">원금 40,000,000원</span><b class="neg">-99.87%</b></div><div class="prow"><span class="badge us">US</span><span class="tag">계좌</span><span class="pl" title="투입원금 + 기초 잔액 포함 누적 손익 · 장부 기준 12-02 20:30 · 사이징 기준 자산 $41,065.47 (원금 하한 미적용)">순자산 $36,865.83</span><span class="dim">원금 $40,000.00</span><b class="neg">-7.84%</b></div><div class="prow"><span class="badge kr">KR</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-2,121,815원</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 65건">실현(브로커) <span class="neg">-2,646,976원</span></span> <span class="dim">(7건 산출불가)</span><span class="pl">평가 <span class="pos">+0원</span></span><span class="dim" title="투입원금 40,000,000원">원금 대비</span><b class="neg">-5.30%</b></div><div class="prow"><span class="badge us">US</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-$4,784.73</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 111건">실현(브로커) <span class="neg">-$3,783.17</span></span> <span class="dim">(28건 산출불가)</span><span class="pl">평가 <span class="pos">+$2,528.96</span></span><span class="dim" title="투입원금 $40,000.00">원금 대비</span><b class="neg">-5.64%</b></div></div><div class="card perf"><div class="ph">2026-12 실적<span class="dim"> (매수일 기준)</span></div><div class="prow"><span class="pl">보유 2건</span><span class="pl">청산 0건</span><span class="pl dim">청산 실적 없음</span></div><div class="prow"><span class="badge us">US</span><span class="tag">일지</span><span class="pl">실현 <span class="pos">+$0.00</span></span><span class="pl">평가 <span class="pos">+$93.16</span></span><span class="dim" title="투입원금 $40,000.00">원금 대비</span><b class="pos">+0.23%</b></div><div class="dim" style="font-size:.72rem;margin-top:6px">계좌 = 실제 잔고(현금+평가) 대비 투입원금 — 정시 계좌현황 보고와 같은 산식. 일지 = 이 사이트에 기록된 거래의 체결가 기준 실현·평가 손익(수수료·세금 제외, 2026-07-05 기록 개시 이전 거래 미포함)이라 계좌 수치와 차이가 납니다. 실현손익에는 보유중 종목의 부분매도 체결분이 포함됩니다. 국장/미장은 통화가 달라 합산하지 않습니다.</div></div><div class="card">
-<div class="dim">예측/확정 중앙 (이번 달): 예측 1.62x (n=2) · 확정 — (D+1 미도달)</div><div class="dim">마지막 갱신: 2026-12-02 21:45 KST</div><div class="dim" data-jp-asof data-jp-cl="1" title="정규장 밖에는 마지막 정규장 종가 기준으로 표시합니다(시간외·프리마켓 가격 제외).">12.01 종가 기준</div>
+<div class="dim">예측/확정 중앙 (이번 달): 예측 1.62x (n=2) · 확정 — (D+1 미도달)</div><div class="dim">마지막 갱신: 2026-12-02 22:19 KST</div><div class="dim" data-jp-asof data-jp-cl="1" title="정규장 밖에는 마지막 정규장 종가 기준으로 표시합니다(시간외·프리마켓 가격 제외).">12.01 종가 기준</div>
 </div><div class="fbar">
  <div class="frow"><span class="flab">시장</span>
   <button class="on" onclick="setf('mkt','ALL',this)">전체</button>
@@ -256,8 +262,8 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/AMPL_20261202.html"><span class="tk">AMPL</span></a>
      <span class="nm sx">앰플리튜드</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(응용SW)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="59"><span class="badge us">US</span> 26.12.02 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>109주</b> @ <b>$18.26</b></span></div></div>
-   <div class="l2 l2b pl-l2b"><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-02">경과 보유</span> <span class="pe2">0일 보유</span></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="92">26.12.02 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>109주</b> @ <b>$18.26</b></span></div></div>
+   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-02">경과 보유</span> <span class="pe2">0일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2" data-jp-tk="AMPL" data-jp-m="US" data-jp-sd="20261201" data-jp-cl="chart"><div class="p1"><span class="px up" title="현재가 — 정규장 밖에는 마지막 정규장 종가(시간외·프리마켓 제외), 손익 % 계산에 쓴 가격">$19.41</span><span class="dc up" title="당일 등락률 = 마지막 정규장(2026-12-01) 확정 종가 19.41 ÷ 직전 정규장(2026-11-30) 확정 종가 17.5 − 1 (차트 확정 봉 자료)">(↑+10.91%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+6.30%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-02T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $16.80 (-8%)</span><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.18x">예측 1.60x → 확정 —</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.0%</span></div></div>
  </div>
@@ -277,8 +283,8 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/CHYM_20261202.html"><span class="tk">CHYM ☀️</span></a>
      <span class="nm sx">차임 파이낸셜</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(응용SW)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="55"><span class="badge us">US</span> 26.12.02 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>57주</b> @ <b>$34.53</b></span></div></div>
-   <div class="l2 l2b pl-l2b"><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-02">경과 보유</span> <span class="pe2">0일 보유</span></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="88">26.12.02 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>57주</b> @ <b>$34.53</b></span></div></div>
+   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-02">경과 보유</span> <span class="pe2">0일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2" data-jp-tk="CHYM" data-jp-m="US" data-jp-sd="20261201" data-jp-cl="chart"><div class="p1"><span class="px up" title="현재가 — 정규장 밖에는 마지막 정규장 종가(시간외·프리마켓 제외), 손익 % 계산에 쓴 가격">$34.33</span><span class="dc up" title="당일 등락률 = 마지막 정규장(2026-12-01) 확정 종가 34.33 ÷ 직전 정규장(2026-11-30) 확정 종가 33.66 − 1 (차트 확정 봉 자료)">(↑+1.99%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-0.58%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-02T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $31.77 (-8%)</span><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.78x">예측 1.65x → 확정 —</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.8%</span></div></div>
  </div>
@@ -338,5 +344,5 @@ function apply(){
   const nr=document.getElementById('nores'); if(nr) nr.style.display = n?'none':'block';
 }
 </script>
-<script src="jlive.v1.js?v=pl2" data-cfg='{"u":"https://jochan85-bot.github.io/mt-jpx-3016e9/p.json","price":1,"chart":0,"built":"2026-12-02T21:45:50+09:00","lag":25}' defer></script>
+<script src="jlive.v1.js?v=pl2" data-cfg='{"u":"https://jochan85-bot.github.io/mt-jpx-3016e9/p.json","price":1,"chart":0,"built":"2026-12-02T22:19:55+09:00","lag":25}' defer></script>
 </body></html>
