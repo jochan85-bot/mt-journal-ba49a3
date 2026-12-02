@@ -6,6 +6,7 @@
    규칙
      · 파일 없음·읽기 실패·형식 불일치 = 아무것도 바꾸지 않는다(오류 표시 0 — 정기 재빌드 값 그대로).
      · p.json 의 기준 시각이 이 페이지 생성 시각보다 오래되면 덮어쓰지 않는다(정기 재빌드가 더 새 값).
+     · [JOURNAL-CARD-PRICELINE-FIX-20261202] 정규장 밖(마감 확정 p.json)에는 「가격 기준」 자리에 「MM.DD 종가 기준」을 쓴다(p.d = 세션 날짜). 빌드 때 종가 기준으로 그려진 카드는 data-jp-cl 표시.
      · price: 목록 카드 .prl[data-jp-tk] 의 현재가·손익 % 와 종목 페이지 [data-jp-px]·[data-jp-ret] 를 덮어쓰고 「가격 기준 HH:MM」 표기.
        [JOURNAL-CARD-PRICELINE-20261202] 신 형식 카드(`.prl.pl2`: 1행 .p1 = 현재가 .px + 당일 등락률 괄호 .dc / 2행 .p2 = 「진입가 대비」 값)는 p.json 항목의 dc(당일 등락률 %)로
        현재가·괄호의 색(up/dn/fl)·화살표·값을 같은 규칙으로 덮어쓴다 — dc 가 없으면(직전 종가 없음·구 형식 파일) 괄호를 지우고 현재가는 중립 색. 구 형식 카드(`.prl` 만)는 종전 그대로.
@@ -37,6 +38,9 @@
     if (!els.length) return;
     var a = Date.parse(p.asof), late = (Date.now() - a) > LAG_MS && !p.final;
     var t = '가격 기준 ' + hhmm(a) + (p.final ? ' (마감)' : (late ? ' (지연)' : ''));
+    // [JOURNAL-CARD-PRICELINE-FIX-20261202] 신 형식 카드 페이지에서 마감 확정 값이면 「MM.DD 종가 기준」(정규장 밖 = 마지막 정규장 종가 기준)
+    var m = /^(\d{4})(\d{2})(\d{2})$/.exec(String(p.d || ''));
+    if (p.final && m && document.querySelector('.prl.pl2')) t = m[2] + '.' + m[3] + ' 종가 기준';
     for (var i = 0; i < els.length; i++) {
       els[i].textContent = t; els[i].hidden = false; els[i].setAttribute('title', '장중 가격 — 메리츠 보유 시세(10분 간격)에서 가져온 값입니다. 정기 재빌드 때 일지 기준 값으로 돌아옵니다.');
     }
@@ -138,18 +142,17 @@
 
   // [JOURNAL-CARD-PRICELINE-20261202] 마감 직후 정기 재빌드가 차트 종가 봉 반영 전이라 괄호를 못 만든 카드(.prl.pl2[data-jp-sd] 에 .dc 없음)는, 같은 세션의 마감 확정 p.json(final·d 일치)의 dc 로 괄호만 채운다
   //   (가격·손익 %는 페이지 값이 더 새 것이라 건드리지 않는다).
+  //   [PRICELINE-FIX] 이제는 현재가·「진입가 대비」도 같은 마감 확정 값으로 맞춘다(빌드 값은 정규장 밖 토스 시세였다). 빌드 때 이미 종가 기준으로 그린 카드(data-jp-cl)는 건드리지 않는다.
   function fillFinal(p) {
     if (p.final !== true) return;
-    var prl = document.querySelectorAll('.prl.pl2[data-jp-tk][data-jp-sd]');
+    var prl = document.querySelectorAll('.prl.pl2[data-jp-tk][data-jp-sd]:not([data-jp-cl])'), n = 0;
     for (var i = 0; i < prl.length; i++) {
       var el = prl[i], it = p.items[el.getAttribute('data-jp-tk')];
       if (!it || el.querySelector('.p1 .dc') || String(p.d) !== el.getAttribute('data-jp-sd')) continue;
-      if (!(typeof it.dc === 'number' && isFinite(it.dc))) continue;
-      var p1 = el.querySelector('.p1'), px = el.querySelector('.p1 .px'); if (!p1 || !px) continue;
-      var cls = dcCls(it.dc), dc = document.createElement('span');
-      dc.className = 'dc ' + cls; dc.textContent = dcText(it.dc); dc.setAttribute('title', '당일 등락률 — 마지막 정규장 마감 확정 값(가격 파일)');
-      p1.appendChild(dc); px.className = 'px ' + cls;
+      if (!(typeof it.dc === 'number' && isFinite(it.dc) && it.p > 0)) continue;
+      applyPl2(el, it); n++;
     }
+    if (n) stamp(p, n);
   }
   function apply(p) {
     if (!ok(p)) return;
