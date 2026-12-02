@@ -1,0 +1,131 @@
+/* jlive.v1.js — 매매일지 전용 장중 표시 모듈 (블록 JOURNAL-PRICE-REFRESH-20261202-R2 §2·§3).
+   일지 페이지(trade_journal.py 가 생성)만 이 파일을 참조한다. 리포트 페이지·mtchart.v1.js 는 건드리지 않는다.
+   data-cfg(JSON) = { u: 가격 파일 URL, price: 0|1, chart: 0|1, built: 이 페이지 생성 시각(ISO), lag: 지연 문턱 분(기본 25) }
+   가격 파일 p.json = { v:1, asof:ISO, d:'YYYYMMDD'(세션 ET 날짜), final:bool, items:{ 티커:{ p:현재가, r:손익%, ov:'line'|'bar', o,h,l,v } } }
+   규칙
+     · 파일 없음·읽기 실패·형식 불일치 = 아무것도 바꾸지 않는다(오류 표시 0 — 정기 재빌드 값 그대로).
+     · p.json 의 기준 시각이 이 페이지 생성 시각보다 오래되면 덮어쓰지 않는다(정기 재빌드가 더 새 값).
+     · price: 목록 카드 .prl[data-jp-tk] 의 현재가·손익 % 와 종목 페이지 [data-jp-px]·[data-jp-ret] 를 덮어쓰고 「가격 기준 HH:MM」 표기.
+       기준 시각이 lag 분 넘게 낡으면 「(지연)」, 마감 확정 값이면 「(마감)」.
+     · chart: 일지 종목 페이지의 mtchart 위에 「장중(미확정)」 덧그림 — 시가·고가·저가가 있으면 미확정 봉 1개, 없으면 현재가 가로선 1개.
+       확정 봉(같은 날짜)이 이미 있으면 그리지 않는다(중복 0). 확정 봉 저장소·mt-charts 에는 아무것도 쓰지 않는다. */
+(function () {
+  'use strict';
+  if (window.__JLIVE) return;
+  window.__JLIVE = 1;
+  var S = document.currentScript, CFG = {};
+  try { CFG = JSON.parse((S && S.getAttribute('data-cfg')) || '{}') || {}; } catch (e) { CFG = {}; }
+  if (!CFG.u) return;
+  var LAG_MS = (CFG.lag || 25) * 60000, BUILT = Date.parse(CFG.built || ''), REFRESH_MS = 300000, last = null, timer = null;
+
+  function hhmm(ms) {
+    try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' }).format(new Date(ms)); }
+    catch (e) { var d = new Date(ms + 9 * 3600000); return ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2); }
+  }
+  function fmtPx(v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function fmtRet(r) { return (r >= 0 ? '+' : '') + r.toFixed(2) + '%'; }
+  function ok(p) {
+    return p && typeof p === 'object' && p.v === 1 && p.items && typeof p.items === 'object' && isFinite(Date.parse(p.asof));
+  }
+  function fresh(p) { return !isFinite(BUILT) || Date.parse(p.asof) > BUILT; }          // 페이지 값보다 새 것만
+
+  function stamp(p, n) {
+    var els = document.querySelectorAll('[data-jp-asof]');
+    if (!els.length) return;
+    var a = Date.parse(p.asof), late = (Date.now() - a) > LAG_MS && !p.final;
+    var t = '가격 기준 ' + hhmm(a) + (p.final ? ' (마감)' : (late ? ' (지연)' : ''));
+    for (var i = 0; i < els.length; i++) {
+      els[i].textContent = t; els[i].hidden = false; els[i].setAttribute('title', '장중 가격 — 메리츠 보유 시세(10분 간격)에서 가져온 값입니다. 정기 재빌드 때 일지 기준 값으로 돌아옵니다.');
+    }
+  }
+  function setRet(el, r) {
+    el.textContent = fmtRet(r);
+    if (el.classList.contains('pos') || el.classList.contains('neg')) { el.classList.remove('pos', 'neg'); el.classList.add(r >= 0 ? 'pos' : 'neg'); }
+  }
+  function applyPrice(p) {
+    var n = 0, i, it, tk;
+    var prl = document.querySelectorAll('.prl[data-jp-tk]');
+    for (i = 0; i < prl.length; i++) {
+      tk = prl[i].getAttribute('data-jp-tk'); it = p.items[tk];
+      if (!it || !(it.p > 0)) continue;
+      var px = prl[i].querySelector('.px'); if (px) px.textContent = fmtPx(it.p);
+      if (typeof it.r === 'number' && isFinite(it.r)) {
+        var rs = prl[i].querySelector(':scope > span:not(.px)');
+        if (rs) setRet(rs, it.r);
+        var card = prl[i].closest ? prl[i].closest('.tr') : null; if (card) card.setAttribute('data-ret', String(it.r));
+      }
+      n++;
+    }
+    var pxs = document.querySelectorAll('[data-jp-px]');
+    for (i = 0; i < pxs.length; i++) { it = p.items[pxs[i].getAttribute('data-jp-px')]; if (it && it.p > 0) { pxs[i].textContent = fmtPx(it.p); n++; } }
+    var rts = document.querySelectorAll('[data-jp-ret]');
+    for (i = 0; i < rts.length; i++) {
+      it = p.items[rts[i].getAttribute('data-jp-ret')];
+      if (it && typeof it.r === 'number' && isFinite(it.r)) { var sp = rts[i].firstElementChild || rts[i]; setRet(sp, it.r); n++; }
+    }
+    var bs = document.querySelectorAll('[data-jp-basis]');                       // 정기 재빌드 기준 「전기간 평균」 병기 — 덮어쓴 종목은 숨김
+    for (i = 0; i < bs.length; i++) { it = p.items[bs[i].getAttribute('data-jp-basis')]; if (it && typeof it.r === 'number' && isFinite(it.r)) bs[i].hidden = true; }
+    if (n) stamp(p, n);
+  }
+
+  // ── §3 차트 덧그림 ────────────────────────────────────────────────────────
+  function utc(d) { var s = String(d || ''); return /^\d{8}$/.test(s) ? Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8)) / 1000 : null; }
+  function clearOv(H, slot) {
+    try { if (slot.__jpl && H.cs) H.cs.removePriceLine(slot.__jpl); } catch (e) {}
+    try { if (slot.__jps && H.chart) H.chart.removeSeries(slot.__jps); } catch (e) {}
+    slot.__jpl = null; slot.__jps = null; slot.removeAttribute('data-jp-ov');
+  }
+  function drawOv(slot, p, it) {
+    var H = slot.__mtc, lw = window.LightweightCharts;
+    if (!H || H.state !== 'ok' || !H.cs || !H.chart || !H.D || !H.D.length || !lw) return false;
+    clearOv(H, slot);
+    var td = utc(p.d), lastBar = H.D[H.D.length - 1].time;
+    if (td === null || lastBar >= td) return true;                         // 확정 봉(같은 날짜 이상)이 이미 있다 — 덧그림 없음(중복 0)
+    var cs = getComputedStyle(slot), ink = cs.color || 'rgb(128,128,128)';
+    var tag = '장중(미확정) ' + hhmm(Date.parse(p.asof));
+    if (it.ov === 'bar' && it.o > 0 && it.h > 0 && it.l > 0 && it.p > 0) {
+      var up = it.p >= it.o, col = up ? 'rgba(34,197,94,0.55)' : 'rgba(239,68,68,0.55)';
+      var s = H.chart.addSeries(lw.CandlestickSeries, { priceLineVisible: false, lastValueVisible: false, upColor: col, downColor: col, borderUpColor: col, borderDownColor: col, wickUpColor: col, wickDownColor: col });
+      s.setData([{ time: td, open: it.o, high: it.h, low: it.l, close: it.p }]);
+      slot.__jps = s;
+      slot.__jpl = H.cs.createPriceLine({ price: it.p, color: ink, lineWidth: 1, lineStyle: lw.LineStyle.Dotted, axisLabelVisible: true, title: tag });
+      slot.setAttribute('data-jp-ov', 'bar');
+    } else if (it.p > 0) {
+      slot.__jpl = H.cs.createPriceLine({ price: it.p, color: ink, lineWidth: 1, lineStyle: lw.LineStyle.Dashed, axisLabelVisible: true, title: tag });
+      slot.setAttribute('data-jp-ov', 'line');
+    }
+    return true;
+  }
+  function applyChart(p) {
+    var slots = document.querySelectorAll('.mtc-slot[data-mtc-ticker]');
+    for (var i = 0; i < slots.length; i++) (function (slot) {
+      var it = p.items[(slot.getAttribute('data-mtc-ticker') || '').toUpperCase()];
+      if (!it) return;
+      var tries = 0;
+      (function wait() {
+        var H = slot.__mtc;
+        if (H && H.state === 'ok') { try { drawOv(slot, p, it); } catch (e) {} return; }
+        if (H && (H.state === 'none' || H.state === 'err') || ++tries > 80) return;       // 차트가 안 뜨면 덧그림도 없음
+        setTimeout(wait, 500);
+      })();
+    })(slots[i]);
+  }
+
+  function apply(p) {
+    if (!ok(p) || !fresh(p)) return;
+    last = p;
+    if (CFG.price) { try { applyPrice(p); } catch (e) {} }
+    if (CFG.chart) { try { applyChart(p); } catch (e) {} }
+  }
+  function load() {
+    var u = CFG.u + (CFG.u.indexOf('?') < 0 ? '?' : '&') + 't=' + Math.floor(Date.now() / 60000);
+    try {
+      fetch(u, { cache: 'no-store', credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) { try { apply(p); } catch (e) {} }).catch(function () {});
+    } catch (e) {}
+  }
+  function start() {
+    load();
+    if (!timer) timer = setInterval(function () { if (!document.hidden) load(); }, REFRESH_MS);   // 열어 둔 화면은 5분마다 다시 읽는다
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
