@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BOX — 매매일지</title><style>
+:root { --bg:#0f1117; --card:#1a1d27; --border:#2a2e3d; --text:#e2e5ee;
+        --dim:#8b90a3; --green:#4ade80; --red:#f87171; --accent:#60a5fa; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text);
+       font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+       max-width:960px; margin:0 auto; padding:24px 16px; line-height:1.6; }
+h1 { font-size:1.5rem; margin-bottom:4px; }
+h2 { font-size:1.15rem; margin:28px 0 12px; color:var(--accent); }
+h3 { font-size:1rem; margin:20px 0 8px; }
+.dim { color:var(--dim); font-size:0.85rem; }
+.card { background:var(--card); border:1px solid var(--border);
+        border-radius:12px; padding:16px 20px; margin:12px 0; }
+table { width:100%; border-collapse:collapse; margin:12px 0; }
+th, td { padding:10px 8px; text-align:left; border-bottom:1px solid var(--border);
+         font-size:0.9rem; }
+th { color:var(--dim); font-weight:600; cursor:pointer; user-select:none;
+     white-space:nowrap; }
+th:hover { color:var(--accent); }
+tr:hover td { background:rgba(96,165,250,0.05); }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.pos { color:var(--green); font-weight:600; }
+.neg { color:var(--red); font-weight:600; }
+.badge { display:inline-block; padding:2px 8px; border-radius:6px;
+         font-size:0.75rem; font-weight:600; }
+.badge.open { background:rgba(74,222,128,0.15); color:var(--green); }
+.badge.closed { background:rgba(139,144,163,0.15); color:var(--dim); }
+.badge.us { background:rgba(96,165,250,0.15); color:var(--accent); }
+.badge.kr { background:rgba(248,113,113,0.15); color:#fca5a5; }
+.timeline { border-left:2px solid var(--border); padding-left:16px; margin:8px 0; }
+.tl-item { margin-bottom:14px; position:relative; }
+.tl-item::before { content:''; position:absolute; left:-21px; top:6px;
+                   width:8px; height:8px; border-radius:50%; background:var(--accent); }
+.tl-item.sell::before { background:var(--red); }
+.tl-item.buy::before { background:var(--green); }
+.section-body { white-space:pre-wrap; font-size:0.92rem; }
+.empty { text-align:center; padding:60px 20px; color:var(--dim); }
+.footer { margin-top:40px; text-align:center; font-size:0.75rem; color:var(--dim); }
+.table-wrap { overflow-x:auto; margin:12px 0; -webkit-overflow-scrolling:touch; }
+.table-wrap table { margin:0; }
+@media (max-width:520px) {
+  body { padding:14px 8px; }
+  h1 { font-size:1.25rem; }
+  th, td { padding:8px 4px; font-size:0.8rem; }
+  .badge { padding:2px 5px; font-size:0.68rem; }
+  .card { padding:12px 14px; }
+}
+
+/* ── [CARD-UI 2026-08-11] 목록 카드형 전환 (테이블 폐기) ───────────── */
+.fbar { margin:12px 0 4px; }
+.frow { display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:5px; }
+.flab { font-size:0.68rem; color:#5f6478; width:34px; flex-shrink:0; }
+.fbar button { background:#161923; border:1px solid var(--border); color:var(--dim);
+               border-radius:14px; padding:3px 10px; font-size:0.73rem; font-weight:600;
+               cursor:pointer; }
+.fbar button.on { border-color:var(--accent); color:var(--accent);
+                  background:rgba(96,165,250,0.10); }
+.list { display:grid; grid-template-columns:1fr; gap:8px; margin-top:8px; }
+@media (min-width:720px) { .list { grid-template-columns:1fr 1fr; gap:9px; } }
+.tr { background:var(--card); border:1px solid var(--border); border-radius:11px;
+      padding:10px 12px; position:relative; }
+.tr.hide { display:none; }
+/* [CARD-FMT-20260901] 모바일 겹침 수리 — 절대배치 폐기, 헤더 flex 2열.
+   구 구조: .rt 가 position:absolute(top:10 right:12) 3단 스택(≈72px)인데 회피용
+   padding-right 는 .l1 에만 있었다. .rt 가 .l2 를 지나 .l3 까지 내려오고 .l3/.l4 는
+   카드 우변까지 차므로 그 아래로 파고들었다(실측 rt 588~660 / l3 645~668, 우변 동일).
+   신 구조: .rt 를 정상 흐름에 넣어 겹침을 구조적으로 불가능하게 만든다.
+   → padding-right 회피값 자체가 불필요. 320·360·390·414·480px 전폭 겹침 0 실측. */
+.hd { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.hl { flex:1 1 auto; min-width:0; }   /* min-width:0 = 긴 종목명이 .rt 를 밀지 못하게 */
+.l1 { padding-right:0; }
+.tk { font-weight:700; font-size:1rem; }
+.nm { color:var(--dim); font-size:0.78rem; margin-left:5px; font-weight:400;
+      display:inline-block; max-width:100%; overflow:hidden;
+      text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; }
+.rt { font-size:1rem; white-space:nowrap; text-align:right;
+      position:static; flex:0 0 auto; }
+.l2 { display:flex; align-items:center; gap:6px; margin-top:4px;
+      font-size:0.74rem; color:var(--dim); flex-wrap:wrap; }
+.l3 { display:flex; align-items:center; gap:7px; row-gap:5px; margin-top:6px;
+      flex-wrap:wrap; }
+.l4 { margin-top:5px; padding-top:5px; border-top:1px dashed #232734;
+      font-size:0.68rem; color:#6b7080; }
+.rs { display:inline-block; padding:1px 6px; border-radius:5px; font-size:0.72rem;
+      font-weight:700; background:rgba(96,165,250,0.16); color:#93c5fd; }
+.rs.hi { background:rgba(96,165,250,0.30); color:#dbeafe; }
+.ptag { display:inline-flex; align-items:center; gap:4px; font-size:0.75rem; color:#cbd0de; }
+.ptag i { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.ptag b { color:var(--text); }
+.ai { display:inline-block; padding:1px 6px; border-radius:5px;
+      font-size:0.71rem; font-weight:700; color:#111; }
+/* [RVOL-PIVOT 2026-08-13] 진입 활성도 뱃지 (RVOL · 피벗 대비 돌파율) — 수익률 아래 스택 */
+.ev { display:inline-block; margin-left:5px; padding:1px 5px; border-radius:5px;
+      font-size:0.67rem; font-weight:600; white-space:nowrap;
+      background:#171a24; border:1px solid var(--border); color:#8f95a8; }
+.ev.na { color:#5f6478; background:transparent; border-color:transparent; }
+/* [JOURNAL-REVAMP-20260905 §7] 위 뱃지 폭을 따라 늘어나지 않게 fit-content + 우측 정렬 */
+.rt .ev { display:block; width:fit-content; margin:2px 0 0 auto; }
+/* [CARD-FMT-20260901] 지표 칩 — 리포트 .g 칩과 같은 어법(라벨 dim + 값 bold + 색점) */
+.chip { display:inline-flex; align-items:center; gap:4px; padding:1px 7px;
+        border:1px solid var(--border); border-radius:5px; font-size:0.72rem;
+        color:#cbd0de; background:#161923; white-space:nowrap; }
+.chip i { width:7px; height:7px; border-radius:50%; flex-shrink:0; background:#4b5163; }
+.chip em { font-style:normal; color:var(--dim); }
+.chip b { font-weight:700; }
+.chip.fail { border-color:#7f1d1d; background:#1d1113; }
+.chip.fail b { color:#f87171; }
+.chip.na b, .chip.na em { color:#9ca3af; }
+.chip.na i { background:#4b5163; }
+@media (max-width:520px) {
+  .chip { font-size:0.68rem; padding:1px 6px; gap:3px; }
+  .l3 { gap:5px; }
+  .rt { font-size:0.92rem; }
+}
+.nores { text-align:center; padding:26px 10px; color:var(--dim); font-size:0.85rem; }
+
+/* [JOURNAL-NAV-SECTOR-20261117-v2] 섹터 칩 — 대섹터(색 채움)·소섹터(옅게). 한 덩어리로 줄바꿈(좁은 화면에서는 종목명 아랫줄 맨 앞). */
+.secw { display:inline-block; white-space:nowrap; margin-left:5px; vertical-align:baseline; }
+.sec1 { display:inline-block; font-size:.68rem; font-weight:700; color:#fff; border-radius:5px; padding:1px 7px; line-height:1.4; }
+.sec2 { display:inline-block; font-size:.66rem; font-weight:500; color:var(--dim); border:1px solid var(--border); border-radius:5px;
+        padding:0 6px; margin-left:3px; line-height:1.4; }
+h1 .secw { margin-left:8px; }
+.gh { margin:12px 2px 2px; font-size:.85rem; font-weight:700; color:var(--accent); }
+</style></head>
+<body>
+<div class="dim"><a href="../index.html">← 매매일지</a></div>
+<h1>BOX <span class="dim" style="font-size:1rem">박스</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(인프라SW)</span></span></h1>
+<div><span class="badge open">보유중</span> <span class="badge us">US</span> <span style="font-size:0.8rem;padding:2px 6px;border-radius:4px;background:#1E293B;color:#94A3B8">Stage2 (0.31yr, B1)</span></div>
+
+<div class="card">
+평균 매수가 <b>$47.75</b> <span class="dim" title="브로커 이동평균 기준 [U56-CORRECT-20260922 §4-4]">· 브로커 평단 <b>$47.75</b></span>
+
+· 수익률 <span data-jp-ret="BOX"><span class="pos">+0.64%</span></span><span data-jp-basis="BOX"> <span class="dim">(브로커 평단 · 전기간 평균 <span class="pos">+0.64%</span>)</span></span> · 현재가 <b data-jp-px="BOX">$48.05</b> <span class="dim" data-jp-asof hidden></span>
+· 보유 41주
+<div style="margin-top:6px">리포트 AI 판단: <span class="dim">매수 추천도</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#f1c40f;color:#fff;font-size:0.8rem;font-weight:700">매수 가능</span> <span class="dim">패스1 매수 가능 (20261202 기준)</span></div>
+<div style="margin-top:6px">거래량: <span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.02x">예측 1.63x → 확정 —</span></div>
+<div class="dim">2026-12-03 진입</div><div class="dim" style="margin-top:6px">진입가 47.75 vs MA50 40.58 (+17.7%)</div>
+</div>
+
+<div class="mtc-slot" data-mtc-market="US" data-mtc-ticker="BOX" data-mtc-pivot="47.58" data-mtc-markers="[{&quot;date&quot;:&quot;2026-12-02&quot;,&quot;side&quot;:&quot;buy&quot;,&quot;price&quot;:47.75}]" data-mtc-focus="{&quot;from&quot;:&quot;2026-09-01&quot;,&quot;to&quot;:&quot;2026-12-02&quot;}"></div>
+<h2>거래 타임라인</h2>
+<div class="timeline"><div class="tl-item buy">
+<b>매수</b> · 41주 @ $47.75
+<div class="dim">2026-12-03 00:00 </div>
+</div></div>
+
+<h2>📋 진입 전 기업 리포트 <span class="dim" style="font-size:0.8rem;font-weight:400">(2026-12-01 기준)</span></h2>
+<div class="card"><b>기업 개요</b><div class="section-body">Box는 기업의 문서·계약서·영상 같은 비정형 콘텐츠를 클라우드에 저장·관리·보안하는 플랫폼 &#x27;Intelligent Content Management&#x27;를 구독형(SaaS)으로 제공해 기업 고객에 파는 회사다. 주력은 상위 요금제 Enterprise Advanced로, 전자서명(Box Sign)·워크플로 자동화·AI 기능을 묶어 JLL, Morgan Stanley, Nationwide 같은 대기업에 좌석 수와 요금제 단위로 반복 과금하는 구조다.
+
+경쟁사는 Microsoft(SharePoint·OneDrive), Google Drive, Dropbox 등이며, Box는 특정 AI 모델에 묶이지 않는 &#x27;모델 중립&#x27; 구조와 엔터프라이즈급 보안·권한 통제를 차별점으로 내세운다. 기업들이 AI 에이전트에 안전하게 문서 맥락을 연결할 필요가 커지면서 Enterprise Advanced 도입이 늘고 있다.</div></div>
+<div class="card"><b>상승 동력 진단</b><div class="section-body">2026년 8월 FQ2에서 매출 $321.1M(+9%)과 RPO $1.7B(+15%)로 기대를 웃돌았고 Enterprise Advanced 확산으로 고정환율 매출이 5분기 연속 가속하며 주가 재평가가 시작됐다. 이후 11/17 Citi의 소프트웨어 추천, 11/19 AI 워크플로 출시 논의, 11/20 UBS 매수 상향이 이어지며 12개월 최대 상승폭 118.9%를 만들었다.
+
+AI 에이전트용 비정형 데이터 수요 서사는 UBS 상향과 뉴스 빈도로 유지되고 있으나, 12/1 FQ3 실적 수치는 확인되지 않아 동력 지속 여부는 발표 후 반응에서 확인해야 한다. 고점 대비 -5.6% 위치로 추세는 유지 중이나 EPS 추정 하향 개정이 이어지는 점은 감시 대상이다.</div></div>
+<div class="card"><b>카탈리스트</b><div class="section-body">FY2027 3분기 실적(12/1 장 마감 후 발표, 헤드라인상 결과 공개됐으나 수치 미확인) 및 컨퍼런스콜 가이던스, AI 워크플로·에이전트 보안 기능 출시, 자사주 매입 진행</div></div>
+<div class="card"><b>🤖 돌파 적합도 (AI 분석) · 매수 가능</b><div class="section-body"><div style="font-weight:600;margin-top:8px">실적은 받쳐주나 여러 배 가기엔 성장이 느립니다</div><div style="margin-top:8px"><b>상승 원인</b> AI 에이전트에 기업 문서를 안전하게 연결하는 플랫폼이라는 이야기와, 상위 요금제 확산으로 매출 증가율이 여러 분기 연속 빨라진 실적이 주가를 끌어올렸습니다.</div><div style="margin-top:8px"><b>핵심 동인</b> AI 기능을 묶은 상위 요금제(Enterprise Advanced)가 확산되면서 매출 증가율이 5분기 연속 빨라졌고 연간 이익 전망도 올라갔습니다.</div><div style="margin-top:8px"><b>① 주도주 여부</b> <span class="dim">[좋음]</span> RS(최근 1년 주가 흐름의 전체 순위)는 전체 상위 10%이고, 중기 수익률 순위도 전체 상위권이라 시장 지수가 약한 동안 크게 앞섰습니다. 속한 업종은 강세 업종이지만 이 종목은 업종 안에서 선두가 아닌 중상위권입니다. 상장한 지 약 12년 된 회사이며 시가총액은 63억 달러입니다.</div><div style="margin-top:8px"><b>② 가격 패턴</b> VCP(돌파 전 변동 폭이 줄어드는 수축 패턴) 판정은 미통과이며, 수축은 한 번뿐이었습니다. 현재가는 피벗(돌파 기준가)보다 4.0% 낮고, 피벗은 지난 고점과 같은 가격입니다. 주가는 50일 평균선과 200일 평균선 위에 있고, 두 선은 정배열입니다.</div><div style="margin-top:8px"><b>③ 거래량</b> 수축 구간 거래량은 평소보다 크게 줄었습니다. 12월 1일 거래량은 직전 50거래일 평균의 1.91배였습니다.</div><div style="margin-top:8px"><b>④ 수급</b> <span class="dim">[보통]</span> 공매도 잔고는 유통주의 16%로 직전월보다 3.4% 늘었고, 상환 일수는 7.5일입니다. 기관 보유 비율은 분기마다 늦게 공시되므로 참고로만 봅니다.</div><div style="margin-top:8px"><b>⑤ 실적·전망</b> <span class="dim">[좋음]</span> 가장 최근 분기 매출은 전년 대비 11% 늘어 직전 분기 9%보다 증가율이 빨라졌고, 조정 주당순이익도 0.44달러로 전년보다 크게 올랐습니다. 회사는 환율 효과를 빼고 연간 이익 전망을 올렸습니다. 다만 발표 전 한 달 동안 애널리스트들의 올해 이익 추정치는 하향 조정만 있었습니다.</div><div style="margin-top:8px"><b>⑥ 공시·물량 부담</b> <span class="dim">[좋음]</span> 최근 90일 동안 증자 관련 서류는 접수되지 않았고, 수시 공시는 실적 발표와 임원 변동 관련 항목뿐이었으며, 내부자 매도 예정 신고는 여러 건 있었습니다. 회사는 최근 분기에도 자사주를 매입했고, 남은 매입 한도는 약 3억 5,000만 달러입니다. 결격 사유 검토에서는 회피할 사유가 없다고 판정됐습니다.</div><div style="margin-top:8px"><b>⑦ 증권사 평가</b> <span class="dim">[보통]</span> 애널리스트 7명이 이 종목을 분석하며 평균 의견은 매수이지만, 평균 목표가는 현재가보다 5.1% 높은 수준에 불과합니다. 최근 두 달 동안 등급 상향과 하향 건수가 같아 서로 상쇄됐고, 최근 UBS가 AI 수요를 근거로 매수로 올렸습니다.</div><div style="margin-top:8px"><b>⑧ 뉴스·재료</b> <span class="dim">[보통]</span> 지금 주가는 AI 에이전트가 기업 문서를 다루는 데 필요한 중립 플랫폼이라는 이야기와 상위 요금제 확산에 따른 매출 증가율 가속으로 움직이고 있습니다. 기업용 소프트웨어 묶음 안에서는 실적 발표 뒤 급등한 종목들보다 상승폭이 작은 후발 위치입니다. 이번 실적 발표 뒤 주가 반응은 검색에서 확인되지 않았고, 주식 희석이나 소송처럼 논지를 훼손하는 사실도 찾지 못했습니다.</div><div style="margin-top:8px"><b>⑨ 시장 환경</b> 미장 진입 경보 3/4단계입니다. 이 점수에는 반영하지 않았습니다.</div><div style="margin-top:8px"><b>⑩ 종합·주의할 점</b> 사업 근거 없이 오른 쭉정이는 아니지만, 여러 배 갈 강한 싹이 보인다고 하기도 어렵습니다. 상위 요금제가 끌어올리는 매출 증가율이 여러 분기 연속 빨라지고 이익 전망도 올라가, 주가 상승이 실제 실적과 이어져 있습니다. 다만 매출 증가율이 10%대 초반에 머무는 성숙한 중형 회사라서 1~2년 안에 주가가 두 배가 되려면 성장이 지금보다 훨씬 빨라져야 합니다. 가장 큰 리스크는 주가가 이미 평균 목표가 근처까지 올라 있어, 실적 발표에 대한 반응이 약하면 업종 안의 후발주로 밀려날 수 있다는 점입니다. 매수는 거래량이 동반된 돌파가 확인될 때만 하고, 손절선(진입가 대비 −8%)은 시스템이 관리합니다.</div></div></div>
+
+
+
+<div class="dim" style="font-size:0.7rem;margin-top:12px">
+예측·확정배수는 2026-09-04 이전 진입분의 경우 당시 기록된 상대거래량으로 소급 산출한 값.</div>
+<div class="footer">MacTrader auto-journal</div>
+<style>.mtc-slot{margin:14px 0 4px;}.mtc-slot .mtc-fb{font-size:12px;color:var(--dim);padding:4px 0;}</style>
+<link rel="stylesheet" href="https://jochan85-bot.github.io/mt-charts/assets/mtchart.v1.css">
+<script src="https://jochan85-bot.github.io/mt-charts/assets/mtchart.v1.js" id="mtc-js" defer></script>
+<script>
+(function(){
+  try{
+    var FAIL='차트를 불러오지 못했습니다.';
+    function fb(s){s.setAttribute('data-mtc','0');s.innerHTML='<div class="mtc-fb"></div>';s.firstChild.textContent=FAIL;}
+    function J(s,k){try{var v=s.getAttribute(k);return v?JSON.parse(v):undefined;}catch(e){return undefined;}}
+    function run(failed){
+      var ss=document.querySelectorAll('.mtc-slot[data-mtc-ticker]');
+      for(var i=0;i<ss.length;i++){
+        var s=ss[i]; if(s.getAttribute('data-mtc'))continue;
+        if(!failed&&window.MTChart&&window.MTChart.mount){
+          s.setAttribute('data-mtc','1');
+          try{window.MTChart.mount(s,{market:s.getAttribute('data-mtc-market'),ticker:s.getAttribute('data-mtc-ticker'),pivot:s.getAttribute('data-mtc-pivot'),markers:J(s,'data-mtc-markers'),focus:J(s,'data-mtc-focus'),range:'y1'});}catch(e){fb(s);}
+        }else{fb(s);}
+      }
+    }
+    var js=document.getElementById('mtc-js');
+    if(js){
+      js.addEventListener('load',function(){try{run(!window.MTChart);}catch(e){}});
+      js.addEventListener('error',function(){try{run(true);}catch(e){}});
+    }else{run(true);}
+  }catch(e){}
+})();
+</script>
+<script src="../jlive.v1.js" data-cfg='{"u":"https://jochan85-bot.github.io/mt-jpx-3016e9/p.json","price":1,"chart":1,"built":"2026-12-03T00:02:52+09:00","lag":25}' defer></script>
+</body></html>
