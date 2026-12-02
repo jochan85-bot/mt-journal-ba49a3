@@ -202,20 +202,20 @@ h1 .secw { margin-left:8px; }
   .rt .prl.pl2 .p2 .pos, .rt .prl.pl2 .p2 .neg, .rt .prl.pl2 .p2 .dim { font-size:.78rem; }
 }
 
-/* [JOURNAL-CARD-ENTRYFONT-20261202] 왼쪽 진입 줄 = 현재가 크기. 기본(컨테이너 쿼리 미충족·미지원) = ③(85%·진입일 윗줄 / 주수 @ 진입가 아랫줄), ②·① 은 버킷별 컨테이너 쿼리가 끌어올린다 */
+/* [JOURNAL-CARD-ENTRYFONT-20261202-R2] 왼쪽 진입 줄 = 항상 두 줄(윗줄 진입일 / 아랫줄 주수 @ 진입가), 크기 = 현재가와 같게, 아랫줄이 안 들어가는 카드만 85% 하한까지 연속 축소. 기본(cqw 미지원) = 85% */
 .efw { container-type:inline-size; container-name:efw; }
 .l2.pl-in.pl-ef { font-size:.952rem; row-gap:1px; }
 .l2.pl-in.pl-ef .pe { flex:0 0 100%; white-space:nowrap; }
 @media (max-width:520px) { .l2.pl-in.pl-ef { font-size:.85rem; } }
 
-@media (max-width:520px){@container efw (min-width:10.978rem){.l2.pl-in.pl-ef[data-ew="83"] .pe{flex:0 1 auto}}@container efw (min-width:12.613rem){.l2.pl-in.pl-ef[data-ew="83"]{font-size:1rem}}@container efw (min-width:11.090rem){.l2.pl-in.pl-ef[data-ew="84"] .pe{flex:0 1 auto}}@container efw (min-width:12.744rem){.l2.pl-in.pl-ef[data-ew="84"]{font-size:1rem}}@container efw (min-width:11.202rem){.l2.pl-in.pl-ef[data-ew="85"] .pe{flex:0 1 auto}}@container efw (min-width:12.875rem){.l2.pl-in.pl-ef[data-ew="85"]{font-size:1rem}}@container efw (min-width:11.313rem){.l2.pl-in.pl-ef[data-ew="86"] .pe{flex:0 1 auto}}@container efw (min-width:13.006rem){.l2.pl-in.pl-ef[data-ew="86"]{font-size:1rem}}@container efw (min-width:11.425rem){.l2.pl-in.pl-ef[data-ew="87"] .pe{flex:0 1 auto}}@container efw (min-width:13.138rem){.l2.pl-in.pl-ef[data-ew="87"]{font-size:1rem}}@container efw (min-width:11.648rem){.l2.pl-in.pl-ef[data-ew="89"] .pe{flex:0 1 auto}}@container efw (min-width:13.400rem){.l2.pl-in.pl-ef[data-ew="89"]{font-size:1rem}}@container efw (min-width:11.759rem){.l2.pl-in.pl-ef[data-ew="90"] .pe{flex:0 1 auto}}@container efw (min-width:13.531rem){.l2.pl-in.pl-ef[data-ew="90"]{font-size:1rem}}@container efw (min-width:11.871rem){.l2.pl-in.pl-ef[data-ew="91"] .pe{flex:0 1 auto}}@container efw (min-width:13.662rem){.l2.pl-in.pl-ef[data-ew="91"]{font-size:1rem}}@container efw (min-width:11.982rem){.l2.pl-in.pl-ef[data-ew="92"] .pe{flex:0 1 auto}}@container efw (min-width:13.794rem){.l2.pl-in.pl-ef[data-ew="92"]{font-size:1rem}}@container efw (min-width:12.094rem){.l2.pl-in.pl-ef[data-ew="93"] .pe{flex:0 1 auto}}@container efw (min-width:13.925rem){.l2.pl-in.pl-ef[data-ew="93"]{font-size:1rem}}@container efw (min-width:12.206rem){.l2.pl-in.pl-ef[data-ew="94"] .pe{flex:0 1 auto}}@container efw (min-width:14.056rem){.l2.pl-in.pl-ef[data-ew="94"]{font-size:1rem}}@container efw (min-width:12.317rem){.l2.pl-in.pl-ef[data-ew="95"] .pe{flex:0 1 auto}}@container efw (min-width:14.188rem){.l2.pl-in.pl-ef[data-ew="95"]{font-size:1rem}}@container efw (min-width:12.540rem){.l2.pl-in.pl-ef[data-ew="97"] .pe{flex:0 1 auto}}@container efw (min-width:14.450rem){.l2.pl-in.pl-ef[data-ew="97"]{font-size:1rem}}}
-@media (min-width:521px){@container efw (min-width:12.910rem){.l2.pl-in.pl-ef[data-ew="83"] .pe{flex:0 1 auto}}@container efw (min-width:14.714rem){.l2.pl-in.pl-ef[data-ew="83"]{font-size:1.12rem}}@container efw (min-width:13.033rem){.l2.pl-in.pl-ef[data-ew="84"] .pe{flex:0 1 auto}}@container efw (min-width:14.859rem){.l2.pl-in.pl-ef[data-ew="84"]{font-size:1.12rem}}@container efw (min-width:13.157rem){.l2.pl-in.pl-ef[data-ew="85"] .pe{flex:0 1 auto}}@container efw (min-width:15.004rem){.l2.pl-in.pl-ef[data-ew="85"]{font-size:1.12rem}}@container efw (min-width:13.280rem){.l2.pl-in.pl-ef[data-ew="86"] .pe{flex:0 1 auto}}@container efw (min-width:15.149rem){.l2.pl-in.pl-ef[data-ew="86"]{font-size:1.12rem}}@container efw (min-width:13.403rem){.l2.pl-in.pl-ef[data-ew="87"] .pe{flex:0 1 auto}}@container efw (min-width:15.294rem){.l2.pl-in.pl-ef[data-ew="87"]{font-size:1.12rem}}@container efw (min-width:13.649rem){.l2.pl-in.pl-ef[data-ew="89"] .pe{flex:0 1 auto}}@container efw (min-width:15.584rem){.l2.pl-in.pl-ef[data-ew="89"]{font-size:1.12rem}}@container efw (min-width:13.772rem){.l2.pl-in.pl-ef[data-ew="90"] .pe{flex:0 1 auto}}@container efw (min-width:15.729rem){.l2.pl-in.pl-ef[data-ew="90"]{font-size:1.12rem}}@container efw (min-width:13.896rem){.l2.pl-in.pl-ef[data-ew="91"] .pe{flex:0 1 auto}}@container efw (min-width:15.873rem){.l2.pl-in.pl-ef[data-ew="91"]{font-size:1.12rem}}@container efw (min-width:14.019rem){.l2.pl-in.pl-ef[data-ew="92"] .pe{flex:0 1 auto}}@container efw (min-width:16.018rem){.l2.pl-in.pl-ef[data-ew="92"]{font-size:1.12rem}}@container efw (min-width:14.142rem){.l2.pl-in.pl-ef[data-ew="93"] .pe{flex:0 1 auto}}@container efw (min-width:16.163rem){.l2.pl-in.pl-ef[data-ew="93"]{font-size:1.12rem}}@container efw (min-width:14.265rem){.l2.pl-in.pl-ef[data-ew="94"] .pe{flex:0 1 auto}}@container efw (min-width:16.308rem){.l2.pl-in.pl-ef[data-ew="94"]{font-size:1.12rem}}@container efw (min-width:14.388rem){.l2.pl-in.pl-ef[data-ew="95"] .pe{flex:0 1 auto}}@container efw (min-width:16.453rem){.l2.pl-in.pl-ef[data-ew="95"]{font-size:1.12rem}}@container efw (min-width:14.635rem){.l2.pl-in.pl-ef[data-ew="97"] .pe{flex:0 1 auto}}@container efw (min-width:16.743rem){.l2.pl-in.pl-ef[data-ew="97"]{font-size:1.12rem}}}
+@media (max-width:520px){.l2.pl-in.pl-ef[data-ew="53"]{font-size:0.850rem;font-size:clamp(0.850rem,calc(100cqw / 6.956),1rem)}.l2.pl-in.pl-ef[data-ew="54"]{font-size:0.850rem;font-size:clamp(0.850rem,calc(100cqw / 7.088),1rem)}.l2.pl-in.pl-ef[data-ew="55"]{font-size:0.850rem;font-size:clamp(0.850rem,calc(100cqw / 7.219),1rem)}.l2.pl-in.pl-ef[data-ew="56"]{font-size:0.850rem;font-size:clamp(0.850rem,calc(100cqw / 7.350),1rem)}.l2.pl-in.pl-ef[data-ew="57"]{font-size:0.850rem;font-size:clamp(0.850rem,calc(100cqw / 7.481),1rem)}.l2.pl-in.pl-ef[data-ew="58"]{font-size:0.850rem;font-size:clamp(0.850rem,calc(100cqw / 7.613),1rem)}.l2.pl-in.pl-ef[data-ew="59"]{font-size:0.850rem;font-size:clamp(0.850rem,calc(100cqw / 7.744),1rem)}.l2.pl-in.pl-ef[data-ew="61"]{font-size:0.850rem;font-size:clamp(0.850rem,calc(100cqw / 8.006),1rem)}.l2.pl-in.pl-ef[data-ew="62"]{font-size:0.850rem;font-size:clamp(0.850rem,calc(100cqw / 8.138),1rem)}.l2.pl-in.pl-ef[data-ew="63"]{font-size:0.850rem;font-size:clamp(0.850rem,calc(100cqw / 8.269),1rem)}.l2.pl-in.pl-ef[data-ew="64"]{font-size:0.850rem;font-size:clamp(0.850rem,calc(100cqw / 8.400),1rem)}.l2.pl-in.pl-ef[data-ew="66"]{font-size:0.850rem;font-size:clamp(0.850rem,calc(100cqw / 8.662),1rem)}}
+@media (min-width:521px){.l2.pl-in.pl-ef[data-ew="53"]{font-size:0.952rem;font-size:clamp(0.952rem,calc(100cqw / 6.857),1.12rem)}.l2.pl-in.pl-ef[data-ew="54"]{font-size:0.952rem;font-size:clamp(0.952rem,calc(100cqw / 6.986),1.12rem)}.l2.pl-in.pl-ef[data-ew="55"]{font-size:0.952rem;font-size:clamp(0.952rem,calc(100cqw / 7.116),1.12rem)}.l2.pl-in.pl-ef[data-ew="56"]{font-size:0.952rem;font-size:clamp(0.952rem,calc(100cqw / 7.245),1.12rem)}.l2.pl-in.pl-ef[data-ew="57"]{font-size:0.952rem;font-size:clamp(0.952rem,calc(100cqw / 7.374),1.12rem)}.l2.pl-in.pl-ef[data-ew="58"]{font-size:0.952rem;font-size:clamp(0.952rem,calc(100cqw / 7.504),1.12rem)}.l2.pl-in.pl-ef[data-ew="59"]{font-size:0.952rem;font-size:clamp(0.952rem,calc(100cqw / 7.633),1.12rem)}.l2.pl-in.pl-ef[data-ew="61"]{font-size:0.952rem;font-size:clamp(0.952rem,calc(100cqw / 7.892),1.12rem)}.l2.pl-in.pl-ef[data-ew="62"]{font-size:0.952rem;font-size:clamp(0.952rem,calc(100cqw / 8.021),1.12rem)}.l2.pl-in.pl-ef[data-ew="63"]{font-size:0.952rem;font-size:clamp(0.952rem,calc(100cqw / 8.151),1.12rem)}.l2.pl-in.pl-ef[data-ew="64"]{font-size:0.952rem;font-size:clamp(0.952rem,calc(100cqw / 8.280),1.12rem)}.l2.pl-in.pl-ef[data-ew="66"]{font-size:0.952rem;font-size:clamp(0.952rem,calc(100cqw / 8.539),1.12rem)}}
 </style></head>
 <body>
 <h1>📓 매매일지 · 2026-10</h1>
 <div class="dim">매수일 기준 월별 기록 · 2026-09-07 이후 정상 거래 · Prototype 제외</div>
-<div class="nav"><a class="nv" href="index.html">보유중</a><a class="nv" href="all.html">전체 거래</a><select class="nvsel on" onchange="if(this.value)location.href=this.value"><option value="">월별 거래 ▾</option><option value="month-2026-12.html">2026.12</option><option value="month-2026-11.html">2026.11</option><option value="month-2026-10.html" selected>2026.10</option><option value="month-2026-09.html">2026.09</option></select><a class="nv" href="rebuy.html">재매수 대상 (0)</a><a class="nv proto" href="prototype.html" style="margin-left:auto">🧪 Prototype</a></div><div class="card perf"><div class="ph">전체 실적<span class="dim"> (계좌 기준 + 일지 집계 · Prototype 제외)</span></div><div class="prow"><span class="pl">보유 11건</span><span class="pl">청산 108건</span><span class="pl">승률 21%</span><span class="pl">평균 -3.55%</span><span class="pl dim" title="청산건 개별 수익률의 자 — 브로커 평단(원장 정정열) 우선, 없으면 전기간 매수 가중평균 [CLEANUP-SETTLE-20260927-B2 #06]">브로커 평단 82 · 전기간 평균 26</span></div><div class="prow"><span class="badge kr">KR</span><span class="tag">계좌</span><span class="pl" title="현금 53,554원 + 평가 0원">총자산 53,554원</span><span class="dim">원금 40,000,000원</span><b class="neg">-99.87%</b></div><div class="prow"><span class="badge us">US</span><span class="tag">계좌</span><span class="pl" title="투입원금 + 기초 잔액 포함 누적 손익 · 장부 기준 12-02 20:30 · 사이징 기준 자산 $41,065.47 (원금 하한 미적용)">순자산 $36,865.83</span><span class="dim">원금 $40,000.00</span><b class="neg">-7.84%</b></div><div class="prow"><span class="badge kr">KR</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-2,121,815원</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 65건">실현(브로커) <span class="neg">-2,646,976원</span></span> <span class="dim">(7건 산출불가)</span><span class="pl">평가 <span class="pos">+0원</span></span><span class="dim" title="투입원금 40,000,000원">원금 대비</span><b class="neg">-5.30%</b></div><div class="prow"><span class="badge us">US</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-$4,784.73</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 111건">실현(브로커) <span class="neg">-$3,783.17</span></span> <span class="dim">(28건 산출불가)</span><span class="pl">평가 <span class="pos">+$2,511.18</span></span><span class="dim" title="투입원금 $40,000.00">원금 대비</span><b class="neg">-5.68%</b></div></div><div class="card perf"><div class="ph">2026-10 실적<span class="dim"> (매수일 기준)</span></div><div class="prow"><span class="pl">보유 2건</span><span class="pl">청산 43건</span><span class="pl">승률 9%</span><span class="pl">평균 -5.39%</span><span class="pl dim" title="청산건 개별 수익률의 자 — 브로커 평단(원장 정정열) 우선, 없으면 전기간 매수 가중평균 [CLEANUP-SETTLE-20260927-B2 #06]">브로커 평단 35 · 전기간 평균 8</span></div><div class="prow"><span class="badge kr">KR</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-1,203,891원</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 19건">실현(브로커) <span class="neg">-1,985,020원</span></span> <span class="dim">(3건 산출불가)</span><span class="pl">평가 <span class="pos">+0원</span></span><span class="dim" title="투입원금 40,000,000원">원금 대비</span><b class="neg">-3.01%</b></div><div class="prow"><span class="badge us">US</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-$2,661.99</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 16건">실현(브로커) <span class="neg">-$2,272.96</span></span> <span class="dim">(8건 산출불가)</span><span class="pl">평가 <span class="pos">+$623.60</span></span><span class="dim" title="투입원금 $40,000.00">원금 대비</span><b class="neg">-5.10%</b></div><div class="dim" style="font-size:.72rem;margin-top:6px">계좌 = 실제 잔고(현금+평가) 대비 투입원금 — 정시 계좌현황 보고와 같은 산식. 일지 = 이 사이트에 기록된 거래의 체결가 기준 실현·평가 손익(수수료·세금 제외, 2026-07-05 기록 개시 이전 거래 미포함)이라 계좌 수치와 차이가 납니다. 실현손익에는 보유중 종목의 부분매도 체결분이 포함됩니다. 국장/미장은 통화가 달라 합산하지 않습니다.</div></div><div class="card">
-<div class="dim">예측/확정 중앙 (이번 달): 예측 1.60x (n=48) · 확정 2.01x (n=48)</div><div class="dim">마지막 갱신: 2026-12-02 21:02 KST</div><div class="dim" data-jp-asof hidden></div>
+<div class="nav"><a class="nv" href="index.html">보유중</a><a class="nv" href="all.html">전체 거래</a><select class="nvsel on" onchange="if(this.value)location.href=this.value"><option value="">월별 거래 ▾</option><option value="month-2026-12.html">2026.12</option><option value="month-2026-11.html">2026.11</option><option value="month-2026-10.html" selected>2026.10</option><option value="month-2026-09.html">2026.09</option></select><a class="nv" href="rebuy.html">재매수 대상 (0)</a><a class="nv proto" href="prototype.html" style="margin-left:auto">🧪 Prototype</a></div><div class="card perf"><div class="ph">전체 실적<span class="dim"> (계좌 기준 + 일지 집계 · Prototype 제외)</span></div><div class="prow"><span class="pl">보유 11건</span><span class="pl">청산 108건</span><span class="pl">승률 21%</span><span class="pl">평균 -3.55%</span><span class="pl dim" title="청산건 개별 수익률의 자 — 브로커 평단(원장 정정열) 우선, 없으면 전기간 매수 가중평균 [CLEANUP-SETTLE-20260927-B2 #06]">브로커 평단 82 · 전기간 평균 26</span></div><div class="prow"><span class="badge kr">KR</span><span class="tag">계좌</span><span class="pl" title="현금 53,554원 + 평가 0원">총자산 53,554원</span><span class="dim">원금 40,000,000원</span><b class="neg">-99.87%</b></div><div class="prow"><span class="badge us">US</span><span class="tag">계좌</span><span class="pl" title="투입원금 + 기초 잔액 포함 누적 손익 · 장부 기준 12-02 20:30 · 사이징 기준 자산 $41,065.47 (원금 하한 미적용)">순자산 $36,865.83</span><span class="dim">원금 $40,000.00</span><b class="neg">-7.84%</b></div><div class="prow"><span class="badge kr">KR</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-2,121,815원</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 65건">실현(브로커) <span class="neg">-2,646,976원</span></span> <span class="dim">(7건 산출불가)</span><span class="pl">평가 <span class="pos">+0원</span></span><span class="dim" title="투입원금 40,000,000원">원금 대비</span><b class="neg">-5.30%</b></div><div class="prow"><span class="badge us">US</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-$4,784.73</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 111건">실현(브로커) <span class="neg">-$3,783.17</span></span> <span class="dim">(28건 산출불가)</span><span class="pl">평가 <span class="pos">+$2,518.47</span></span><span class="dim" title="투입원금 $40,000.00">원금 대비</span><b class="neg">-5.67%</b></div></div><div class="card perf"><div class="ph">2026-10 실적<span class="dim"> (매수일 기준)</span></div><div class="prow"><span class="pl">보유 2건</span><span class="pl">청산 43건</span><span class="pl">승률 9%</span><span class="pl">평균 -5.39%</span><span class="pl dim" title="청산건 개별 수익률의 자 — 브로커 평단(원장 정정열) 우선, 없으면 전기간 매수 가중평균 [CLEANUP-SETTLE-20260927-B2 #06]">브로커 평단 35 · 전기간 평균 8</span></div><div class="prow"><span class="badge kr">KR</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-1,203,891원</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 19건">실현(브로커) <span class="neg">-1,985,020원</span></span> <span class="dim">(3건 산출불가)</span><span class="pl">평가 <span class="pos">+0원</span></span><span class="dim" title="투입원금 40,000,000원">원금 대비</span><b class="neg">-3.01%</b></div><div class="prow"><span class="badge us">US</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-$2,661.99</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 16건">실현(브로커) <span class="neg">-$2,272.96</span></span> <span class="dim">(8건 산출불가)</span><span class="pl">평가 <span class="pos">+$623.60</span></span><span class="dim" title="투입원금 $40,000.00">원금 대비</span><b class="neg">-5.10%</b></div><div class="dim" style="font-size:.72rem;margin-top:6px">계좌 = 실제 잔고(현금+평가) 대비 투입원금 — 정시 계좌현황 보고와 같은 산식. 일지 = 이 사이트에 기록된 거래의 체결가 기준 실현·평가 손익(수수료·세금 제외, 2026-07-05 기록 개시 이전 거래 미포함)이라 계좌 수치와 차이가 납니다. 실현손익에는 보유중 종목의 부분매도 체결분이 포함됩니다. 국장/미장은 통화가 달라 합산하지 않습니다.</div></div><div class="card">
+<div class="dim">예측/확정 중앙 (이번 달): 예측 1.60x (n=48) · 확정 2.01x (n=48)</div><div class="dim">마지막 갱신: 2026-12-02 21:24 KST</div><div class="dim" data-jp-asof hidden></div>
 </div><div class="fbar">
  <div class="frow"><span class="flab">시장</span>
   <button class="on" onclick="setf('mkt','ALL',this)">전체</button>
@@ -256,7 +256,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/HP_20261031.html"><span class="tk">HP ☀️</span></a>
      <span class="nm sx">헬머리치 앤 페인</span><span class="secw"><span class="sec1" style="background:#DC2626" title="섹터">에너지(시추)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86"><span class="badge us">US</span> 26.10.31 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>46주</b> @ <b>$42.39</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="56"><span class="badge us">US</span> 26.10.31 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>46주</b> @ <b>$42.39</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.03 @ $38.95 · 1일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$38.95</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.12%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.19x">예측 1.83x → 확정 2.09x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.6%</span></div></div>
@@ -277,7 +277,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/TGTX_20261031.html"><span class="tk">TGTX</span></a>
      <span class="nm sx">TG 테라퓨틱스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(바이오)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="84"><span class="badge us">US</span> 26.10.31 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>33주</b> @ <b>$60.13</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="55"><span class="badge us">US</span> 26.10.31 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>33주</b> @ <b>$60.13</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.10 @ $55.25 · 6일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$55.25</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.11%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.85x">예측 1.60x → 확정 1.61x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.9%</span></div></div>
@@ -298,7 +298,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/LNG_20261031.html"><span class="tk">LNG</span></a>
      <span class="nm sx">셰니어 에너지</span><span class="secw"><span class="sec1" style="background:#DC2626" title="섹터">에너지(미드스트림)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="85"><span class="badge us">US</span> 26.10.31 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>6주</b> @ <b>$327.63</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="55"><span class="badge us">US</span> 26.10.31 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>6주</b> @ <b>$327.63</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.04 @ $300.29 · 3일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$300.29</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.34%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.26x">예측 1.60x → 확정 2.22x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.0%</span></div></div>
@@ -319,7 +319,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/WST_20261029.html"><span class="tk">WST</span></a>
      <span class="nm sx">웨스트 파마슈티컬 서비시스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(의료용품)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86"><span class="badge us">US</span> 26.10.29 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>4주</b> @ <b>$416.99</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="55"><span class="badge us">US</span> 26.10.29 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>4주</b> @ <b>$416.99</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.06 @ $388.16 · 6일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$388.16</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-6.91%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.16x">예측 1.74x → 확정 3.35x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.9%</span></div></div>
@@ -340,7 +340,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/VTRS_20261029.html"><span class="tk">VTRS</span></a>
      <span class="nm sx">비아트리스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(특수제약)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="90"><span class="badge us">US</span> 26.10.29 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>104주</b> @ <b>$19.05</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="59"><span class="badge us">US</span> 26.10.29 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>104주</b> @ <b>$19.05</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.30 @ $19.23 · 1일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$19.23</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+0.94%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 6.09x">예측 1.71x → 확정 1.25x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.6%</span></div></div>
@@ -361,7 +361,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/MANH_20261029.html"><span class="tk">MANH</span></a>
      <span class="nm sx">맨해튼 어소시에이츠</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(응용SW)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="87"><span class="badge us">US</span> 26.10.29 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>8주</b> @ <b>$244.29</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="56"><span class="badge us">US</span> 26.10.29 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>8주</b> @ <b>$244.29</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.29 @ $238.83 · 1일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$238.83</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-2.24%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.77x">예측 2.11x → 확정 2.60x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.6%</span></div></div>
@@ -382,7 +382,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/052460_20261028.html"><span class="tk">052460 ☀️</span></a>
      <span class="nm sx">아이크래프트</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(IT서비스)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="94"><span class="badge kr">KR</span> 26.10.28 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>288주</b> @ <b>₩6,865</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="63"><span class="badge kr">KR</span> 26.10.28 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>288주</b> @ <b>₩6,865</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.30 @ ₩6,300 · 2일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">6,300원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.23%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.96x">예측 1.42x → 확정 1.41x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.3%</span></div></div>
@@ -403,7 +403,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/003010_20261028.html"><span class="tk">003010</span></a>
      <span class="nm sx">혜인</span><span class="secw"><span class="sec1" style="background:#B45309" title="섹터">산업(기계)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="93"><span class="badge kr">KR</span> 26.10.28 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>226주</b> @ <b>₩8,770</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="62"><span class="badge kr">KR</span> 26.10.28 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>226주</b> @ <b>₩8,770</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.28 @ ₩8,760 · 0일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">8,760원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-0.11%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.08x">예측 1.53x → 확정 1.07x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.9%</span></div></div>
@@ -424,7 +424,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/080580_20261028.html"><span class="tk">080580 ☀️</span></a>
      <span class="nm sx">오킨스전자</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(반도체)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="94"><span class="badge kr">KR</span> 26.10.28 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>70주</b> @ <b>₩28,000</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="63"><span class="badge kr">KR</span> 26.10.28 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>70주</b> @ <b>₩28,000</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.29 @ ₩27,950 · 1일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">27,950원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-0.18%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.79x">예측 1.42x → 확정 3.53x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.0%</span></div></div>
@@ -445,7 +445,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/005160_20261027.html"><span class="tk">005160</span></a>
      <span class="nm sx">동국산업</span><span class="secw"><span class="sec1" style="background:#475569" title="섹터">소재(철강)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="92"><span class="badge kr">KR</span> 26.10.27 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>521주</b> @ <b>₩3,800</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="62"><span class="badge kr">KR</span> 26.10.27 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>521주</b> @ <b>₩3,800</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.28 @ ₩3,880 · 1일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">3,880원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+2.11%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.59x">예측 1.43x → 확정 1.46x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.9%</span></div></div>
@@ -466,7 +466,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/098120_20261027.html"><span class="tk">098120</span></a>
      <span class="nm sx">마이크로컨텍솔</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(반도체)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="93"><span class="badge kr">KR</span> 26.10.27 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>44주</b> @ <b>₩45,100</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="63"><span class="badge kr">KR</span> 26.10.27 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>44주</b> @ <b>₩45,100</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.27 @ ₩47,150 · 0일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">47,150원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+4.55%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.77x">예측 1.43x → 확정 1.83x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.0%</span></div></div>
@@ -487,7 +487,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/252990_20261027.html"><span class="tk">252990</span></a>
      <span class="nm sx">샘씨엔에스</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(반도체)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="94"><span class="badge kr">KR</span> 26.10.27 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>121주</b> @ <b>₩16,270</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="64"><span class="badge kr">KR</span> 26.10.27 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>121주</b> @ <b>₩16,270</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.30 @ ₩16,230 · 3일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">16,230원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-0.25%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.09x">예측 1.49x → 확정 1.91x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.9%</span></div></div>
@@ -508,7 +508,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/091580_20261027.html"><span class="tk">091580 ☀️</span></a>
      <span class="nm sx">상신이디피</span><span class="secw"><span class="sec1" style="background:#B45309" title="섹터">산업(전기제품)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="93"><span class="badge kr">KR</span> 26.10.27 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>76주</b> @ <b>₩26,089</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="63"><span class="badge kr">KR</span> 26.10.27 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>76주</b> @ <b>₩26,089</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.03 @ ₩23,950 · 5일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">23,950원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.20%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.57x">예측 1.42x → 확정 1.42x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.8%</span></div></div>
@@ -529,7 +529,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/028050_20261027.html"><span class="tk">028050 ☀️</span></a>
      <span class="nm sx">삼성E&amp;A</span><span class="secw"><span class="sec1" style="background:#B45309" title="섹터">산업(건설)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="91"><span class="badge kr">KR</span> 26.10.27 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>31주</b> @ <b>₩62,150</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="61"><span class="badge kr">KR</span> 26.10.27 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>31주</b> @ <b>₩62,150</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.05 @ ₩65,300 · 7일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">65,300원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+5.07%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 6.20x">예측 1.69x → 확정 2.29x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.0%</span></div></div>
@@ -550,7 +550,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/PACS_20261024.html"><span class="tk">PACS</span></a>
      <span class="nm sx">팍스 그룹</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(의료시설)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="87"><span class="badge us">US</span> 26.10.24 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>40주</b> @ <b>$48.80</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="57"><span class="badge us">US</span> 26.10.24 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>40주</b> @ <b>$48.80</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.02 @ $46.72 · 6일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$46.72</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-4.26%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.90x">예측 1.62x → 확정 1.99x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.6%</span></div></div>
@@ -571,7 +571,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/VET_20261024.html"><span class="tk">VET ☀️</span></a>
      <span class="nm sx">버밀리언 에너지</span><span class="secw"><span class="sec1" style="background:#DC2626" title="섹터">에너지(석유가스개발)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="89"><span class="badge us">US</span> 26.10.24 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>139주</b> @ <b>$14.29</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="59"><span class="badge us">US</span> 26.10.24 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>139주</b> @ <b>$14.29</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.02 @ $13.01 · 6일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$13.01</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.95%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.85x">예측 1.84x → 확정 1.65x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.0%</span></div></div>
@@ -592,7 +592,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/BWLP_20260825-L2.html"><span class="tk">BWLP</span></a>
      <span class="nm sx">BW LPG</span><span class="secw"><span class="sec1" style="background:#DC2626" title="섹터">에너지(미드스트림)</span></span> <span class="badge" title="같은 종목의 2개 왕복 중 2번째. 원장을 시간순으로 훑어 매도 누계가 매수 누계에 도달한 시점마다 끊었다.">2/2다리</span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="85"><span class="badge us">US</span> 26.10.23 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>77주</b> @ <b>$25.60</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="55"><span class="badge us">US</span> 26.10.23 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>77주</b> @ <b>$25.60</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.26 @ $26.03 · 1일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$26.03</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+1.68%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.19x">예측 1.75x → 확정 1.23x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.3%</span></div></div>
@@ -613,7 +613,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/RNG_20261023.html"><span class="tk">RNG</span></a>
      <span class="nm sx">링센트럴</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(응용SW)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86"><span class="badge us">US</span> 26.10.23 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>23주</b> @ <b>$83.39</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="56"><span class="badge us">US</span> 26.10.23 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>23주</b> @ <b>$83.39</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.03 @ $76.14 · 7일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$76.14</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.69%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 7.10x">예측 2.14x → 확정 3.06x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.1%</span></div></div>
@@ -634,7 +634,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/E_20261023.html"><span class="tk">E</span></a>
      <span class="nm sx">애니 SpA(ADR)</span><span class="secw"><span class="sec1" style="background:#DC2626" title="섹터">에너지(종합석유)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="84"><span class="badge us">US</span> 26.10.23 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>32주</b> @ <b>$61.41</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="53"><span class="badge us">US</span> 26.10.23 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>32주</b> @ <b>$61.41</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.05 @ $56.48 · 8일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$56.48</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.03%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 8.09x">예측 1.86x → 확정 1.86x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.9%</span></div></div>
@@ -655,7 +655,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/QLYS_20261023.html"><span class="tk">QLYS ☀️</span></a>
      <span class="nm sx">퀄리스</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(인프라SW)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86"><span class="badge us">US</span> 26.10.23 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>9주</b> @ <b>$206.14</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="55"><span class="badge us">US</span> 26.10.23 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>9주</b> @ <b>$206.14</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.03 @ $204.95 · 8일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$204.95</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-0.57%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.89x">예측 1.60x → 확정 1.81x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.6%</span></div></div>
@@ -676,7 +676,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/CRL_20261023.html"><span class="tk">CRL</span></a>
      <span class="nm sx">찰스 리버 래버러토리스 인터내셔널</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(진단·연구)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="85"><span class="badge us">US</span> 26.10.23 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>5주</b> @ <b>$351.07</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="54"><span class="badge us">US</span> 26.10.23 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>5주</b> @ <b>$351.07</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.23 @ $336.07 · 1일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$336.07</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-4.27%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.32x">예측 2.08x → 확정 2.72x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.6%</span></div></div>
@@ -697,7 +697,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/APPN_20261023.html"><span class="tk">APPN ☀️</span></a>
      <span class="nm sx">애피안</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(인프라SW)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86"><span class="badge us">US</span> 26.10.23 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>39주</b> @ <b>$50.74</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="56"><span class="badge us">US</span> 26.10.23 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>39주</b> @ <b>$50.74</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.10 @ $49.75 · 13일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$49.75</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-1.95%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.22x">예측 1.60x → 확정 2.10x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.6%</span></div></div>
@@ -718,7 +718,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/PRCH_20261022.html"><span class="tk">PRCH</span></a>
      <span class="nm sx">포치 그룹</span><span class="secw"><span class="sec1" style="background:#059669" title="섹터">금융(손해보험)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="89"><span class="badge us">US</span> 26.10.22 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>107주</b> @ <b>$18.55</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="58"><span class="badge us">US</span> 26.10.22 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>107주</b> @ <b>$18.55</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.29 @ $16.85 · 5일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$16.85</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-9.16%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.19x">예측 1.65x → 확정 1.79x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.7%</span></div></div>
@@ -739,7 +739,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/059090_20261021.html"><span class="tk">059090</span></a>
      <span class="nm sx">미코</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(반도체)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="89"><span class="badge kr">KR</span> 26.10.21 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>91주</b> @ <b>₩21,551</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="59"><span class="badge kr">KR</span> 26.10.21 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>91주</b> @ <b>₩21,551</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.26 @ ₩20,100 · 3일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">20,100원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-6.73%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.20x">예측 1.41x → 확정 0.79x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.9%</span></div></div>
@@ -760,7 +760,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/144960_20261020.html"><span class="tk">144960</span></a>
      <span class="nm sx">뉴파워프라즈마</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(반도체)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="97"><span class="badge kr">KR</span> 26.10.20 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>149주</b> @ <b>₩13,244</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="66"><span class="badge kr">KR</span> 26.10.20 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>149주</b> @ <b>₩13,244</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.02 @ ₩13,212 · 9일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">13,212원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-0.24%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.72x">예측 1.45x → 확정 1.79x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.0%</span></div></div>
@@ -781,7 +781,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/006400_20261019.html"><span class="tk">006400 ☀️</span></a>
      <span class="nm sx">삼성SDI</span><span class="secw"><span class="sec1" style="background:#B45309" title="섹터">산업(전기제품)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="93"><span class="badge kr">KR</span> 26.10.19 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>3주</b> @ <b>₩575,000</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="63"><span class="badge kr">KR</span> 26.10.19 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>3주</b> @ <b>₩575,000</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.22 @ ₩528,000 · 3일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">528,000원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.17%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.48x">예측 1.67x → 확정 2.36x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.3%</span></div></div>
@@ -802,7 +802,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/091580_20261019.html"><span class="tk">091580 ☀️</span></a>
      <span class="nm sx">상신이디피</span><span class="secw"><span class="sec1" style="background:#B45309" title="섹터">산업(전기제품)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="92"><span class="badge kr">KR</span> 26.10.19 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>77주</b> @ <b>₩25,400</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="62"><span class="badge kr">KR</span> 26.10.19 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>77주</b> @ <b>₩25,400</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.23 @ ₩23,313 · 4일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">23,313원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.22%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.19x">예측 1.52x → 확정 1.82x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.8%</span></div></div>
@@ -823,7 +823,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/CBRL_20261017.html"><span class="tk">CBRL</span></a>
      <span class="nm sx">크래커 배럴 올드 컨트리 스토어</span><span class="secw"><span class="sec1" style="background:#BE185D" title="섹터">경기소비(외식)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86"><span class="badge us">US</span> 26.10.17 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>28주</b> @ <b>$69.48</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="56"><span class="badge us">US</span> 26.10.17 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>28주</b> @ <b>$69.48</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.10 @ $66.29 · 16일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$66.29</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-4.59%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.03x">예측 1.65x → 확정 2.03x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.6%</span></div></div>
@@ -844,7 +844,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/RPRX_20261017.html"><span class="tk">RPRX</span></a>
      <span class="nm sx">로열티 파마</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(바이오)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="83"><span class="badge us">US</span> 26.10.17 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>32주</b> @ <b>$61.13</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="53"><span class="badge us">US</span> 26.10.17 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>32주</b> @ <b>$61.13</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-02">경과 보유</span> <span class="pe2">31일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2" data-jp-tk="RPRX" data-jp-m="US" data-jp-sd="20261201"><div class="p1"><span class="px up" title="현재가 — 손익 % 계산에 쓴 가격">$69.80</span><span class="dc up" title="당일 등락률 = 마지막 정규장(2026-12-01) 확정 종가 69.8 ÷ 직전 정규장(2026-11-30) 확정 종가 69.5 − 1 (차트 확정 봉 자료)">(↑+0.43%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+14.19%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-02T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 MA50 $63.54</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.95x">예측 1.60x → 확정 1.93x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.2%</span></div></div>
@@ -865,7 +865,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/AMN_20261017.html"><span class="tk">AMN</span></a>
      <span class="nm sx">AMN 헬스케어 서비시스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(의료시설)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86"><span class="badge us">US</span> 26.10.17 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>49주</b> @ <b>$40.55</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="56"><span class="badge us">US</span> 26.10.17 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>49주</b> @ <b>$40.55</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.09 @ $36.50 · 16일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$36.50</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-10.00%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.29x">예측 1.63x → 확정 2.29x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.9%</span></div></div>
@@ -886,7 +886,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/219130_20261016.html"><span class="tk">219130</span></a>
      <span class="nm sx">타이거일렉</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(반도체)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="92"><span class="badge kr">KR</span> 26.10.16 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>24주</b> @ <b>₩82,567</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="62"><span class="badge kr">KR</span> 26.10.16 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>24주</b> @ <b>₩82,567</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.23 @ ₩78,816 · 5일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">78,816원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-4.54%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.63x">예측 1.40x → 확정 1.66x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.0%</span></div></div>
@@ -907,7 +907,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/064290_20261016.html"><span class="tk">064290 ☀️</span></a>
      <span class="nm sx">인텍플러스</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(반도체)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="92"><span class="badge kr">KR</span> 26.10.16 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>35주</b> @ <b>₩55,091</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="62"><span class="badge kr">KR</span> 26.10.16 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>35주</b> @ <b>₩55,091</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.23 @ ₩52,800 · 5일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">52,800원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-4.16%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.40x">예측 1.80x → 확정 1.98x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.4%</span></div></div>
@@ -928,7 +928,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/FTRE_20261016.html"><span class="tk">FTRE ☀️</span></a>
      <span class="nm sx">포트리아 홀딩스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(바이오)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86"><span class="badge us">US</span> 26.10.16 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>86주</b> @ <b>$23.03</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="56"><span class="badge us">US</span> 26.10.16 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>86주</b> @ <b>$23.03</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.29 @ $22.77 · 10일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$22.77</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-1.11%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.80x">예측 1.60x → 확정 2.03x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.9%</span></div></div>
@@ -949,7 +949,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/VEEV_20261016.html"><span class="tk">VEEV ☀️</span></a>
      <span class="nm sx">비바 시스템즈</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(헬스IT)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="84"><span class="badge us">US</span> 26.10.16 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>6주</b> @ <b>$312.95</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="55"><span class="badge us">US</span> 26.10.16 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>6주</b> @ <b>$312.95</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.06 @ $306.25 · 15일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$306.25</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-2.14%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.24x">예측 1.60x → 확정 1.68x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.1%</span></div></div>
@@ -970,7 +970,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/GCT_20261015.html"><span class="tk">GCT</span></a>
      <span class="nm sx">기가클라우드 테크놀로지</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(인프라SW)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="85"><span class="badge us">US</span> 26.10.15 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>33주</b> @ <b>$58.58</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="56"><span class="badge us">US</span> 26.10.15 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>33주</b> @ <b>$58.58</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-02">경과 보유</span> <span class="pe2">32일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2" data-jp-tk="GCT" data-jp-m="US" data-jp-sd="20261201"><div class="p1"><span class="px up" title="현재가 — 손익 % 계산에 쓴 가격">$69.05</span><span class="dc up" title="당일 등락률 = 마지막 정규장(2026-12-01) 확정 종가 69.55 ÷ 직전 정규장(2026-11-30) 확정 종가 67.35 − 1 (차트 확정 봉 자료)">(↑+3.27%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+17.88%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-02T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 MA50 $58.93</span><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.83x">예측 1.62x → 확정 1.79x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.6%</span></div></div>
@@ -991,7 +991,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/KNSA_20261015.html"><span class="tk">KNSA</span></a>
      <span class="nm sx">키닉사 파마슈티컬스 인터내셔널</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(특수제약)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="85"><span class="badge us">US</span> 26.10.15 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>24주</b> @ <b>$82.40</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="56"><span class="badge us">US</span> 26.10.15 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>24주</b> @ <b>$82.40</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.24 @ $77.10 · 6일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$77.10</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-6.43%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.42x">예측 1.64x → 확정 3.01x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.5%</span></div></div>
@@ -1012,7 +1012,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/HALO_20261015.html"><span class="tk">HALO</span></a>
      <span class="nm sx">할로자임 테라퓨틱스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(바이오)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="87"><span class="badge us">US</span> 26.10.15 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>16주</b> @ <b>$118.23</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="57"><span class="badge us">US</span> 26.10.15 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>16주</b> @ <b>$118.23</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.09 @ $103.76 · 18일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$103.76</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-12.24%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.17x">예측 1.73x → 확정 1.62x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.9%</span></div></div>
@@ -1033,7 +1033,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/TALO_20261014.html"><span class="tk">TALO</span></a>
      <span class="nm sx">탈로스 에너지</span><span class="secw"><span class="sec1" style="background:#DC2626" title="섹터">에너지(석유가스개발)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="87"><span class="badge us">US</span> 26.10.14 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>112주</b> @ <b>$17.68</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="57"><span class="badge us">US</span> 26.10.14 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>112주</b> @ <b>$17.68</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.03 @ $16.52 · 14일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$16.52</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-6.55%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.24x">예측 3.18x → 확정 3.35x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.8%</span></div></div>
@@ -1054,7 +1054,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/TEN_20261013.html"><span class="tk">TEN</span></a>
      <span class="nm sx">차코스 에너지 내비게이션</span><span class="secw"><span class="sec1" style="background:#DC2626" title="섹터">에너지(미드스트림)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="84"><span class="badge us">US</span> 26.10.13 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>36주</b> @ <b>$54.31</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="55"><span class="badge us">US</span> 26.10.13 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>36주</b> @ <b>$54.31</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.20 @ $49.84 · 5일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$49.84</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.23%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.10x">예측 1.69x → 확정 2.07x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.6%</span></div></div>
@@ -1075,7 +1075,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/DHT_20261012.html"><span class="tk">DHT</span></a>
      <span class="nm sx">DHT 홀딩스</span><span class="secw"><span class="sec1" style="background:#DC2626" title="섹터">에너지(미드스트림)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="84"><span class="badge us">US</span> 26.10.12 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>75주</b> @ <b>$26.32</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="55"><span class="badge us">US</span> 26.10.12 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>75주</b> @ <b>$26.32</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.15 @ $23.83 · 3일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$23.83</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-9.46%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.21x">예측 1.60x → 확정 2.13x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+5.0%</span></div></div>
@@ -1096,7 +1096,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/028670_20261012.html"><span class="tk">028670</span></a>
      <span class="nm sx">팬오션</span><span class="secw"><span class="sec1" style="background:#B45309" title="섹터">산업(해운)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="91"><span class="badge kr">KR</span> 26.10.12 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>310주</b> @ <b>₩6,370</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="62"><span class="badge kr">KR</span> 26.10.12 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>310주</b> @ <b>₩6,370</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.23 @ ₩6,220 · 9일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">6,220원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-2.35%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.19x">예측 1.41x → 확정 3.00x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.8%</span></div></div>
@@ -1117,7 +1117,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/059090_20261008.html"><span class="tk">059090</span></a>
      <span class="nm sx">미코</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(반도체)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="93"><span class="badge kr">KR</span> 26.10.08 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>81주</b> @ <b>₩24,200</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="62"><span class="badge kr">KR</span> 26.10.08 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>81주</b> @ <b>₩24,200</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.15 @ ₩22,165 · 4일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">22,165원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.41%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.39x">예측 1.47x → 확정 2.93x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.4%</span></div></div>
@@ -1138,7 +1138,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/192820_20261007.html"><span class="tk">192820 ☀️</span></a>
      <span class="nm sx">코스맥스</span><span class="secw"><span class="sec1" style="background:#65A30D" title="섹터">필수소비(화장품)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="93"><span class="badge kr">KR</span> 26.10.07 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>6주</b> @ <b>₩301,000</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="63"><span class="badge kr">KR</span> 26.10.07 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>6주</b> @ <b>₩301,000</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.15 @ ₩273,000 · 5일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">273,000원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-9.30%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.05x">예측 1.41x → 확정 1.52x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.3%</span></div></div>
@@ -1159,7 +1159,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/096530_20261007.html"><span class="tk">096530</span></a>
      <span class="nm sx">씨젠</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(생명과학도구)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="94"><span class="badge kr">KR</span> 26.10.07 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>50주</b> @ <b>₩38,900</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="64"><span class="badge kr">KR</span> 26.10.07 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>50주</b> @ <b>₩38,900</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.15 @ ₩35,200 · 5일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">35,200원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-9.51%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.30x">예측 1.42x → 확정 2.92x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.5%</span></div></div>
@@ -1180,7 +1180,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/003350_20261007.html"><span class="tk">003350 ☀️</span></a>
      <span class="nm sx">한국화장품제조</span><span class="secw"><span class="sec1" style="background:#65A30D" title="섹터">필수소비(화장품)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="95"><span class="badge kr">KR</span> 26.10.07 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>122주</b> @ <b>₩16,160</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="64"><span class="badge kr">KR</span> 26.10.07 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>122주</b> @ <b>₩16,160</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.13 @ ₩14,732 · 3일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">14,732원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.84%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.14x">예측 1.41x → 확정 3.47x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.5%</span></div></div>
@@ -1201,7 +1201,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/041960_20261007.html"><span class="tk">041960 ☀️</span></a>
      <span class="nm sx">코미팜</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(제약)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="93"><span class="badge kr">KR</span> 26.10.07 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>177주</b> @ <b>₩11,180</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="63"><span class="badge kr">KR</span> 26.10.07 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>177주</b> @ <b>₩11,180</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.19 @ ₩10,276 · 7일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">10,276원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.09%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 5.82x">예측 1.66x → 확정 2.80x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.8%</span></div></div>
@@ -1222,7 +1222,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/083450_20261001.html"><span class="tk">083450 ☀️</span></a>
      <span class="nm sx">GST</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(반도체)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="93"><span class="badge kr">KR</span> 26.10.01 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>36주</b> @ <b>₩53,600</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="64"><span class="badge kr">KR</span> 26.10.01 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>36주</b> @ <b>₩53,600</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.10.15 @ ₩47,156 · 8일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">47,156원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-12.02%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.22x">예측 1.63x → 확정 2.56x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.4%</span></div></div>
@@ -1243,7 +1243,7 @@ h1 .secw { margin-left:8px; }
   <div class="hl">
    <div class="l1"><a href="stocks/396300_20261001.html"><span class="tk">396300 ☀️</span></a>
      <span class="nm sx">HT로보틱스</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(전자장비)</span></span></div>
-   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="92"><span class="badge kr">KR</span> 26.10.01 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>343주</b> @ <b>₩5,750</b></span></div></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="63"><span class="badge kr">KR</span> 26.10.01 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>343주</b> @ <b>₩5,750</b></span></div></div>
    <div class="l2 l2b pl-l2b"><span class="badge closed">청산</span> <span class="pe2" title="청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수">26.11.05 @ ₩7,620 · 23일 보유</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">7,620원</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+32.52%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.89x">예측 1.42x → 확정 6.29x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.9%</span></div></div>
@@ -1304,5 +1304,5 @@ function apply(){
   const nr=document.getElementById('nores'); if(nr) nr.style.display = n?'none':'block';
 }
 </script>
-<script src="jlive.v1.js?v=pl1" data-cfg='{"u":"https://jochan85-bot.github.io/mt-jpx-3016e9/p.json","price":1,"chart":0,"built":"2026-12-02T21:02:16+09:00","lag":25}' defer></script>
+<script src="jlive.v1.js?v=pl1" data-cfg='{"u":"https://jochan85-bot.github.io/mt-jpx-3016e9/p.json","price":1,"chart":0,"built":"2026-12-02T21:24:09+09:00","lag":25}' defer></script>
 </body></html>
