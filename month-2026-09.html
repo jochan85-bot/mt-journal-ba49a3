@@ -155,12 +155,29 @@ a:hover { text-decoration:underline; }
         padding:0 6px; margin-left:3px; line-height:1.4; }
 h1 .secw { margin-left:8px; }
 .gh { margin:12px 2px 2px; font-size:.85rem; font-weight:700; color:var(--accent); }
+
+/* [JOURNAL-CARD-LAYOUT-20261202] 우측 열: 가격+손익 % 한 줄(손익 % 축소) · 손절 칩 · 예측→확정+피벗 한 행 */
+.rt .prl { display:flex; align-items:baseline; justify-content:flex-end; gap:5px; white-space:nowrap; }
+.rt .prl .px { font-size:0.72rem; color:var(--dim); font-weight:400; }
+.rt .prl .pos, .rt .prl .neg, .rt .prl .dim { font-size:0.84rem; }
+.rt .ev.stp { font-size:0.64rem; color:#cbd0de; }
+.rt .ev.stp.na { color:#9ca3af; border-color:var(--border); background:#171a24; }
+.rt .evr { display:flex; justify-content:flex-end; align-items:center; gap:4px; margin-top:2px; flex-wrap:nowrap; }
+.rt .evr .ev { display:inline-block; margin:0; width:auto; font-size:0.64rem; }
+@media (max-width:520px) {
+  .rt .prl { gap:4px; }
+  .rt .prl .px { font-size:0.66rem; }
+  .rt .prl .pos, .rt .prl .neg, .rt .prl .dim { font-size:0.78rem; }
+  .rt .ev.stp { font-size:0.6rem; }
+  .rt .evr { gap:3px; }
+  .rt .evr .ev { font-size:0.58rem; padding:1px 4px; }
+}
 </style></head>
 <body>
 <h1>📓 매매일지 · 2026-09</h1>
 <div class="dim">매수일 기준 월별 기록 · 2026-09-07 이후 정상 거래 · Prototype 제외</div>
-<div class="nav"><a class="nv" href="index.html">보유중</a><a class="nv" href="all.html">전체 거래</a><select class="nvsel on" onchange="if(this.value)location.href=this.value"><option value="">월별 거래 ▾</option><option value="month-2026-12.html">2026.12</option><option value="month-2026-11.html">2026.11</option><option value="month-2026-10.html">2026.10</option><option value="month-2026-09.html" selected>2026.09</option></select><a class="nv" href="rebuy.html">재매수 대상 (0)</a><a class="nv proto" href="prototype.html" style="margin-left:auto">🧪 Prototype</a></div><div class="card perf"><div class="ph">전체 실적<span class="dim"> (계좌 기준 + 일지 집계 · Prototype 제외)</span></div><div class="prow"><span class="pl">보유 11건</span><span class="pl">청산 108건</span><span class="pl">승률 21%</span><span class="pl">평균 -3.55%</span><span class="pl dim" title="청산건 개별 수익률의 자 — 브로커 평단(원장 정정열) 우선, 없으면 전기간 매수 가중평균 [CLEANUP-SETTLE-20260927-B2 #06]">브로커 평단 82 · 전기간 평균 26</span></div><div class="prow"><span class="badge kr">KR</span><span class="tag">계좌</span><span class="pl" title="현금 53,554원 + 평가 0원">총자산 53,554원</span><span class="dim">원금 40,000,000원</span><b class="neg">-99.87%</b></div><div class="prow"><span class="badge us">US</span><span class="tag">계좌</span><span class="pl" title="투입원금 + 기초 잔액 포함 누적 손익 · 장부 기준 12-02 07:50 · 사이징 기준 자산 $40,885.10 (원금 하한 미적용)">순자산 $36,685.46</span><span class="dim">원금 $40,000.00</span><b class="neg">-8.29%</b></div><div class="prow"><span class="badge kr">KR</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-2,121,815원</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 65건">실현(브로커) <span class="neg">-2,646,976원</span></span> <span class="dim">(7건 산출불가)</span><span class="pl">평가 <span class="pos">+0원</span></span><span class="dim" title="투입원금 40,000,000원">원금 대비</span><b class="neg">-5.30%</b></div><div class="prow"><span class="badge us">US</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-$4,784.73</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 111건">실현(브로커) <span class="neg">-$3,783.17</span></span> <span class="dim">(28건 산출불가)</span><span class="pl">평가 <span class="pos">+$2,597.28</span></span><span class="dim" title="투입원금 $40,000.00">원금 대비</span><b class="neg">-5.47%</b></div></div><div class="card perf"><div class="ph">2026-09 실적<span class="dim"> (매수일 기준)</span></div><div class="prow"><span class="pl">보유 0건</span><span class="pl">청산 41건</span><span class="pl">승률 41%</span><span class="pl">평균 -1.64%</span><span class="pl dim" title="청산건 개별 수익률의 자 — 브로커 평단(원장 정정열) 우선, 없으면 전기간 매수 가중평균 [CLEANUP-SETTLE-20260927-B2 #06]">브로커 평단 36 · 전기간 평균 5</span></div><div class="prow"><span class="badge kr">KR</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-813,774원</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 45건">실현(브로커) <span class="neg">-501,006원</span></span> <span class="dim">(3건 산출불가)</span><span class="pl">평가 <span class="pos">+0원</span></span><span class="dim" title="투입원금 40,000,000원">원금 대비</span><b class="neg">-2.03%</b></div><div class="prow"><span class="badge us">US</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-$415.11</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 85건">실현(브로커) <span class="neg">-$116.47</span></span> <span class="dim">(2건 산출불가)</span><span class="pl">평가 <span class="pos">+$0.00</span></span><span class="dim" title="투입원금 $40,000.00">원금 대비</span><b class="neg">-1.04%</b></div><div class="dim" style="font-size:.72rem;margin-top:6px">계좌 = 실제 잔고(현금+평가) 대비 투입원금 — 정시 계좌현황 보고와 같은 산식. 일지 = 이 사이트에 기록된 거래의 체결가 기준 실현·평가 손익(수수료·세금 제외, 2026-07-05 기록 개시 이전 거래 미포함)이라 계좌 수치와 차이가 납니다. 실현손익에는 보유중 종목의 부분매도 체결분이 포함됩니다. 국장/미장은 통화가 달라 합산하지 않습니다.</div></div><div class="card">
-<div class="dim">예측/확정 중앙 (이번 달): 예측 1.61x (n=41) · 확정 1.97x (n=41)</div><div class="dim">마지막 갱신: 2026-12-02 09:20 KST</div>
+<div class="nav"><a class="nv" href="index.html">보유중</a><a class="nv" href="all.html">전체 거래</a><select class="nvsel on" onchange="if(this.value)location.href=this.value"><option value="">월별 거래 ▾</option><option value="month-2026-12.html">2026.12</option><option value="month-2026-11.html">2026.11</option><option value="month-2026-10.html">2026.10</option><option value="month-2026-09.html" selected>2026.09</option></select><a class="nv" href="rebuy.html">재매수 대상 (0)</a><a class="nv proto" href="prototype.html" style="margin-left:auto">🧪 Prototype</a></div><div class="card perf"><div class="ph">전체 실적<span class="dim"> (계좌 기준 + 일지 집계 · Prototype 제외)</span></div><div class="prow"><span class="pl">보유 11건</span><span class="pl">청산 108건</span><span class="pl">승률 21%</span><span class="pl">평균 -3.55%</span><span class="pl dim" title="청산건 개별 수익률의 자 — 브로커 평단(원장 정정열) 우선, 없으면 전기간 매수 가중평균 [CLEANUP-SETTLE-20260927-B2 #06]">브로커 평단 82 · 전기간 평균 26</span></div><div class="prow"><span class="badge kr">KR</span><span class="tag">계좌</span><span class="pl" title="현금 53,554원 + 평가 0원">총자산 53,554원</span><span class="dim">원금 40,000,000원</span><b class="neg">-99.87%</b></div><div class="prow"><span class="badge us">US</span><span class="tag">계좌</span><span class="pl" title="투입원금 + 기초 잔액 포함 누적 손익 · 장부 기준 12-02 07:50 · 사이징 기준 자산 $40,885.10 (원금 하한 미적용)">순자산 $36,685.46</span><span class="dim">원금 $40,000.00</span><b class="neg">-8.29%</b></div><div class="prow"><span class="badge kr">KR</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-2,121,815원</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 65건">실현(브로커) <span class="neg">-2,646,976원</span></span> <span class="dim">(7건 산출불가)</span><span class="pl">평가 <span class="pos">+0원</span></span><span class="dim" title="투입원금 40,000,000원">원금 대비</span><b class="neg">-5.30%</b></div><div class="prow"><span class="badge us">US</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-$4,784.73</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 111건">실현(브로커) <span class="neg">-$3,783.17</span></span> <span class="dim">(28건 산출불가)</span><span class="pl">평가 <span class="pos">+$2,544.11</span></span><span class="dim" title="투입원금 $40,000.00">원금 대비</span><b class="neg">-5.60%</b></div></div><div class="card perf"><div class="ph">2026-09 실적<span class="dim"> (매수일 기준)</span></div><div class="prow"><span class="pl">보유 0건</span><span class="pl">청산 41건</span><span class="pl">승률 41%</span><span class="pl">평균 -1.64%</span><span class="pl dim" title="청산건 개별 수익률의 자 — 브로커 평단(원장 정정열) 우선, 없으면 전기간 매수 가중평균 [CLEANUP-SETTLE-20260927-B2 #06]">브로커 평단 36 · 전기간 평균 5</span></div><div class="prow"><span class="badge kr">KR</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-813,774원</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 45건">실현(브로커) <span class="neg">-501,006원</span></span> <span class="dim">(3건 산출불가)</span><span class="pl">평가 <span class="pos">+0원</span></span><span class="dim" title="투입원금 40,000,000원">원금 대비</span><b class="neg">-2.03%</b></div><div class="prow"><span class="badge us">US</span><span class="tag">일지</span><span class="pl">실현 <span class="neg">-$415.11</span></span><span class="pl" title="브로커 이동평균 기준 정정값 [U56-CORRECT-20260922 §4-4] · 85건">실현(브로커) <span class="neg">-$116.47</span></span> <span class="dim">(2건 산출불가)</span><span class="pl">평가 <span class="pos">+$0.00</span></span><span class="dim" title="투입원금 $40,000.00">원금 대비</span><b class="neg">-1.04%</b></div><div class="dim" style="font-size:.72rem;margin-top:6px">계좌 = 실제 잔고(현금+평가) 대비 투입원금 — 정시 계좌현황 보고와 같은 산식. 일지 = 이 사이트에 기록된 거래의 체결가 기준 실현·평가 손익(수수료·세금 제외, 2026-07-05 기록 개시 이전 거래 미포함)이라 계좌 수치와 차이가 납니다. 실현손익에는 보유중 종목의 부분매도 체결분이 포함됩니다. 국장/미장은 통화가 달라 합산하지 않습니다.</div></div><div class="card">
+<div class="dim">예측/확정 중앙 (이번 달): 예측 1.61x (n=41) · 확정 1.97x (n=41)</div><div class="dim">마지막 갱신: 2026-12-02 10:39 KST</div>
 </div><div class="fbar">
  <div class="frow"><span class="flab">시장</span>
   <button class="on" onclick="setf('mkt','ALL',this)">전체</button>
@@ -204,10 +221,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.28 (1일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.29</span></div>
   </div>
-  <div class="rt"><span class="neg">-8.07%</span><span class="ev dim" style="font-size:.62rem" title="정정열 없는 매도행 있음">전기간 평균</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.26x">예측 1.44x → 확정 1.10x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+5.0%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">145,800원</span><span class="neg">-8.07%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.26x">예측 1.44x → 확정 1.10x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+5.0%</span></div></div>
  </div>
- <div class="l3"><span class="rs">RS 86</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>45.9</b></span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.12yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip na" title="kr_no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs">RS 86</span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.12yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>45.9</b></span><span class="chip na" title="kr_no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-22T10:18:25.816555+09:00" data-ret="-0.2283381829938571"
@@ -225,10 +242,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.22 (13일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.10.15</span></div>
   </div>
-  <div class="rt"><span class="neg">-0.23%</span><span class="ev dim" style="font-size:.62rem" title="매도 1건 정정열">브로커 평단</span><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.17x">예측 1.54x → 확정 1.42x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.4%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">15,800원</span><span class="neg">-0.23%</span></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.17x">예측 1.54x → 확정 1.42x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.4%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 95</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>39.5</b></span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2u (1.28yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs hi">RS 95</span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2u (1.28yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>39.5</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="관망"
  data-mon="2026-09"
  data-date="2026-09-21T09:12:54.411584+09:00" data-ret="-0.09216589861751152"
@@ -246,10 +263,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.21 (14일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.10.15</span></div>
   </div>
-  <div class="rt"><span class="neg">-0.09%</span><span class="ev dim" style="font-size:.62rem" title="매도 1건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.99x">예측 1.57x → 확정 2.45x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.0%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">10,840원</span><span class="neg">-0.09%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.99x">예측 1.57x → 확정 2.45x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.0%</span></div></div>
  </div>
- <div class="l3"><span class="rs">RS 88</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>50.1</b></span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.25yr, B1)</b></span><span class="ai" style="background:#e67e22">AI 관망 3</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs">RS 88</span><span class="ai" style="background:#e67e22">AI 관망 3</span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.25yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>50.1</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="매수 고려"
  data-mon="2026-09"
  data-date="2026-09-18T10:11:19.455736+09:00" data-ret="-7.217578457380254"
@@ -267,10 +284,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.18 (3일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.23</span></div>
   </div>
-  <div class="rt"><span class="neg">-7.22%</span><span class="ev dim" style="font-size:.62rem" title="정정열 없는 매도행 있음">전기간 평균</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.69x">예측 2.39x → 확정 3.02x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.6%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">50,100원</span><span class="neg">-7.22%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.69x">예측 2.39x → 확정 3.02x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.6%</span></div></div>
  </div>
- <div class="l3"><span class="rs">RS 84</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>66.9</b></span><span class="chip"><i style="background:#8B6F4E"></i><em>VCP</em> <b>수축이탈</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>7.0%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.25yr, B2)</b></span><span class="ai" style="background:#2ecc71">AI 고려 9</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs">RS 84</span><span class="ai" style="background:#2ecc71">AI 고려 9</span><span class="chip"><i style="background:#8B6F4E"></i><em>VCP</em> <b>수축이탈</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>7.0%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.25yr, B2)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>66.9</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-16T10:23:44.992230+09:00" data-ret="5.642900462702496"
@@ -288,10 +305,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.16 (4일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.22</span></div>
   </div>
-  <div class="rt"><span class="pos">+5.64%</span><span class="ev dim" style="font-size:.62rem" title="매도 2건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.73x">예측 2.13x → 확정 2.67x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.7%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">75,624원</span><span class="pos">+5.64%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.73x">예측 2.13x → 확정 2.67x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.7%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 95</span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측: 컨센서스부재 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2u (1.13yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs hi">RS 95</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2u (1.13yr, B1)</b></span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측: 컨센서스부재 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-16T03:09:59.232038+09:00" data-ret="-0.31948771543148097"
@@ -309,10 +326,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.16 (33일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.10.31</span></div>
   </div>
-  <div class="rt"><span class="neg">-0.32%</span><span class="ev dim" style="font-size:.62rem" title="매도 2건 정정열">브로커 평단</span><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.93x">예측 1.62x → 확정 1.67x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.9%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$231.10</span><span class="neg">-0.32%</span></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.93x">예측 1.62x → 확정 1.67x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.9%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 92</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>50.2</b></span><span class="chip"><i style="background:#6B8E9F"></i><em>VCP</em> <b>플랫</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2u (1.13yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs hi">RS 92</span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#6B8E9F"></i><em>VCP</em> <b>플랫</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2u (1.13yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>50.2</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-16T02:19:24.744550+09:00" data-ret="2.0796333428816958"
@@ -330,10 +347,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.16 (3일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.18</span></div>
   </div>
-  <div class="rt"><span class="pos">+2.08%</span><span class="ev dim" style="font-size:.62rem" title="매도 2건 정정열">브로커 평단</span><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.06x">예측 1.64x → 확정 1.44x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.8%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$356.36</span><span class="pos">+2.08%</span></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.06x">예측 1.64x → 확정 1.44x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.8%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 94</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>42.4</b></span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.93yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs hi">RS 94</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.93yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>42.4</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-15T22:50:56.213763+09:00" data-ret="2.876890774593883"
@@ -351,10 +368,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.15 (3일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.18</span></div>
   </div>
-  <div class="rt"><span class="pos">+2.88%</span><span class="ev dim" style="font-size:.62rem" title="매도 5건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.45x">예측 1.60x → 확정 2.15x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.1%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$85.34</span><span class="pos">+2.88%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.45x">예측 1.60x → 확정 2.15x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.1%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 97</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>66.1</b></span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>10.2%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.14yr, B3)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs hi">RS 97</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>10.2%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.14yr, B3)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>66.1</b></span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-15T03:54:05.359341+09:00" data-ret="2.86011336390095"
@@ -372,10 +389,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.15 (4일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.18</span></div>
   </div>
-  <div class="rt"><span class="pos">+2.86%</span><span class="ev dim" style="font-size:.62rem" title="매도 5건 정정열">브로커 평단</span><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.86x">예측 1.61x → 확정 1.49x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.4%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$110.95</span><span class="pos">+2.86%</span></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.86x">예측 1.61x → 확정 1.49x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.4%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 94</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>76.3</b></span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.13yr, B3)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs hi">RS 94</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.13yr, B3)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>76.3</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-14T23:16:03.043837+09:00" data-ret="2.277447710141709"
@@ -393,10 +410,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.14 (4일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.18</span></div>
   </div>
-  <div class="rt"><span class="pos">+2.28%</span><span class="ev dim" style="font-size:.62rem" title="매도 5건 정정열">브로커 평단</span><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.32x">예측 1.63x → 확정 1.87x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.8%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$188.22</span><span class="pos">+2.28%</span></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.32x">예측 1.63x → 확정 1.87x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.8%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 92</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>53.7</b></span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>9.2%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.28yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip fail"><i style="background:#f87171"></i><em>매출 감속</em> <b>O</b></span></div>
+ <div class="l3"><span class="rs hi">RS 92</span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>9.2%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.28yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>53.7</b></span><span class="chip fail"><i style="background:#f87171"></i><em>매출 감속</em> <b>O</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-14T22:46:26.706896+09:00" data-ret="3.9660202917628387"
@@ -414,10 +431,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.14 (24일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.10.16</span></div>
   </div>
-  <div class="rt"><span class="pos">+3.97%</span><span class="ev dim" style="font-size:.62rem" title="매도 6건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 5.69x">예측 1.68x → 확정 2.61x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.9%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$238.88</span><span class="pos">+3.97%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 5.69x">예측 1.68x → 확정 2.61x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.9%</span></div></div>
  </div>
- <div class="l3"><span class="rs">RS 89</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>51.9</b></span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.32yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs">RS 89</span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.32yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>51.9</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="매수 고려"
  data-mon="2026-09"
  data-date="2026-09-14T14:44:11.900138+09:00" data-ret="-1.4847439794248305"
@@ -435,10 +452,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.14 (5일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.21</span></div>
   </div>
-  <div class="rt"><span class="neg">-1.48%</span><span class="ev dim" style="font-size:.62rem" title="매도 2건 정정열">브로커 평단</span><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.55x">예측 1.40x → 확정 1.44x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.0%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">129,646원</span><span class="neg">-1.48%</span></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.55x">예측 1.40x → 확정 1.44x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.0%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 94</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>66.7</b></span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>13.5%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.15yr, B1)</b></span><span class="ai" style="background:#2ecc71">AI 고려 8</span><span class="chip na" title="kr_not_in_universe"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs hi">RS 94</span><span class="ai" style="background:#2ecc71">AI 고려 8</span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>13.5%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.15yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>66.7</b></span><span class="chip na" title="kr_not_in_universe"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-12T03:51:36.730665+09:00" data-ret="1.3547845624596226"
@@ -456,10 +473,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.12 (5일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.18</span></div>
   </div>
-  <div class="rt"><span class="pos">+1.35%</span><span class="ev dim" style="font-size:.62rem" title="매도 8건 정정열">브로커 평단</span><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.91x">예측 1.64x → 확정 1.87x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.5%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$101.10</span><span class="pos">+1.35%</span></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.91x">예측 1.64x → 확정 1.87x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.5%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 90</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>79.5</b></span><span class="chip"><i style="background:#D98E32"></i><em>VCP</em> <b>확장</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.15yr, B4)</b></span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip na" title="no_revenue_stage(avail=2)"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs hi">RS 90</span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#D98E32"></i><em>VCP</em> <b>확장</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.15yr, B4)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>79.5</b></span><span class="chip na" title="no_revenue_stage(avail=2)"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-12T01:12:27.423161+09:00" data-ret="1.8612475113518534"
@@ -477,10 +494,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.12 (5일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.18</span></div>
   </div>
-  <div class="rt"><span class="pos">+1.86%</span><span class="ev dim" style="font-size:.62rem" title="매도 9건 정정열">브로커 평단</span><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.17x">예측 1.61x → 확정 1.70x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.7%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$22.88</span><span class="pos">+1.86%</span></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.17x">예측 1.61x → 확정 1.70x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.7%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 92</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>77.2</b></span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>8.8%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2u (1.47yr, B4)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs hi">RS 92</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>8.8%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2u (1.47yr, B4)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>77.2</b></span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-11T23:23:13.361700+09:00" data-ret="-2.9491665783002268"
@@ -498,10 +515,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.11 (14일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.10.01</span></div>
   </div>
-  <div class="rt"><span class="neg">-2.95%</span><span class="ev dim" style="font-size:.62rem" title="정정열 없는 매도행 있음">전기간 평균</span><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.52x">예측 1.91x → 확정 1.97x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.8%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$549.14</span><span class="neg">-2.95%</span></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.52x">예측 1.91x → 확정 1.97x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.8%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 98</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>47.2</b></span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.11yr, B2)</b></span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip fail"><i style="background:#f87171"></i><em>매출 감속</em> <b>O</b></span></div>
+ <div class="l3"><span class="rs hi">RS 98</span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.11yr, B2)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>47.2</b></span><span class="chip fail"><i style="background:#f87171"></i><em>매출 감속</em> <b>O</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-11T23:08:31.857701+09:00" data-ret="3.915883123139094"
@@ -519,10 +536,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.11 (26일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.10.20</span></div>
   </div>
-  <div class="rt"><span class="pos">+3.92%</span><span class="ev dim" style="font-size:.62rem" title="매도 3건 정정열">브로커 평단</span><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.38x">예측 1.61x → 확정 1.69x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.2%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$51.88</span><span class="pos">+3.92%</span></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.38x">예측 1.61x → 확정 1.69x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.2%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 93</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>70.5</b></span><span class="chip"><i style="background:#D98E32"></i><em>VCP</em> <b>확장</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.13yr, B4)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip na" title="no_revenue_stage(avail=1)"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs hi">RS 93</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#D98E32"></i><em>VCP</em> <b>확장</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.13yr, B4)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>70.5</b></span><span class="chip na" title="no_revenue_stage(avail=1)"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-11T23:08:06.239525+09:00" data-ret="-9.423233143785541"
@@ -540,10 +557,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.11 (1일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.14</span></div>
   </div>
-  <div class="rt"><span class="neg">-9.42%</span><span class="ev dim" style="font-size:.62rem" title="매도 1건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.36x">예측 1.60x → 확정 1.99x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.6%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$55.75</span><span class="neg">-9.42%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.36x">예측 1.60x → 확정 1.99x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.6%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 94</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>55.5</b></span><span class="chip"><i style="background:#8B6F4E"></i><em>VCP</em> <b>수축이탈</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.99yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip fail"><i style="background:#f87171"></i><em>매출 감속</em> <b>O</b></span></div>
+ <div class="l3"><span class="rs hi">RS 94</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#8B6F4E"></i><em>VCP</em> <b>수축이탈</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.99yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>55.5</b></span><span class="chip fail"><i style="background:#f87171"></i><em>매출 감속</em> <b>O</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-11T22:47:43.433330+09:00" data-ret="0.21171330788589668"
@@ -561,10 +578,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.11 (8일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.23</span></div>
   </div>
-  <div class="rt"><span class="pos">+0.21%</span><span class="ev dim" style="font-size:.62rem" title="정정열 없는 매도행 있음">전기간 평균</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 9.32x">예측 1.94x → 확정 4.50x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.5%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$49.65</span><span class="pos">+0.21%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 9.32x">예측 1.94x → 확정 4.50x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.5%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 90</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>60.0</b></span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2u (1.36yr, B2)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs hi">RS 90</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2u (1.36yr, B2)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>60.0</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-11T09:35:48.001108+09:00" data-ret="-8.12788906009245"
@@ -582,10 +599,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.11 (2일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.15</span></div>
   </div>
-  <div class="rt"><span class="neg">-8.13%</span><span class="ev dim" style="font-size:.62rem" title="매도 1건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.39x">예측 1.44x → 확정 2.92x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.6%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">14,310원</span><span class="neg">-8.13%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.39x">예측 1.44x → 확정 2.92x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.6%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 95</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>39.5</b></span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2u (1.25yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs hi">RS 95</span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2u (1.25yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>39.5</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-11T09:17:38.101378+09:00" data-ret="-2.813299232736573"
@@ -603,10 +620,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.11 (1일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.14</span></div>
   </div>
-  <div class="rt"><span class="neg">-2.81%</span><span class="ev dim" style="font-size:.62rem" title="매도 1건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.10x">예측 1.40x → 확정 1.17x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.4%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">38,000원</span><span class="neg">-2.81%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.10x">예측 1.40x → 확정 1.17x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.4%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 91</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>68.2</b></span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.50yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs hi">RS 91</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.50yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>68.2</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-11T09:13:40.260569+09:00" data-ret="2.6512124260064573"
@@ -624,10 +641,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.11 (24일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.10.21</span></div>
   </div>
-  <div class="rt"><span class="pos">+2.65%</span><span class="ev dim" style="font-size:.62rem" title="매도 3건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.17x">예측 1.41x → 확정 21.46x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.6%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">8,688원</span><span class="pos">+2.65%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.17x">예측 1.41x → 확정 21.46x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.6%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 90</span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측: 컨센서스부재 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.41yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip na" title="kr_not_in_universe"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs hi">RS 90</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.41yr, B1)</b></span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측: 컨센서스부재 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip na" title="kr_not_in_universe"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="관망"
  data-mon="2026-09"
  data-date="2026-09-10T23:49:27.948521+09:00" data-ret="1.3539726311924787"
@@ -645,10 +662,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.10 (38일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.11.03</span></div>
   </div>
-  <div class="rt"><span class="pos">+1.35%</span><span class="ev dim" style="font-size:.62rem" title="매도 9건 정정열">브로커 평단</span><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.64x">예측 1.61x → 확정 1.72x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.4%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$51.63</span><span class="pos">+1.35%</span></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.64x">예측 1.61x → 확정 1.72x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.4%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 90</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>40.0</b></span><span class="chip"><i style="background:#D98E32"></i><em>VCP</em> <b>확장</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.11yr, B1)</b></span><span class="ai" style="background:#e67e22">AI 관망 4</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs hi">RS 90</span><span class="ai" style="background:#e67e22">AI 관망 4</span><span class="chip"><i style="background:#D98E32"></i><em>VCP</em> <b>확장</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.11yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>40.0</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-10T23:25:21.566046+09:00" data-ret="-5.505253744690364"
@@ -666,10 +683,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.10 (1일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.11</span></div>
   </div>
-  <div class="rt"><span class="neg">-5.51%</span><span class="ev dim" style="font-size:.62rem" title="매도 1건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.10x">예측 1.63x → 확정 1.40x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.0%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$169.07</span><span class="neg">-5.51%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.10x">예측 1.63x → 확정 1.40x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.0%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 92</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>53.7</b></span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>9.2%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.27yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip fail"><i style="background:#f87171"></i><em>매출 감속</em> <b>O</b></span></div>
+ <div class="l3"><span class="rs hi">RS 92</span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>9.2%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.27yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>53.7</b></span><span class="chip fail"><i style="background:#f87171"></i><em>매출 감속</em> <b>O</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-10T14:20:23.076277+09:00" data-ret="-9.213483146067416"
@@ -687,10 +704,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.10 (2일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.14</span></div>
   </div>
-  <div class="rt"><span class="neg">-9.21%</span><span class="ev dim" style="font-size:.62rem" title="매도 1건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.85x">예측 2.20x → 확정 2.95x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.7%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">202,000원</span><span class="neg">-9.21%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.85x">예측 2.20x → 확정 2.95x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.7%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 98</span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측: 컨센서스부재 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip"><i style="background:#D98E32"></i><em>VCP</em> <b>확장</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.61yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip fail"><i style="background:#f87171"></i><em>매출 감속</em> <b>O</b></span></div>
+ <div class="l3"><span class="rs hi">RS 98</span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#D98E32"></i><em>VCP</em> <b>확장</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.61yr, B1)</b></span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측: 컨센서스부재 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip fail"><i style="background:#f87171"></i><em>매출 감속</em> <b>O</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-10T12:27:42.645073+09:00" data-ret="5.764594076832213"
@@ -708,10 +725,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.10 (21일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.10.15</span></div>
   </div>
-  <div class="rt"><span class="pos">+5.76%</span><span class="ev dim" style="font-size:.62rem" title="매도 6건 정정열">브로커 평단</span><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.63x">예측 1.40x → 확정 1.49x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.5%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">15,721원</span><span class="pos">+5.76%</span></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.63x">예측 1.40x → 확정 1.49x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.5%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 91</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>58.1</b></span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.16yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip fail"><i style="background:#f87171"></i><em>매출 감속</em> <b>O</b></span></div>
+ <div class="l3"><span class="rs hi">RS 91</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.16yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>58.1</b></span><span class="chip fail"><i style="background:#f87171"></i><em>매출 감속</em> <b>O</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-10T12:24:45.540759+09:00" data-ret="-8.023340627279358"
@@ -729,10 +746,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.10 (2일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.14</span></div>
   </div>
-  <div class="rt"><span class="neg">-8.02%</span><span class="ev dim" style="font-size:.62rem" title="매도 1건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.63x">예측 1.40x → 확정 2.14x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.1%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">126,100원</span><span class="neg">-8.02%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.63x">예측 1.40x → 확정 2.14x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+3.1%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 97</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>58.7</b></span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.25yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs hi">RS 97</span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.25yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>58.7</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="매수 고려"
  data-mon="2026-09"
  data-date="2026-09-10T11:38:47.869197+09:00" data-ret="-4.114860864416815"
@@ -750,10 +767,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.10 (2일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.14</span></div>
   </div>
-  <div class="rt"><span class="neg">-4.11%</span><span class="ev dim" style="font-size:.62rem" title="매도 4건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.71x">예측 1.41x → 확정 5.86x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.4%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">269,917원</span><span class="neg">-4.11%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.71x">예측 1.41x → 확정 5.86x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.4%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 97</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>50.4</b></span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.92yr, B1)</b></span><span class="ai" style="background:#2ecc71">AI 고려 8</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs hi">RS 97</span><span class="ai" style="background:#2ecc71">AI 고려 8</span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.92yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>50.4</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-10T00:25:20.661486+09:00" data-ret="0.7217847769028871"
@@ -771,10 +788,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.10 (1일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.10</span></div>
   </div>
-  <div class="rt"><span class="pos">+0.72%</span><span class="ev dim" style="font-size:.62rem" title="매도 1건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.35x">예측 1.60x → 확정 1.31x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.7%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$15.35</span><span class="pos">+0.72%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.35x">예측 1.60x → 확정 1.31x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.7%</span></div></div>
  </div>
- <div class="l3"><span class="rs">RS 80</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>60.7</b></span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.44yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs">RS 80</span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.44yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>60.7</b></span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-09T23:21:38.810783+09:00" data-ret="-3.67691355978118"
@@ -792,10 +809,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.09 (7일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.18</span></div>
   </div>
-  <div class="rt"><span class="neg">-3.68%</span><span class="ev dim" style="font-size:.62rem" title="매도 3건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.14x">예측 1.61x → 확정 2.26x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.6%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$14.27</span><span class="neg">-3.68%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.14x">예측 1.61x → 확정 2.26x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.6%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 93</span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측: 모집단밖 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.06yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip na" title="no_revenue_stage(avail=1)"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs hi">RS 93</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.06yr, B1)</b></span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측: 모집단밖 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip na" title="no_revenue_stage(avail=1)"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-09T23:02:54.542348+09:00" data-ret="-8.3937578814628"
@@ -813,10 +830,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.09 (0일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.10</span></div>
   </div>
-  <div class="rt"><span class="neg">-8.39%</span><span class="ev dim" style="font-size:.62rem" title="매도 1건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.00x">예측 1.63x → 확정 2.21x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.9%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$116.23</span><span class="neg">-8.39%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.00x">예측 1.63x → 확정 2.21x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.9%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 98</span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측:  · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2u (1.17yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs hi">RS 98</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2u (1.17yr, B1)</b></span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측:  · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="관망"
  data-mon="2026-09"
  data-date="2026-09-09T09:26:18.229707+09:00" data-ret="-2.8608538127627576"
@@ -834,10 +851,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.09 (1일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.10</span></div>
   </div>
-  <div class="rt"><span class="neg">-2.86%</span><span class="ev dim" style="font-size:.62rem" title="매도 1건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.51x">예측 1.40x → 확정 1.72x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.3%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">142,100원</span><span class="neg">-2.86%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.51x">예측 1.40x → 확정 1.72x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.3%</span></div></div>
  </div>
- <div class="l3"><span class="rs">RS 86</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>72.2</b></span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>3.7%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.42yr, B1)</b></span><span class="ai" style="background:#e67e22">AI 관망 4</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs">RS 86</span><span class="ai" style="background:#e67e22">AI 관망 4</span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>3.7%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.42yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>72.2</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-09T09:22:05.884893+09:00" data-ret="1.512882612054206"
@@ -855,10 +872,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.09 (18일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.10.08</span></div>
   </div>
-  <div class="rt"><span class="pos">+1.51%</span><span class="ev dim" style="font-size:.62rem" title="매도 5건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.84x">예측 1.43x → 확정 1.75x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.7%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">50,501원</span><span class="pos">+1.51%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.84x">예측 1.43x → 확정 1.75x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.7%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 96</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>53.4</b></span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.10yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip na" title="kr_not_in_universe"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs hi">RS 96</span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.10yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>53.4</b></span><span class="chip na" title="kr_not_in_universe"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="관망"
  data-mon="2026-09"
  data-date="2026-09-09T09:10:46.538533+09:00" data-ret="-7.193675432821686"
@@ -876,10 +893,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.09 (1일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.10</span></div>
   </div>
-  <div class="rt"><span class="neg">-7.19%</span><span class="ev dim" style="font-size:.62rem" title="매도 2건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 13.16x">예측 2.17x → 확정 16.42x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.0%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">2,116원</span><span class="neg">-7.19%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 13.16x">예측 2.17x → 확정 16.42x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.0%</span></div></div>
  </div>
- <div class="l3"><span class="rs">RS 81</span><span class="dim" style="font-size:.72rem">COMP —</span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.38yr, B2)</b></span><span class="ai" style="background:#e67e22">AI 관망 4</span><span class="chip na" title="kr_not_in_universe"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs">RS 81</span><span class="ai" style="background:#e67e22">AI 관망 4</span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.38yr, B2)</b></span><span class="dim" style="font-size:.72rem">COMP —</span><span class="chip na" title="kr_not_in_universe"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="관망"
  data-mon="2026-09"
  data-date="2026-09-09T01:17:44.010373+09:00" data-ret="-8.019525801952579"
@@ -897,10 +914,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.09 (2일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.11</span></div>
   </div>
-  <div class="rt"><span class="neg">-8.02%</span><span class="ev dim" style="font-size:.62rem" title="매도 1건 정정열">브로커 평단</span><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.27x">예측 1.66x → 확정 1.55x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.7%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$13.19</span><span class="neg">-8.02%</span></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.27x">예측 1.66x → 확정 1.55x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.7%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 92</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>62.3</b></span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage4</b></span><span class="ai" style="background:#e67e22">AI 관망 5</span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs hi">RS 92</span><span class="ai" style="background:#e67e22">AI 관망 5</span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage4</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>62.3</b></span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-09T01:06:44.126916+09:00" data-ret="0.31269968798139913"
@@ -918,10 +935,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.09 (8일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.18</span></div>
   </div>
-  <div class="rt"><span class="pos">+0.31%</span><span class="ev dim" style="font-size:.62rem" title="매도 9건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 21.87x">예측 6.38x → 확정 11.25x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.7%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$38.03</span><span class="pos">+0.31%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 21.87x">예측 6.38x → 확정 11.25x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.7%</span></div></div>
  </div>
- <div class="l3"><span class="rs">RS 82</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>30.2</b></span><span class="chip"><i style="background:#6B8E9F"></i><em>VCP</em> <b>플랫</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2u (1.34yr, B3)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs">RS 82</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#6B8E9F"></i><em>VCP</em> <b>플랫</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage3</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>30.2</b></span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-09T00:53:14.673290+09:00" data-ret="-1.136657194523379"
@@ -939,10 +956,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.09 (1일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.09</span></div>
   </div>
-  <div class="rt"><span class="neg">-1.14%</span><span class="ev dim" style="font-size:.62rem" title="매도 1건 정정열">브로커 평단</span><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.66x">예측 1.78x → 확정 1.64x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.9%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$38.27</span><span class="neg">-1.14%</span></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.66x">예측 1.78x → 확정 1.64x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.9%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 93</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>54.4</b></span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.99yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs hi">RS 93</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.99yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>54.4</b></span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-09T00:36:36.446175+09:00" data-ret="-7.679738562091503"
@@ -960,10 +977,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.09 (3일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.11</span></div>
   </div>
-  <div class="rt"><span class="neg">-7.68%</span><span class="ev dim" style="font-size:.62rem" title="매도 1건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.31x">예측 1.60x → 확정 2.16x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.4%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$11.30</span><span class="neg">-7.68%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.31x">예측 1.60x → 확정 2.16x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.4%</span></div></div>
  </div>
- <div class="l3"><span class="rs">RS 81</span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측: 모집단밖 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage3</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+ <div class="l3"><span class="rs">RS 81</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage3</b></span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측: 모집단밖 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="closed" data-ai="관망"
  data-mon="2026-09"
  data-date="2026-09-08T22:45:45.862435+09:00" data-ret="-0.719621060302423"
@@ -981,10 +998,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge us">US</span> 26.09.08 (1일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.09</span></div>
   </div>
-  <div class="rt"><span class="neg">-0.72%</span><span class="ev dim" style="font-size:.62rem" title="매도 2건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 15.77x">예측 2.27x → 확정 2.90x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.4%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">$29.72</span><span class="neg">-0.72%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 15.77x">예측 2.27x → 확정 2.90x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.4%</span></div></div>
  </div>
- <div class="l3"><span class="rs">RS 89</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>60.3</b></span><span class="chip"><i style="background:#6B8E9F"></i><em>VCP</em> <b>플랫</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.80yr, B2)</b></span><span class="ai" style="background:#e67e22">AI 관망 4</span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs">RS 89</span><span class="ai" style="background:#e67e22">AI 관망 4</span><span class="chip"><i style="background:#6B8E9F"></i><em>VCP</em> <b>플랫</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.80yr, B2)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>60.3</b></span><span class="chip na" title="no_pit"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-08T09:10:41.731589+09:00" data-ret="-4.989112475876208"
@@ -1002,10 +1019,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.08 (3일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.11</span></div>
   </div>
-  <div class="rt"><span class="neg">-4.99%</span><span class="ev dim" style="font-size:.62rem" title="매도 5건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 24.77x">예측 2.67x → 확정 7.53x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.7%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">11,485원</span><span class="neg">-4.99%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 24.77x">예측 2.67x → 확정 7.53x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.7%</span></div></div>
  </div>
- <div class="l3"><span class="rs">RS 89</span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측: 컨센서스부재 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip"><i style="background:#8B6F4E"></i><em>VCP</em> <b>수축이탈</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage3</b></span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip na" title="kr_not_in_universe"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs">RS 89</span><span class="ai" style="background:#f1c40f">AI 가능 7</span><span class="chip"><i style="background:#8B6F4E"></i><em>VCP</em> <b>수축이탈</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage3</b></span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측: 컨센서스부재 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip na" title="kr_not_in_universe"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="관망"
  data-mon="2026-09"
  data-date="2026-09-07T11:19:54.991601+09:00" data-ret="6.157696290316898"
@@ -1023,10 +1040,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.07 (13일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.28</span></div>
   </div>
-  <div class="rt"><span class="pos">+6.16%</span><span class="ev dim" style="font-size:.62rem" title="정정열 없는 매도행 있음">전기간 평균</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.92x">예측 1.54x → 확정 8.57x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.4%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">7,165원</span><span class="pos">+6.16%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.92x">예측 1.54x → 확정 8.57x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.4%</span></div></div>
  </div>
- <div class="l3"><span class="rs">RS 83</span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측: 컨센서스부재 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.41yr, B1)</b></span><span class="ai" style="background:#e67e22">AI 관망 4</span><span class="chip na" title="kr_not_in_universe"><i></i><em>매출 감속</em> <b>NA</b></span></div>
+ <div class="l3"><span class="rs">RS 83</span><span class="ai" style="background:#e67e22">AI 관망 4</span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.41yr, B1)</b></span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향 · 결측: 컨센서스부재 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip na" title="kr_not_in_universe"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="KR" data-st="closed" data-ai="매수 가능"
  data-mon="2026-09"
  data-date="2026-09-07T10:29:25.015297+09:00" data-ret="-0.6408450704225352"
@@ -1044,10 +1061,10 @@ h1 .secw { margin-left:8px; }
    <div class="l2"><span class="badge kr">KR</span> 26.09.07 (1일 보유)</div>
    <div class="l2 l2b"><span class="badge closed">청산</span> <span class="dim" style="font-size:.7rem">→ 26.09.08</span></div>
   </div>
-  <div class="rt"><span class="neg">-0.64%</span><span class="ev dim" style="font-size:.62rem" title="매도 1건 정정열">브로커 평단</span><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.84x">예측 1.40x → 확정 1.93x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.7%</span></div>
+  <div class="rt"><div class="prl"><span class="px" title="청산 체결가(매도 체결 가중평균)">42,327원</span><span class="neg">-0.64%</span></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.84x">예측 1.40x → 확정 1.93x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+4.7%</span></div></div>
  </div>
- <div class="l3"><span class="rs hi">RS 96</span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>55.1</b></span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
- <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.97yr, B1)</b></span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip fail"><i style="background:#f87171"></i><em>매출 감속</em> <b>O</b></span></div>
+ <div class="l3"><span class="rs hi">RS 96</span><span class="ai" style="background:#f1c40f">AI 가능 6</span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.97yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261201) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>55.1</b></span><span class="chip fail"><i style="background:#f87171"></i><em>매출 감속</em> <b>O</b></span></div>
 </div></div>
 <div class="nores" id="nores" style="display:none">조건에 맞는 거래가 없습니다.</div>
 <div class="dim" style="font-size:0.7rem;margin-top:12px">
