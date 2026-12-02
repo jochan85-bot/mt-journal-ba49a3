@@ -1,11 +1,14 @@
 /* jlive.v1.js — 매매일지 전용 장중 표시 모듈 (블록 JOURNAL-PRICE-REFRESH-20261202-R2 §2·§3).
    일지 페이지(trade_journal.py 가 생성)만 이 파일을 참조한다. 리포트 페이지·mtchart.v1.js 는 건드리지 않는다.
    data-cfg(JSON) = { u: 가격 파일 URL, price: 0|1, chart: 0|1, built: 이 페이지 생성 시각(ISO), lag: 지연 문턱 분(기본 25) }
-   가격 파일 p.json = { v:1, asof:ISO, d:'YYYYMMDD'(세션 ET 날짜), final:bool, items:{ 티커:{ p:현재가, r:손익%, ov:'line'|'bar', o,h,l,v } } }
+   가격 파일 p.json = { v:1, asof:ISO, d:'YYYYMMDD'(세션 ET 날짜), final:bool, items:{ 티커:{ p:현재가, r:손익%, ov:'line'|'bar', o,h,l,v, [pc:직전 정규장 확정 종가, pcd:그 날짜, dc:당일 등락률%] } } }
+   (pc·pcd·dc 는 스위치 #334 ON 일 때 틱이 싣는다 — 시세성 값만. 없어도 오류 0.)
    규칙
      · 파일 없음·읽기 실패·형식 불일치 = 아무것도 바꾸지 않는다(오류 표시 0 — 정기 재빌드 값 그대로).
      · p.json 의 기준 시각이 이 페이지 생성 시각보다 오래되면 덮어쓰지 않는다(정기 재빌드가 더 새 값).
      · price: 목록 카드 .prl[data-jp-tk] 의 현재가·손익 % 와 종목 페이지 [data-jp-px]·[data-jp-ret] 를 덮어쓰고 「가격 기준 HH:MM」 표기.
+       [JOURNAL-CARD-PRICELINE-20261202] 신 형식 카드(`.prl.pl2`: 1행 .p1 = 현재가 .px + 당일 등락률 괄호 .dc / 2행 .p2 = 「진입가 대비」 값)는 p.json 항목의 dc(당일 등락률 %)로
+       현재가·괄호의 색(up/dn/fl)·화살표·값을 같은 규칙으로 덮어쓴다 — dc 가 없으면(직전 종가 없음·구 형식 파일) 괄호를 지우고 현재가는 중립 색. 구 형식 카드(`.prl` 만)는 종전 그대로.
        기준 시각이 lag 분 넘게 낡으면 「(지연)」, 마감 확정 값이면 「(마감)」.
      · chart: 일지 종목 페이지의 mtchart 위에 「장중(미확정)」 덧그림 — 시가·고가·저가가 있으면 미확정 봉 1개, 없으면 현재가 가로선 1개.
        확정 봉(같은 날짜)이 이미 있으면 그리지 않는다(중복 0). 확정 봉 저장소·mt-charts 에는 아무것도 쓰지 않는다. */
@@ -42,12 +45,34 @@
     el.textContent = fmtRet(r);
     if (el.classList.contains('pos') || el.classList.contains('neg')) { el.classList.remove('pos', 'neg'); el.classList.add(r >= 0 ? 'pos' : 'neg'); }
   }
+  // ── [JOURNAL-CARD-PRICELINE-20261202] 신 형식 카드 덮어쓰기 ──
+  var ARROW = { up: '\u2191', dn: '\u2193', fl: '\u2192' };
+  function dcCls(dc) { var r = Math.round(dc * 100) / 100; return r > 0 ? 'up' : (r < 0 ? 'dn' : 'fl'); }
+  function dcText(dc) { var c = dcCls(dc); return '(' + ARROW[c] + (c === 'fl' ? '0.00%' : fmtRet(Math.round(dc * 100) / 100)) + ')'; }
+  function setPct(el, r) { el.textContent = fmtRet(r); el.classList.remove('pos', 'neg', 'dim'); el.classList.add(r >= 0 ? 'pos' : 'neg'); }
+  function applyPl2(el, it) {
+    var px = el.querySelector('.p1 .px'), p1 = el.querySelector('.p1');
+    if (!px || !p1) return;
+    px.textContent = fmtPx(it.p);
+    var dc = el.querySelector('.p1 .dc'), has = (typeof it.dc === 'number' && isFinite(it.dc)), cls = has ? dcCls(it.dc) : 'fl';
+    if (has) {
+      if (!dc) { dc = document.createElement('span'); p1.appendChild(dc); }
+      dc.className = 'dc ' + cls; dc.textContent = dcText(it.dc);
+      dc.setAttribute('title', '당일 등락률 = 현재가 \u00F7 직전 정규장' + (it.pcd ? '(' + String(it.pcd).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3') + ')' : '') + ' 확정 종가' + (it.pc > 0 ? ' ' + it.pc : '') + ' \u2212 1 (장중 갱신 값)');
+    } else if (dc) { dc.parentNode.removeChild(dc); }
+    px.className = 'px ' + cls;
+    if (typeof it.r === 'number' && isFinite(it.r)) {
+      var v = el.querySelector('.p2 > span:not(.lb)'); if (v) setPct(v, it.r);
+      var card = el.closest ? el.closest('.tr') : null; if (card) card.setAttribute('data-ret', String(it.r));
+    }
+  }
   function applyPrice(p) {
     var n = 0, i, it, tk;
     var prl = document.querySelectorAll('.prl[data-jp-tk]');
     for (i = 0; i < prl.length; i++) {
       tk = prl[i].getAttribute('data-jp-tk'); it = p.items[tk];
       if (!it || !(it.p > 0)) continue;
+      if (prl[i].classList.contains('pl2')) { applyPl2(prl[i], it); n++; continue; }
       var px = prl[i].querySelector('.px'); if (px) px.textContent = fmtPx(it.p);
       if (typeof it.r === 'number' && isFinite(it.r)) {
         var rs = prl[i].querySelector(':scope > span:not(.px)');
