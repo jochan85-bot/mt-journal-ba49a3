@@ -136,8 +136,24 @@
     })(slots[i]);
   }
 
+  // [JOURNAL-CARD-PRICELINE-20261202] 마감 직후 정기 재빌드가 차트 종가 봉 반영 전이라 괄호를 못 만든 카드(.prl.pl2[data-jp-sd] 에 .dc 없음)는, 같은 세션의 마감 확정 p.json(final·d 일치)의 dc 로 괄호만 채운다
+  //   (가격·손익 %는 페이지 값이 더 새 것이라 건드리지 않는다).
+  function fillFinal(p) {
+    if (p.final !== true) return;
+    var prl = document.querySelectorAll('.prl.pl2[data-jp-tk][data-jp-sd]');
+    for (var i = 0; i < prl.length; i++) {
+      var el = prl[i], it = p.items[el.getAttribute('data-jp-tk')];
+      if (!it || el.querySelector('.p1 .dc') || String(p.d) !== el.getAttribute('data-jp-sd')) continue;
+      if (!(typeof it.dc === 'number' && isFinite(it.dc))) continue;
+      var p1 = el.querySelector('.p1'), px = el.querySelector('.p1 .px'); if (!p1 || !px) continue;
+      var cls = dcCls(it.dc), dc = document.createElement('span');
+      dc.className = 'dc ' + cls; dc.textContent = dcText(it.dc); dc.setAttribute('title', '당일 등락률 — 마지막 정규장 마감 확정 값(가격 파일)');
+      p1.appendChild(dc); px.className = 'px ' + cls;
+    }
+  }
   function apply(p) {
-    if (!ok(p) || !fresh(p)) return;
+    if (!ok(p)) return;
+    if (!fresh(p)) { if (CFG.price) { try { fillFinal(p); } catch (e) {} } return; }
     last = p;
     if (CFG.price) { try { applyPrice(p); } catch (e) {} }
     if (CFG.chart) { try { applyChart(p); } catch (e) {} }
