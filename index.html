@@ -225,7 +225,7 @@ h1 .secw { margin-left:8px; }
 <h1>📓 매매일지 · 보유중</h1>
 <div class="dim">현재 보유 종목 · 2026-09-07 이후 정상 거래 · Prototype 제외</div>
 <div class="nav"><a class="nv on" href="index.html">보유중</a><a class="nv" href="all.html">전체 거래</a><select class="nvsel" onchange="if(this.value)location.href=this.value"><option value="">월별 거래 ▾</option><option value="month-2026-12.html">2026.12</option><option value="month-2026-11.html">2026.11</option><option value="month-2026-10.html">2026.10</option><option value="month-2026-09.html">2026.09</option></select><a class="nv" href="rebuy.html">재매수 대상 (0)</a><a class="nv proto" href="prototype.html" style="margin-left:auto">🧪 Prototype</a></div><div class="card">
-<div class="dim">마지막 갱신: 2026-12-03 23:55 KST</div><div class="dim" data-jp-asof hidden></div>
+<div class="dim">마지막 갱신: 2026-12-04 06:35 KST</div><div class="dim" data-jp-asof data-jp-cl="1" title="정규장 밖에는 마지막 정규장 종가 기준으로 표시합니다(시간외·프리마켓 가격 제외).">12.03 종가 기준</div>
 </div><div class="fbar">
  <div class="frow"><span class="flab">섹터</span>
   <button class="on" onclick="setf('sec','ALL',this)">전체 13</button><button onclick="setf('sec','it',this)">IT 5</button><button onclick="setf('sec','healthcare',this)">헬스케어 7</button><button onclick="setf('sec','comm',this)">커뮤 0</button><button onclick="setf('sec','financial',this)">금융 0</button><button onclick="setf('sec','cons-cyclical',this)">경기소비 0</button><button onclick="setf('sec','cons-defensive',this)">필수소비 0</button><button onclick="setf('sec','industrial',this)">산업 1</button><button onclick="setf('sec','materials',this)">소재 0</button><button onclick="setf('sec','energy',this)">에너지 0</button><button onclick="setf('sec','utilities',this)">유틸 0</button><button onclick="setf('sec','realestate',this)">부동산 0</button><button onclick="setf('sec','unknown',this)">기타 0</button></div>
@@ -252,7 +252,7 @@ h1 .secw { margin-left:8px; }
 </div>
 <div class="list" id="list"><div class="tr" data-mkt="US" data-st="open" data-ai="매수 고려"
  data-mon="2026-12"
- data-date="2026-12-03T23:45:26.292744+09:00" data-ret="1.0268453285444699"
+ data-date="2026-12-03T23:45:26.292744+09:00" data-ret="-0.21642031588155383"
  data-rs="98.0"
  data-rvol="5.04"
  data-pred="1.6178"
@@ -267,13 +267,13 @@ h1 .secw { margin-left:8px; }
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="92" style="--e2:59">26.12.03 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>184주</b> @ <b>$10.86</b></span></div></div>
    <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span class="pe2">0일 보유</span></div>
   </div>
-  <div class="rt"><div class="prl pl2" data-jp-tk="BB" data-jp-m="US" data-jp-sd="20261203"><div class="p1"><span class="px up" title="현재가 — 손익 % 계산에 쓴 가격">$10.97</span><span class="dc up" title="당일 등락률 = 정규장 중 현재가 10.97 ÷ 직전 정규장(2026-12-02) 확정 종가 10.63 − 1 (차트 확정 봉 자료)">(↑+3.20%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+1.03%</span></div></div><span class="ev stp" title="신규 진입 당일 초기 손절 — 첫 마감창 판정 전. 엔진이 장중에 쓰는 초기 손절 상태(positions.json trailing_stop)를 읽은 값">손절 $9.99 (-8%, 초기)</span><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 5.04x">예측 1.62x → 확정 —</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.6%</span></div></div>
+  <div class="rt"><div class="prl pl2" data-jp-tk="BB" data-jp-m="US" data-jp-sd="20261203" data-jp-cl="final"><div class="p1"><span class="px up" title="현재가 — 정규장 밖에는 마지막 정규장 종가(시간외·프리마켓 제외), 손익 % 계산에 쓴 가격">$10.84</span><span class="dc up" title="당일 등락률 = 마지막 정규장(2026-12-03) 확정 종가(마감 확정 가격 파일) 10.835 ÷ 직전 정규장(2026-12-02) 확정 종가 10.63 − 1 (차트 확정 봉 자료)">(↑+1.93%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-0.22%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-04T05:59 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $9.99 (-8%)</span><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 5.04x">예측 1.62x → 확정 —</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.6%</span></div></div>
  </div>
  <div class="l3"><span class="rs hi">RS 98</span><span class="ai" style="background:#2ecc71">매수 추천도 매수 고려</span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip" title="리포트 2026-12-02 기준"><i></i><em>수축깊이</em> <b>7.7%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
  <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.61yr, B1)</b></span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261202) — 진입 시점 값 아님 · 판정 무영향 · 결측: 컨센서스부재 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="open" data-ai="매수 가능"
  data-mon="2026-12"
- data-date="2026-12-03T00:50:41.469989+09:00" data-ret="2.0897357098955123"
+ data-date="2026-12-03T00:50:41.469989+09:00" data-ret="-0.9834050399508307"
  data-rs="97.0"
  data-rvol="2.79"
  data-pred="1.6505"
@@ -286,15 +286,15 @@ h1 .secw { margin-left:8px; }
    <div class="l1"><a href="stocks/VSTS_20261203.html"><span class="tk">VSTS</span></a>
      <span class="nm sx">베스티스</span><span class="secw"><span class="sec1" style="background:#B45309" title="섹터">산업(렌탈·리스)</span></span></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="90" style="--e2:57">26.12.03 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>122주</b> @ <b>$16.27</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">0일 보유</span></div>
+   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">1일 보유</span></div>
   </div>
-  <div class="rt"><div class="prl pl2" data-jp-tk="VSTS" data-jp-m="US" data-jp-sd="20261203"><div class="p1"><span class="px up" title="현재가 — 손익 % 계산에 쓴 가격">$16.61</span><span class="dc up" title="당일 등락률 = 정규장 중 현재가 16.61 ÷ 직전 정규장(2026-12-02) 확정 종가 16.32 − 1 (차트 확정 봉 자료)">(↑+1.78%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+2.09%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-03T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $14.97 (-8%)</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.79x">예측 1.65x → 확정 2.71x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.4%</span></div></div>
+  <div class="rt"><div class="prl pl2" data-jp-tk="VSTS" data-jp-m="US" data-jp-sd="20261203" data-jp-cl="final"><div class="p1"><span class="px dn" title="현재가 — 정규장 밖에는 마지막 정규장 종가(시간외·프리마켓 제외), 손익 % 계산에 쓴 가격">$16.11</span><span class="dc dn" title="당일 등락률 = 마지막 정규장(2026-12-03) 확정 종가(마감 확정 가격 파일) 16.11 ÷ 직전 정규장(2026-12-02) 확정 종가 16.32 − 1 (차트 확정 봉 자료)">(↓-1.29%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-0.98%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-04T05:59 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $14.97 (-8%)</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.79x">예측 1.65x → 확정 2.71x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.4%</span></div></div>
  </div>
  <div class="l3"><span class="rs hi">RS 97</span><span class="ai" style="background:#f1c40f">매수 추천도 매수 가능</span><span class="chip"><i style="background:#8B6F4E"></i><em>VCP</em> <b>수축이탈</b></span><span class="chip" title="리포트 2026-12-02 기준"><i></i><em>수축깊이</em> <b>8.5%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
  <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.91yr, B2)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261202) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>46.8</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="open" data-ai="매수 가능"
  data-mon="2026-12"
- data-date="2026-12-03T00:00:54.542515+09:00" data-ret="3.0575916230366507"
+ data-date="2026-12-03T00:00:54.542515+09:00" data-ret="0.6073298429319354"
  data-rs="90.0"
  data-rvol="4.02"
  data-pred="1.6305"
@@ -307,15 +307,15 @@ h1 .secw { margin-left:8px; }
    <div class="l1"><a href="stocks/BOX_20261203.html"><span class="tk">BOX</span></a>
      <span class="nm sx">박스</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(인프라SW)</span></span></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="87" style="--e2:54">26.12.03 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>41주</b> @ <b>$47.75</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">0일 보유</span></div>
+   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">1일 보유</span></div>
   </div>
-  <div class="rt"><div class="prl pl2" data-jp-tk="BOX" data-jp-m="US" data-jp-sd="20261203"><div class="p1"><span class="px dn" title="현재가 — 손익 % 계산에 쓴 가격">$49.21</span><span class="dc dn" title="당일 등락률 = 정규장 중 현재가 49.21 ÷ 직전 정규장(2026-12-02) 확정 종가 49.54 − 1 (차트 확정 봉 자료)">(↓-0.67%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+3.06%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-03T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $43.93 (-8%)</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.02x">예측 1.63x → 확정 2.80x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.3%</span></div></div>
+  <div class="rt"><div class="prl pl2" data-jp-tk="BOX" data-jp-m="US" data-jp-sd="20261203" data-jp-cl="final"><div class="p1"><span class="px dn" title="현재가 — 정규장 밖에는 마지막 정규장 종가(시간외·프리마켓 제외), 손익 % 계산에 쓴 가격">$48.04</span><span class="dc dn" title="당일 등락률 = 마지막 정규장(2026-12-03) 확정 종가(마감 확정 가격 파일) 48.04 ÷ 직전 정규장(2026-12-02) 확정 종가 49.54 − 1 (차트 확정 봉 자료)">(↓-3.03%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+0.61%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-04T05:59 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $43.93 (-8%)</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.02x">예측 1.63x → 확정 2.80x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.3%</span></div></div>
  </div>
  <div class="l3"><span class="rs hi">RS 90</span><span class="ai" style="background:#f1c40f">매수 추천도 매수 가능</span><span class="chip"><i style="background:#4A7EBB"></i><em>VCP</em> <b>수축</b></span><span class="chip" title="리포트 2026-12-02 기준"><i></i><em>수축깊이</em> <b>8.3%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
  <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.31yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261202) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>49.1</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="open" data-ai="매수 고려"
  data-mon="2026-12"
- data-date="2026-12-02T02:03:36.258494+09:00" data-ret="6.188389923329677"
+ data-date="2026-12-02T02:03:36.258494+09:00" data-ret="6.270536692223436"
  data-rs="94.0"
  data-rvol="2.18"
  data-pred="1.6"
@@ -328,15 +328,15 @@ h1 .secw { margin-left:8px; }
    <div class="l1"><a href="stocks/AMPL_20261202.html"><span class="tk">AMPL</span></a>
      <span class="nm sx">앰플리튜드</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(응용SW)</span></span></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="92" style="--e2:59">26.12.02 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>109주</b> @ <b>$18.26</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">1일 보유</span></div>
+   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">2일 보유</span></div>
   </div>
-  <div class="rt"><div class="prl pl2" data-jp-tk="AMPL" data-jp-m="US" data-jp-sd="20261203"><div class="p1"><span class="px dn" title="현재가 — 손익 % 계산에 쓴 가격">$19.39</span><span class="dc dn" title="당일 등락률 = 정규장 중 현재가 19.39 ÷ 직전 정규장(2026-12-02) 확정 종가 19.59 − 1 (차트 확정 봉 자료)">(↓-1.02%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+6.19%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-03T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $16.80 (-8%)</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.18x">예측 1.60x → 확정 2.40x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.0%</span></div></div>
+  <div class="rt"><div class="prl pl2" data-jp-tk="AMPL" data-jp-m="US" data-jp-sd="20261203" data-jp-cl="final"><div class="p1"><span class="px dn" title="현재가 — 정규장 밖에는 마지막 정규장 종가(시간외·프리마켓 제외), 손익 % 계산에 쓴 가격">$19.41</span><span class="dc dn" title="당일 등락률 = 마지막 정규장(2026-12-03) 확정 종가(마감 확정 가격 파일) 19.405 ÷ 직전 정규장(2026-12-02) 확정 종가 19.59 − 1 (차트 확정 봉 자료)">(↓-0.94%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+6.27%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-04T05:59 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $16.80 (-8%)</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.18x">예측 1.60x → 확정 2.40x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.0%</span></div></div>
  </div>
  <div class="l3"><span class="rs hi">RS 94</span><span class="ai" style="background:#2ecc71">매수 추천도 매수 고려</span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip" title="리포트 2026-12-02 기준"><i></i><em>수축깊이</em> <b>8.3%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
  <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.27yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261202) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>57.3</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="open" data-ai="매수 고려"
  data-mon="2026-12"
- data-date="2026-12-02T00:49:08.637840+09:00" data-ret="0.4054445409788606"
+ data-date="2026-12-02T00:49:08.637840+09:00" data-ret="2.8381117868520036"
  data-rs="90.0"
  data-rvol="2.78"
  data-pred="1.6467"
@@ -349,15 +349,15 @@ h1 .secw { margin-left:8px; }
    <div class="l1"><a href="stocks/CHYM_20261202.html"><span class="tk">CHYM ☀️</span></a>
      <span class="nm sx">차임 파이낸셜</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(응용SW)</span></span></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="88" style="--e2:55">26.12.02 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>57주</b> @ <b>$34.53</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">1일 보유</span></div>
+   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">2일 보유</span></div>
   </div>
-  <div class="rt"><div class="prl pl2" data-jp-tk="CHYM" data-jp-m="US" data-jp-sd="20261203"><div class="p1"><span class="px dn" title="현재가 — 손익 % 계산에 쓴 가격">$34.67</span><span class="dc dn" title="당일 등락률 = 정규장 중 현재가 34.67 ÷ 직전 정규장(2026-12-02) 확정 종가 34.85 − 1 (차트 확정 봉 자료)">(↓-0.52%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+0.41%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-03T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $31.77 (-8%)</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.78x">예측 1.65x → 확정 2.25x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.8%</span></div></div>
+  <div class="rt"><div class="prl pl2" data-jp-tk="CHYM" data-jp-m="US" data-jp-sd="20261203" data-jp-cl="final"><div class="p1"><span class="px up" title="현재가 — 정규장 밖에는 마지막 정규장 종가(시간외·프리마켓 제외), 손익 % 계산에 쓴 가격">$35.51</span><span class="dc up" title="당일 등락률 = 마지막 정규장(2026-12-03) 확정 종가(마감 확정 가격 파일) 35.51 ÷ 직전 정규장(2026-12-02) 확정 종가 34.85 − 1 (차트 확정 봉 자료)">(↑+1.89%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+2.84%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-04T05:59 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $31.77 (-8%)</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.78x">예측 1.65x → 확정 2.25x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.8%</span></div></div>
  </div>
  <div class="l3"><span class="rs hi">RS 90</span><span class="ai" style="background:#2ecc71">매수 추천도 매수 고려</span><span class="chip"><i style="background:#8B6F4E"></i><em>VCP</em> <b>수축이탈</b></span><span class="chip" title="리포트 2026-12-02 기준"><i></i><em>수축깊이</em> <b>8.9%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
  <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.28yr, B2)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261202) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>62.8</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="open" data-ai="매수 가능"
  data-mon="2026-11"
- data-date="2026-11-24T04:29:30.345857+09:00" data-ret="3.525121555915725"
+ data-date="2026-11-24T04:29:30.345857+09:00" data-ret="5.226904376012962"
  data-rs="86.0"
  data-rvol="1.94"
  data-pred="1.6444"
@@ -370,15 +370,15 @@ h1 .secw { margin-left:8px; }
    <div class="l1"><a href="stocks/SIBN_20261124.html"><span class="tk">SIBN</span></a>
      <span class="nm sx">SI 본</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(의료기기)</span></span></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="88" style="--e2:56">26.11.24 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>80주</b> @ <b>$24.68</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">6일 보유</span></div>
+   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">7일 보유</span></div>
   </div>
-  <div class="rt"><div class="prl pl2" data-jp-tk="SIBN" data-jp-m="US" data-jp-sd="20261203"><div class="p1"><span class="px dn" title="현재가 — 손익 % 계산에 쓴 가격">$25.55</span><span class="dc dn" title="당일 등락률 = 정규장 중 현재가 25.55 ÷ 직전 정규장(2026-12-02) 확정 종가 26.1 − 1 (차트 확정 봉 자료)">(↓-2.11%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+3.53%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-03T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $22.71 (-8%)</span><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.94x">예측 1.64x → 확정 1.61x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.1%</span></div></div>
+  <div class="rt"><div class="prl pl2" data-jp-tk="SIBN" data-jp-m="US" data-jp-sd="20261203" data-jp-cl="final"><div class="p1"><span class="px dn" title="현재가 — 정규장 밖에는 마지막 정규장 종가(시간외·프리마켓 제외), 손익 % 계산에 쓴 가격">$25.97</span><span class="dc dn" title="당일 등락률 = 마지막 정규장(2026-12-03) 확정 종가(마감 확정 가격 파일) 25.97 ÷ 직전 정규장(2026-12-02) 확정 종가 26.1 − 1 (차트 확정 봉 자료)">(↓-0.50%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+5.23%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-04T05:59 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $22.71 (-8%)</span><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.94x">예측 1.64x → 확정 1.61x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.1%</span></div></div>
  </div>
  <div class="l3"><span class="rs">RS 86</span><span class="ai" style="background:#f1c40f">매수 추천도 매수 가능</span><span class="chip"><i style="background:#6B8E9F"></i><em>VCP</em> <b>플랫</b></span><span class="chip" title="리포트 2026-11-24 기준"><i></i><em>수축깊이</em> <b>11.7%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
  <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.22yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261202) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>56.3</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="open" data-ai="매수 가능"
  data-mon="2026-11"
- data-date="2026-11-11T02:12:46.971636+09:00" data-ret="7.306975781411717"
+ data-date="2026-11-11T02:12:46.971636+09:00" data-ret="9.542537776857792"
  data-rs="87.0"
  data-rvol="2.17"
  data-pred="1.6057"
@@ -391,15 +391,15 @@ h1 .secw { margin-left:8px; }
    <div class="l1"><a href="stocks/GRDN_20261111.html"><span class="tk">GRDN</span></a>
      <span class="nm sx">가디언 파마시 서비시스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(의료시설)</span></span></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="83" style="--e2:54">26.11.11 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>41주</b> @ <b>$48.31</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">15일 보유</span></div>
+   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">16일 보유</span></div>
   </div>
-  <div class="rt"><div class="prl pl2" data-jp-tk="GRDN" data-jp-m="US" data-jp-sd="20261203"><div class="p1"><span class="px up" title="현재가 — 손익 % 계산에 쓴 가격">$51.84</span><span class="dc up" title="당일 등락률 = 정규장 중 현재가 51.84 ÷ 직전 정규장(2026-12-02) 확정 종가 51.33 − 1 (차트 확정 봉 자료)">(↑+0.99%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+7.31%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-03T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $44.45 (-8%)</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.17x">예측 1.61x → 확정 2.07x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.5%</span></div></div>
+  <div class="rt"><div class="prl pl2" data-jp-tk="GRDN" data-jp-m="US" data-jp-sd="20261203" data-jp-cl="final"><div class="p1"><span class="px up" title="현재가 — 정규장 밖에는 마지막 정규장 종가(시간외·프리마켓 제외), 손익 % 계산에 쓴 가격">$52.92</span><span class="dc up" title="당일 등락률 = 마지막 정규장(2026-12-03) 확정 종가(마감 확정 가격 파일) 52.92 ÷ 직전 정규장(2026-12-02) 확정 종가 51.33 − 1 (차트 확정 봉 자료)">(↑+3.10%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+9.54%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-04T05:59 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $44.45 (-8%)</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.17x">예측 1.61x → 확정 2.07x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.5%</span></div></div>
  </div>
  <div class="l3"><span class="rs">RS 87</span><span class="ai" style="background:#f1c40f">AI 가능 68</span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip" title="리포트 2026-11-11 기준"><i></i><em>수축깊이</em> <b>8.5%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
  <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.22yr, B6)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261202) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>57.9</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="open" data-ai="매수 고려"
  data-mon="2026-11"
- data-date="2026-11-10T02:43:57.927375+09:00" data-ret="12.669683257918555"
+ data-date="2026-11-10T02:43:57.927375+09:00" data-ret="13.004860063683601"
  data-rs="98.0"
  data-rvol="2.07"
  data-pred="1.6066"
@@ -412,15 +412,15 @@ h1 .secw { margin-left:8px; }
    <div class="l1"><a href="stocks/ETON_20261110.html"><span class="tk">ETON</span></a>
      <span class="nm sx">이턴 파마슈티컬스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(특수제약)</span></span></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86" style="--e2:56">26.11.10 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>33주</b> @ <b>$59.67</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">16일 보유</span></div>
+   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">17일 보유</span></div>
   </div>
-  <div class="rt"><div class="prl pl2" data-jp-tk="ETON" data-jp-m="US" data-jp-sd="20261203"><div class="p1"><span class="px dn" title="현재가 — 손익 % 계산에 쓴 가격">$67.23</span><span class="dc dn" title="당일 등락률 = 정규장 중 현재가 67.23 ÷ 직전 정규장(2026-12-02) 확정 종가 67.28 − 1 (차트 확정 봉 자료)">(↓-0.07%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+12.67%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-03T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 MA50 $57.00</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.07x">예측 1.61x → 확정 2.11x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.8%</span></div></div>
+  <div class="rt"><div class="prl pl2" data-jp-tk="ETON" data-jp-m="US" data-jp-sd="20261203" data-jp-cl="final"><div class="p1"><span class="px up" title="현재가 — 정규장 밖에는 마지막 정규장 종가(시간외·프리마켓 제외), 손익 % 계산에 쓴 가격">$67.43</span><span class="dc up" title="당일 등락률 = 마지막 정규장(2026-12-03) 확정 종가(마감 확정 가격 파일) 67.43 ÷ 직전 정규장(2026-12-02) 확정 종가 67.28 − 1 (차트 확정 봉 자료)">(↑+0.22%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+13.00%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-04T05:59 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 MA50 $57.24</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.07x">예측 1.61x → 확정 2.11x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.8%</span></div></div>
  </div>
  <div class="l3"><span class="rs hi">RS 98</span><span class="ai" style="background:#2ecc71">AI 고려 84</span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip" title="리포트 2026-11-10 기준"><i></i><em>수축깊이</em> <b>10.7%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
  <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.74yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261202) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>53.6</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="open" data-ai="매수 가능"
  data-mon="2026-11"
- data-date="2026-11-07T00:08:20.909433+09:00" data-ret="34.66528844972277"
+ data-date="2026-11-07T00:08:20.909433+09:00" data-ret="33.61716892072601"
  data-rs="96.0"
  data-rvol="3.56"
  data-pred="1.6408"
@@ -433,15 +433,15 @@ h1 .secw { margin-left:8px; }
    <div class="l1"><a href="stocks/XERS_20261107.html"><span class="tk">XERS</span></a>
      <span class="nm sx">제리스 바이오파마</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(특수제약)</span></span></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="90" style="--e2:59">26.11.07 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>144주</b> @ <b>$13.83</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">17일 보유</span></div>
+   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">18일 보유</span></div>
   </div>
-  <div class="rt"><div class="prl pl2" data-jp-tk="XERS" data-jp-m="US" data-jp-sd="20261203"><div class="p1"><span class="px up" title="현재가 — 손익 % 계산에 쓴 가격">$18.63</span><span class="dc up" title="당일 등락률 = 정규장 중 현재가 18.63 ÷ 직전 정규장(2026-12-02) 확정 종가 18.62 − 1 (차트 확정 봉 자료)">(↑+0.05%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+34.67%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-03T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $13.83 (평단)</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.56x">예측 1.64x → 확정 2.84x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.4%</span></div></div>
+  <div class="rt"><div class="prl pl2" data-jp-tk="XERS" data-jp-m="US" data-jp-sd="20261203" data-jp-cl="final"><div class="p1"><span class="px dn" title="현재가 — 정규장 밖에는 마지막 정규장 종가(시간외·프리마켓 제외), 손익 % 계산에 쓴 가격">$18.48</span><span class="dc dn" title="당일 등락률 = 마지막 정규장(2026-12-03) 확정 종가(마감 확정 가격 파일) 18.485 ÷ 직전 정규장(2026-12-02) 확정 종가 18.62 − 1 (차트 확정 봉 자료)">(↓-0.73%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+33.62%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-04T05:59 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $13.83 (평단)</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.56x">예측 1.64x → 확정 2.84x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.4%</span></div></div>
  </div>
  <div class="l3"><span class="rs hi">RS 96</span><span class="ai" style="background:#f1c40f">AI 가능 74</span><span class="chip"><i style="background:#7B5EA7"></i><em>VCP</em> <b>눌림</b></span><span class="chip" title="리포트 2026-11-06 기준"><i></i><em>수축깊이</em> <b>8.0%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
  <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.32yr, B1)</b></span><span class="chip na" title="원전 COMP 100점 · 최신 관찰값(20261202) — 진입 시점 값 아님 · 판정 무영향 · 결측: 컨센서스부재 · NA = 부정 신호 아님(D16)"><i></i><em>COMP</em> <b>NA</b></span><span class="chip na" title="no_revenue_stage(avail=3)"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="open" data-ai="매수 가능"
  data-mon="2026-11"
- data-date="2026-11-05T00:48:10.092932+09:00" data-ret="4.132029749274568"
+ data-date="2026-11-05T00:48:10.092932+09:00" data-ret="2.5771062634710225"
  data-rs="95.0"
  data-rvol="2.99"
  data-pred="1.706"
@@ -454,15 +454,15 @@ h1 .secw { margin-left:8px; }
    <div class="l1"><a href="stocks/CON_20261105.html"><span class="tk">CON</span></a>
      <span class="nm sx">콘센트라 그룹 홀딩스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(의료시설)</span></span></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="87" style="--e2:55">26.11.05 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>47주</b> @ <b>$41.80</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">19일 보유</span></div>
+   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">20일 보유</span></div>
   </div>
-  <div class="rt"><div class="prl pl2" data-jp-tk="CON" data-jp-m="US" data-jp-sd="20261203"><div class="p1"><span class="px up" title="현재가 — 손익 % 계산에 쓴 가격">$43.53</span><span class="dc up" title="당일 등락률 = 정규장 중 현재가 43.53 ÷ 직전 정규장(2026-12-02) 확정 종가 43.37 − 1 (차트 확정 봉 자료)">(↑+0.37%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+4.13%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-03T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 MA50 $39.68</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.99x">예측 1.71x → 확정 2.53x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.5%</span></div></div>
+  <div class="rt"><div class="prl pl2" data-jp-tk="CON" data-jp-m="US" data-jp-sd="20261203" data-jp-cl="final"><div class="p1"><span class="px dn" title="현재가 — 정규장 밖에는 마지막 정규장 종가(시간외·프리마켓 제외), 손익 % 계산에 쓴 가격">$42.88</span><span class="dc dn" title="당일 등락률 = 마지막 정규장(2026-12-03) 확정 종가(마감 확정 가격 파일) 42.88 ÷ 직전 정규장(2026-12-02) 확정 종가 43.37 − 1 (차트 확정 봉 자료)">(↓-1.13%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+2.58%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-04T05:59 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 MA50 $39.84</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.99x">예측 1.71x → 확정 2.53x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.5%</span></div></div>
  </div>
  <div class="l3"><span class="rs hi">RS 95</span><span class="ai" style="background:#f1c40f">AI 가능 72</span><span class="chip"><i style="background:#6B8E9F"></i><em>VCP</em> <b>플랫</b></span><span class="chip" title="리포트 2026-11-05 기준"><i></i><em>수축깊이</em> <b>4.6%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>안마름</b></span></div>
  <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.73yr, B2)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261202) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>60.5</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="open" data-ai="매수 고려"
  data-mon="2026-11"
- data-date="2026-11-03T00:24:17.115928+09:00" data-ret="39.55345068242426"
+ data-date="2026-11-03T00:24:17.115928+09:00" data-ret="39.58060644243251"
  data-rs="99.0"
  data-rvol="5.24"
  data-pred="2.0381"
@@ -475,15 +475,15 @@ h1 .secw { margin-left:8px; }
    <div class="l1"><a href="stocks/REPL_20261103.html"><span class="tk">REPL ☀️</span></a>
      <span class="nm sx">레플리뮨 그룹</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(바이오)</span></span></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="90" style="--e2:58">26.11.03 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>108주</b> @ <b>$18.41</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">21일 보유</span></div>
+   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">22일 보유</span></div>
   </div>
-  <div class="rt"><div class="prl pl2" data-jp-tk="REPL" data-jp-m="US" data-jp-sd="20261203"><div class="p1"><span class="px up" title="현재가 — 손익 % 계산에 쓴 가격">$25.70</span><span class="dc up" title="당일 등락률 = 정규장 중 현재가 25.695 ÷ 직전 정규장(2026-12-02) 확정 종가 25.585 − 1 (차트 확정 봉 자료)">(↑+0.43%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+39.55%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-03T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $18.41 (평단)</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 5.24x">예측 2.04x → 확정 3.37x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.5%</span></div></div>
+  <div class="rt"><div class="prl pl2" data-jp-tk="REPL" data-jp-m="US" data-jp-sd="20261203" data-jp-cl="final"><div class="p1"><span class="px up" title="현재가 — 정규장 밖에는 마지막 정규장 종가(시간외·프리마켓 제외), 손익 % 계산에 쓴 가격">$25.70</span><span class="dc up" title="당일 등락률 = 마지막 정규장(2026-12-03) 확정 종가(마감 확정 가격 파일) 25.7 ÷ 직전 정규장(2026-12-02) 확정 종가 25.585 − 1 (차트 확정 봉 자료)">(↑+0.45%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+39.58%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-04T05:59 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 $18.41 (평단)</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 5.24x">예측 2.04x → 확정 3.37x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.5%</span></div></div>
  </div>
  <div class="l3"><span class="rs hi">RS 99</span><span class="ai" style="background:#2ecc71">AI 고려 76</span><span class="chip"><i style="background:#D98E32"></i><em>VCP</em> <b>확장</b></span><span class="chip" title="리포트 2026-11-03 기준"><i></i><em>수축깊이</em> <b>9.0%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>마름</b></span></div>
  <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (0.35yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261202) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>33.2</b></span><span class="chip na" title="no_revenue_stage(avail=1)"><i></i><em>매출 감속</em> <b>NA</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="open" data-ai="매수 가능"
  data-mon="2026-10"
- data-date="2026-10-17T02:45:40.004414+09:00" data-ret="17.277730154887088"
+ data-date="2026-10-17T02:45:40.004414+09:00" data-ret="18.275629658227597"
  data-rs="81.0"
  data-rvol="1.95"
  data-pred="1.6038"
@@ -496,15 +496,15 @@ h1 .secw { margin-left:8px; }
    <div class="l1"><a href="stocks/RPRX_20261017.html"><span class="tk">RPRX</span></a>
      <span class="nm sx">로열티 파마</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(바이오)</span></span></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="85" style="--e2:53">26.10.17 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>32주</b> @ <b>$61.13</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">32일 보유</span></div>
+   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">33일 보유</span></div>
   </div>
-  <div class="rt"><div class="prl pl2" data-jp-tk="RPRX" data-jp-m="US" data-jp-sd="20261203"><div class="p1"><span class="px dn" title="현재가 — 손익 % 계산에 쓴 가격">$71.69</span><span class="dc dn" title="당일 등락률 = 정규장 중 현재가 71.69 ÷ 직전 정규장(2026-12-02) 확정 종가 72.04 − 1 (차트 확정 봉 자료)">(↓-0.49%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+17.28%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-03T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 MA50 $63.82</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.95x">예측 1.60x → 확정 1.93x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.2%</span></div></div>
+  <div class="rt"><div class="prl pl2" data-jp-tk="RPRX" data-jp-m="US" data-jp-sd="20261203" data-jp-cl="final"><div class="p1"><span class="px up" title="현재가 — 정규장 밖에는 마지막 정규장 종가(시간외·프리마켓 제외), 손익 % 계산에 쓴 가격">$72.30</span><span class="dc up" title="당일 등락률 = 마지막 정규장(2026-12-03) 확정 종가(마감 확정 가격 파일) 72.3 ÷ 직전 정규장(2026-12-02) 확정 종가 72.04 − 1 (차트 확정 봉 자료)">(↑+0.36%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+18.28%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-04T05:59 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 MA50 $64.11</span><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.95x">예측 1.60x → 확정 1.93x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.2%</span></div></div>
  </div>
  <div class="l3"><span class="rs">RS 81</span><span class="ai" style="background:#f1c40f">AI 가능 66</span><span class="chip"><i style="background:#9E9E9E"></i><em>VCP</em> <b>무형</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>3.9%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
  <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.72yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261202) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>56.0</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
 </div><div class="tr" data-mkt="US" data-st="open" data-ai="매수 가능"
  data-mon="2026-10"
- data-date="2026-10-15T23:42:59.710365+09:00" data-ret="15.3720740853289"
+ data-date="2026-10-15T23:42:59.710365+09:00" data-ret="19.264473151836004"
  data-rs="96.0"
  data-rvol="2.83"
  data-pred="1.6227"
@@ -517,9 +517,9 @@ h1 .secw { margin-left:8px; }
    <div class="l1"><a href="stocks/GCT_20261015.html"><span class="tk">GCT</span></a>
      <span class="nm sx">기가클라우드 테크놀로지</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(인프라SW)</span></span></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="88" style="--e2:56">26.10.15 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(현재 브로커 평단)"><b>33주</b> @ <b>$58.58</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">33일 보유</span></div>
+   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록 · 마지막 점검 2026-12-03">경과 보유</span> <span class="pe2">34일 보유</span></div>
   </div>
-  <div class="rt"><div class="prl pl2" data-jp-tk="GCT" data-jp-m="US" data-jp-sd="20261203"><div class="p1"><span class="px dn" title="현재가 — 손익 % 계산에 쓴 가격">$67.58</span><span class="dc dn" title="당일 등락률 = 정규장 중 현재가 67.58 ÷ 직전 정규장(2026-12-02) 확정 종가 69.68 − 1 (차트 확정 봉 자료)">(↓-3.01%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+15.37%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-03T06:00 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 MA50 $59.26</span><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.83x">예측 1.62x → 확정 1.79x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.6%</span></div></div>
+  <div class="rt"><div class="prl pl2" data-jp-tk="GCT" data-jp-m="US" data-jp-sd="20261203" data-jp-cl="final"><div class="p1"><span class="px up" title="현재가 — 정규장 밖에는 마지막 정규장 종가(시간외·프리마켓 제외), 손익 % 계산에 쓴 가격">$69.86</span><span class="dc up" title="당일 등락률 = 마지막 정규장(2026-12-03) 확정 종가(마감 확정 가격 파일) 69.86 ÷ 직전 정규장(2026-12-02) 확정 종가 69.68 − 1 (차트 확정 봉 자료)">(↑+0.26%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+19.26%</span></div></div><span class="ev stp" title="현재 유효 손절 기준(청산 엔진 마감창 판정값 · 2026-12-04T05:59 기록) — 엔진 상태 파일 읽기 전용 표시. 장중 하드 바닥은 별도로 매 스캔 판정">손절 MA50 $59.61</span><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.83x">예측 1.62x → 확정 1.79x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.6%</span></div></div>
  </div>
  <div class="l3"><span class="rs hi">RS 96</span><span class="ai" style="background:#f1c40f">AI 가능 72</span><span class="chip"><i style="background:#8B6F4E"></i><em>VCP</em> <b>수축이탈</b></span><span class="chip" title="현재 후보목록 최신값 (진입 시점값 아님)"><i></i><em>수축깊이</em> <b>16.8%</b></span><span class="chip"><i style="background:#5C6B7A"></i><em>거래량</em> <b>중간</b></span></div>
  <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.19yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261202) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>68.1</b></span><span class="chip fail"><i style="background:#f87171"></i><em>매출 감속</em> <b>O</b></span></div>
@@ -577,5 +577,5 @@ function apply(){
   const nr=document.getElementById('nores'); if(nr) nr.style.display = n?'none':'block';
 }
 </script>
-<script src="jlive.v1.js?v=pl2" data-cfg='{"u":"https://jochan85-bot.github.io/mt-jpx-3016e9/p.json","price":1,"chart":0,"built":"2026-12-03T23:55:15+09:00","lag":25}' defer></script>
+<script src="jlive.v1.js?v=pl2" data-cfg='{"u":"https://jochan85-bot.github.io/mt-jpx-3016e9/p.json","price":1,"chart":0,"built":"2026-12-04T06:35:15+09:00","lag":25}' defer></script>
 </body></html>
