@@ -144,6 +144,58 @@ a:hover { text-decoration:underline; }
   .perf .prow { font-size:0.78rem; gap:6px; row-gap:3px; }
 }
 
+/* [BO-DISPLAY-ACCURACY-R4-20261205] 머리말·시장 전환·운용 구간 — 390px 기준, 카드는 전체 폭 */
+body[data-mk="US"] .mk-pane[data-mk="KR"], body[data-mk="KR"] .mk-pane[data-mk="US"] { display:none; }
+.mk-sw { display:flex; margin:10px 0 6px; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.mk-sw button { flex:1; background:#161923; color:var(--dim); border:0; padding:9px 0; font-size:.95rem; font-weight:700; cursor:pointer; }
+.mk-sw button.on { background:rgba(96,165,250,0.14); color:var(--accent); }
+.hdr { margin:4px 0 8px; }
+.hdr .ht { font-size:.84rem; font-weight:700; margin:6px 2px; }
+.hdr .ht .dim { font-weight:400; font-size:.72rem; margin-left:4px; }
+.hdr .pause { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:6px; background:rgba(248,113,113,0.14); color:var(--red); font-size:.72rem; font-weight:700; }
+.hcard { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin-bottom:8px; }
+.hcard .hk { font-size:.78rem; color:var(--dim); font-weight:600; }
+.hcard .hv { display:flex; align-items:baseline; gap:10px; margin-top:2px; flex-wrap:wrap; }
+.hcard .hb { font-size:2rem; line-height:1.15; font-weight:800; }
+.hcard .hb.dim { font-size:1.5rem; font-weight:700; color:var(--dim); }
+.hcard .ha { font-size:1rem; font-weight:700; }
+.hcard .hs { font-size:.76rem; margin-top:2px; }
+.hcard .hs.today { font-size:.86rem; margin-top:5px; color:var(--text); }
+.hfold { margin:0 0 6px; }
+.hfold summary { cursor:pointer; color:var(--accent); font-size:.82rem; font-weight:600; padding:4px 2px; list-style:none; }
+.hfold summary::before { content:"\25B8  "; }
+.hfold[open] summary::before { content:"\25BE  "; }
+.hfold summary::-webkit-details-marker { display:none; }
+.hfold .bs-rows { margin:3px 0 2px; padding-left:10px; border-left:2px solid var(--border); }
+.hfold .bs-r { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:.84rem; margin-top:3px; }
+.hfold .bs-k i { display:block; font-style:normal; color:var(--dim); font-size:.68rem; }
+.hfold .bs-r > span:last-child { white-space:nowrap; font-weight:600; }
+.hnet { font-size:.72rem; text-align:right; margin:2px 4px 6px; }
+.ed { display:inline-block; width:8px; height:8px; border-radius:50%; margin:0 4px 0 2px; vertical-align:middle; }
+.tr { position:relative; }
+.tr > .hd .l1 .ed { position:absolute; left:3px; top:13px; width:7px; height:7px; margin:0; }
+.fbar button .ed { margin:0 4px 0 0; }
+.eras .erow { border-top:1px solid var(--border); padding:7px 2px; }
+.eras .erow.sel { background:rgba(96,165,250,0.08); }
+.eras .er1 { display:flex; gap:6px; align-items:center; flex-wrap:wrap; font-size:.86rem; }
+.eras .er1 .dim { font-size:.72rem; }
+.eras .er2, .eras .er3 { display:flex; gap:4px 12px; flex-wrap:wrap; font-size:.8rem; margin-top:2px; }
+.eras .erow.tot { border-top:2px solid var(--border); }
+.eras .er3 i.dim { font-style:normal; font-size:.68rem; }
+body[data-mk="US"] .hhist [data-hm="KR"], body[data-mk="KR"] .hhist [data-hm="US"] { display:none; }
+.perf i.dim { font-style:normal; font-size:.68rem; }
+.hhist .he { border-top:1px solid var(--border); padding:9px 2px; }
+.hhist .hh { display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; font-size:.78rem; }
+.hhist .hd { font-weight:800; font-size:.92rem; }
+.hhist .hest { font-size:.62rem; color:var(--dim); }
+.hhist .hcat, .hhist .hmk { padding:0 6px; border-radius:6px; background:rgba(96,165,250,0.12); color:var(--accent); font-size:.68rem; }
+.hhist .hmk { background:rgba(167,139,250,0.14); color:#a78bfa; }
+.hhist .htt { font-weight:700; font-size:.92rem; margin:3px 0 2px; }
+.hhist .hbf, .hhist .haf { font-size:.8rem; margin-top:1px; }
+.hhist .hbf b, .hhist .haf b { color:var(--dim); margin-right:4px; }
+.hhist .hwy, .hhist .hsup { font-size:.72rem; margin-top:2px; }
+.hhist .hera { border-top:2px solid; margin:6px 0 0; padding:6px 2px 8px; font-size:.82rem; }
+
 /* [JOURNAL-CARD-SECTOR-DAYS-20261111] 종목명(업종) 은 말줄임 대신 줄바꿈 — 좁은 화면 잘림 0. 상태 배지는 다음 줄(.l2b). */
 .nm.sx { display:inline; white-space:normal; overflow:visible; text-overflow:clip; word-break:keep-all; overflow-wrap:anywhere; }
 .l2.l2b { margin-top:3px; }
@@ -156,13 +208,13 @@ a:hover { text-decoration:underline; }
 h1 .secw { margin-left:8px; }
 .gh { margin:12px 2px 2px; font-size:.85rem; font-weight:700; color:var(--accent); }
 </style></head>
-<body>
+<body data-mk="US">
 <h1>📓 매매일지 · 재매수 대상</h1>
-<div class="dim">청산된 뒤 다시 살 수 있도록 올려 둔 종목</div>
-<div class="nav"><a class="nv" href="index.html">보유중</a><a class="nv" href="all.html">전체 거래</a><select class="nvsel" onchange="if(this.value)location.href=this.value"><option value="">월별 거래 ▾</option><option value="month-2026-12.html">2026.12</option><option value="month-2026-11.html">2026.11</option><option value="month-2026-10.html">2026.10</option><option value="month-2026-09.html">2026.09</option></select><a class="nv on" href="rebuy.html">재매수 대상 (0)</a><a class="nv proto" href="prototype.html" style="margin-left:auto">🧪 Prototype</a></div><div class="card"><h2 style="margin:0 0 6px">🔁 재매수 대상 리스트</h2><div class="dim" style="font-size:.72rem;margin-bottom:6px">청산된 뒤 다시 살 수 있도록 올려 둔 종목입니다. 기준선 위로 종가가 올라서면 재진입합니다.</div><div class="dim">대상 없음</div></div>
+<div class="dim">재매수 대상</div>
+<div class="nav"><a class="nv" href="index.html">보유중</a><a class="nv" href="all.html">전체 거래</a><select class="nvsel" onchange="if(this.value)location.href=this.value"><option value="">월별 거래 ▾</option><option value="month-2026-12.html">2026.12</option><option value="month-2026-11.html">2026.11</option><option value="month-2026-10.html">2026.10</option><option value="month-2026-09.html">2026.09</option></select><a class="nv on" href="rebuy.html">재매수 대상 (0)</a><a class="nv" href="history.html">시스템 히스토리</a></div><div class="mk-sw"><button class="on" data-mk="US" onclick="setMk('US')">🇺🇸 미장</button><button data-mk="KR" onclick="setMk('KR')">🇰🇷 국장</button></div><section class="hdr mk-pane bosum" data-mk="US" data-bos="{&quot;p&quot;:40000.0,&quot;o&quot;:-4483.9,&quot;r&quot;:-1553.15,&quot;dc&quot;:7.09,&quot;h&quot;:{&quot;RPRX&quot;:[32.0,61.1284,72.76,72.3,0.0,0.0],&quot;GCT&quot;:[33.0,58.5757,71.69,69.92,0.0,0.0],&quot;CON&quot;:[47.0,41.8027,44.485,42.88,0.0,0.0],&quot;REPL&quot;:[108.0,18.4123,26.6,25.69,0.0,0.0],&quot;ETON&quot;:[33.0,59.67,72.22,67.49,0.0,0.0],&quot;XERS&quot;:[144.0,13.8343,18.94,18.48,0.0,0.0],&quot;GRDN&quot;:[41.0,48.31,55.12,52.94,0.0,0.0],&quot;CHYM&quot;:[57.0,34.53,35.25,35.51,0.0,0.0],&quot;SIBN&quot;:[80.0,24.68,25.77,25.94,0.0,0.0],&quot;AMPL&quot;:[109.0,18.26,19.52,19.41,0.0,0.0],&quot;BOX&quot;:[41.0,47.75,50.11,48.01,0.0,0.0],&quot;VSTS&quot;:[122.0,16.27,16.525,16.11,0.0,0.0],&quot;BB&quot;:[184.0,10.8585,10.725,10.83,0.0,0.0]},&quot;sd&quot;:&quot;20261204&quot;,&quot;reg&quot;:false}"><div class="ht">돌파매매 계좌 · 미장 <span class="dim"><span data-bs="basis">12-04 종가 기준</span> · 갱신 <span data-bs="upd">12-05 19:13</span></span></div><div class="hcard"><div class="hk">계좌 수익률</div><div class="hv"><b class="hb neg" data-bs="pct">-6.04%</b><span class="ha neg" data-bs="pnl">-$2,417.17</span></div><div class="hs dim">투입원금 $40,000.00 대비</div></div><div class="hcard"><div class="hk">보유 종목 수익률</div><div class="hv"><b class="hb pos" data-bs="holdret">+14.08%</b><span class="ha pos" data-bs="unreal">+$3,612.79</span></div><div class="hs dim">13종 · 원가 <span data-bs="holdcost">$25,657.93</span> 대비</div><div class="hs today">오늘 <span class="pos" data-bs="today">+$659.53 (+2.31%)</span></div></div><details class="hfold"><summary>계좌 수익률 구성 보기</summary><div class="bs-rows"><div class="bs-r"><span class="bs-k">이관 전 손실<i>기초 잔액 · 11-06까지</i></span><span class="neg">-$4,483.90</span></div><div class="bs-r"><span class="bs-k">이관 후 실현<i>11-06 이관 이후 · 청산 18건 1승 17패</i></span><span class="neg" data-bs="real">-$1,553.15</span></div><div class="bs-r"><span class="bs-k">배당·비용</span><span class="pos">+$7.09</span></div><div class="bs-r"><span class="bs-k">보유 미실현<i>13종</i></span><span class="pos" data-bs="unreal2">+$3,612.79</span></div></div></details><div class="hnet dim">순자산 <span data-bs="net">$37,582.83</span></div></section><section class="hdr mk-pane" data-mk="KR"><div class="ht">돌파매매 계좌 · 국장 <span class="dim">마지막 정규장 종가 기준 · 갱신 12-05 19:13</span> <span class="pause">신규 진입 정지 중 (11-04~)</span></div><div class="hcard"><div class="hk">계좌 수익률</div><div class="hv"><b class="hb neg" data-bs="">-18.90%</b><span class="ha neg" data-bs="">-7,558,062원</span></div><div class="hs dim">투입원금 4,000만 원 대비</div></div><div class="hcard"><div class="hk">보유 종목 수익률</div><div class="hv"><b class="hb dim" data-bs="">보유 없음</b><span class="ha " data-bs=""></span></div><div class="hs dim"></div></div><details class="hfold"><summary>계좌 수익률 구성 보기</summary><div class="bs-rows"><div class="bs-r"><span class="bs-k">실현<i>청산 116건 22승 94패 · 26.07.07~26.11.05 · 오너 청산 3건 포함</i></span><span class="neg">-7,558,062원</span></div><div class="bs-r"><span class="bs-k">배당·비용<i>일지에 기록 없음 · 체결가 기준(수수료·세금 제외)</i></span><span class="dim">—</span></div><div class="bs-r"><span class="bs-k">보유 미실현<i>0종</i></span><span class="pos">+0원</span></div></div></details></section><div class="card"><h2 style="margin:0 0 6px">🔁 재매수 대상 리스트</h2><div class="dim" style="font-size:.72rem;margin-bottom:6px">청산된 뒤 다시 살 수 있도록 올려 둔 종목입니다. 기준선 위로 종가가 올라서면 재진입합니다.</div><div class="dim">대상 없음</div></div>
 <div class="footer">MacTrader auto-journal</div>
 <script>
-const S={mkt:'ALL',st:'ALL',ai:'ALL',mon:'ALL',sec:'ALL',sort:'date',dir:-1};  // dir -1=내림차순 / 1=오름차순
+const S={mkt:'US',era:'ALL',st:'ALL',ai:'ALL',mon:'ALL',sec:'ALL',sort:'date',dir:-1};  // dir -1=내림차순 / 1=오름차순
 function setf(g,v,el){S[g]=v;
   el.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
   el.classList.add('on'); apply();}
@@ -185,6 +237,7 @@ function apply(){
     const ok=(S.mkt==='ALL'||c.dataset.mkt===S.mkt)
           && (S.st==='ALL'||c.dataset.st===S.st)
           && (S.ai==='ALL'||c.dataset.ai===S.ai)
+          && (S.era==='ALL'?!(window.JERA_HIDE&&c.dataset.era==='proto'):c.dataset.era===S.era)
           && (S.mon==='ALL'||c.dataset.mon===S.mon)
           && (S.sec==='ALL'||(c.dataset.sec||'unknown')===S.sec);
     c.classList.toggle('hide',!ok); if(ok) n++;
@@ -202,7 +255,25 @@ function apply(){
     const r = num ? (x-y) : (x<y?-1:x>y?1:0);
     return S.dir<0 ? -r : r;});
   cs.forEach(c=>L.appendChild(c));
+  if(window.secnt)secnt();
   const nr=document.getElementById('nores'); if(nr) nr.style.display = n?'none':'block';
 }
+
+window.JERA_HIDE=true;
+function erachips(){document.querySelectorAll('.fbar [data-emk]').forEach(function(b){b.style.display=(b.getAttribute('data-emk').split(',').indexOf(S.mkt)>=0)?'':'none';});
+  if(S.era!=='ALL'){var cur=document.querySelector('.fbar [data-ec="'+S.era+'"]');if(!cur||cur.style.display==='none'){var all=document.querySelector('.fbar [data-ec="ALL"]');if(all){setf('era','ALL',all);}else{S.era='ALL';}}}}
+function erasel(){erachips();document.querySelectorAll('.mperf').forEach(x=>{x.style.display=(x.dataset.era===S.era)?'':'none';});
+  document.querySelectorAll('.erow').forEach(r=>r.classList.toggle('sel',S.era!=='ALL'&&r.dataset.era===S.era));
+  var c={ALL:0};document.querySelectorAll('#list .tr').forEach(function(x){if(x.dataset.mkt!==S.mkt)return;var k=x.dataset.era;c[k]=(c[k]||0)+1;if(!(window.JERA_HIDE&&k==='proto'))c.ALL++;});
+  document.querySelectorAll('.fbar [data-ec]').forEach(function(b){var s=b.querySelector('.cn');if(s)s.textContent=' '+(c[b.getAttribute('data-ec')]||0);});}
+function secnt(){var c={ALL:0};document.querySelectorAll('#list .tr').forEach(function(x){if(x.dataset.mkt!==S.mkt)return;
+  if(S.st!=='ALL'&&x.dataset.st!==S.st)return;if(S.ai!=='ALL'&&x.dataset.ai!==S.ai)return;if(S.mon!=='ALL'&&x.dataset.mon!==S.mon)return;
+  var k=x.dataset.era;if(S.era==='ALL'){if(window.JERA_HIDE&&k==='proto')return;}else if(k!==S.era)return;
+  var g=x.dataset.sec||'unknown';c[g]=(c[g]||0)+1;c.ALL++;});
+  document.querySelectorAll('.fbar [data-sc]').forEach(function(b){b.textContent=b.textContent.replace(/\d+$/,String(c[b.getAttribute('data-sc')]||0));});}
+function setMk(m){document.body.setAttribute('data-mk',m);try{localStorage.setItem('jmk',m);}catch(e){}
+  document.querySelectorAll('.mk-sw button').forEach(b=>b.classList.toggle('on',b.dataset.mk===m));
+  S.mkt=m; apply(); erasel();}
+(function(){var m='US';try{var v=localStorage.getItem('jmk');if(v==='KR'||v==='US')m=v;}catch(e){} var h=(location.hash||'').toUpperCase();if(h==='#KR'||h==='#US')m=h.slice(1); setMk(m); erasel();})();
 </script>
 </body></html>

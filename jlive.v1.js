@@ -154,11 +154,59 @@
     }
     if (n) stamp(p, n);
   }
+  // ── [BO-DISPLAY-ACCURACY-R4-20261205] 일지 머리말(미장 .bosum[data-bos]) — 10분 가격 틱(p.json)마다 계좌 수익률·보유 종목 수익률·오늘 변동·구성·순자산·평가 기준 표기를 다시 계산한다(서버 호출·LLM 0).
+  //   data-bos = {p 투입원금, o 기초 잔액, r 이관 후 실현, dc 배당−비용, h {티커:[수량,평단,빌드 시점 가격,직전 정규장 종가,그 세션 매수 수량,그 매수 평단]}}.
+  //   p.items[티커].p(현재가)·.pc(직전 정규장 종가)가 있으면 그 값, 없으면 빌드 시점 값(현재가는 종가 대체로 센다). p.final = 마감 확정 → 「MM-DD 종가 기준」, 아니면 「현재가 기준 HH:MM」(25분 넘게 지연이면 「(지연)」).
+  function fmtMoney(v, signed) { var a = Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return (signed ? (v >= 0 ? '+' : '-') : (v < 0 ? '-' : '')) + '$' + a; }
+  function setTxt(root, k, txt, v) {
+    var el = root.querySelector('[data-bs="' + k + '"]'); if (!el) return;
+    el.textContent = txt;
+    if (typeof v === 'number' && (el.classList.contains('pos') || el.classList.contains('neg'))) { el.classList.remove('pos', 'neg'); el.classList.add(v >= 0 ? 'pos' : 'neg'); }
+  }
+  function applySum(p) {
+    var roots = document.querySelectorAll('.bosum[data-bos]');
+    for (var i = 0; i < roots.length; i++) {
+      var root = roots[i], d;
+      try { d = JSON.parse(root.getAttribute('data-bos')); } catch (e) { continue; }
+      if (!d || !d.h) continue;
+      var unreal = 0, cost = 0, val = 0, sub = 0, any = 0, tchg = 0, tbase = 0, tmiss = 0, tk, h, it, px, pc, prior;
+      for (tk in d.h) {
+        if (!d.h.hasOwnProperty(tk)) continue;
+        h = d.h[tk]; it = p.items[tk]; px = (it && it.p > 0) ? it.p : null;
+        if (px === null) { px = h[2]; sub++; } else { any++; }
+        if (!(px > 0)) continue;
+        unreal += h[0] * (px - h[1]); cost += h[0] * h[1]; val += h[0] * px;
+        if (it && it.p > 0) {                                                    // 오늘 = 이전부터 보유분 × (현재가 − 직전 정규장 종가) + 그 세션 매수분 × (현재가 − 체결 평단)
+          pc = (it.pc > 0) ? it.pc : h[3]; prior = h[0] - (h[4] || 0);
+          if (!(pc > 0) && prior > 1e-9) { tmiss++; continue; }
+          tchg += (prior > 1e-9 ? prior * (px - pc) : 0) + (h[4] || 0) * (px - (h[5] || 0));
+          tbase += (prior > 1e-9 ? prior * pc : 0) + (h[4] || 0) * (h[5] || 0);
+        } else { tmiss++; }
+      }
+      if (!any) continue;                                                       // 이번 p.json 에 보유 종목이 하나도 없으면 빌드 값 그대로
+      var pnl = d.o + d.r + d.dc + unreal, pct = d.p ? pnl / d.p * 100 : null;
+      var a = Date.parse(p.asof), late = (Date.now() - a) > LAG_MS && !p.final, lab;
+      var m = /^(\d{4})(\d{2})(\d{2})$/.exec(String(p.d || ''));
+      lab = (p.final && m) ? (m[2] + '-' + m[3] + ' 종가 기준') : ('현재가 기준 ' + hhmm(a) + (late ? ' (지연)' : ''));
+      if (sub) lab += ' (잠정, ' + sub + '종 종가 대체)';
+      setTxt(root, 'pct', pct === null ? '—' : fmtRet(pct), pct === null ? undefined : pct);
+      setTxt(root, 'pnl', fmtMoney(pnl, true), pnl);
+      setTxt(root, 'unreal', fmtMoney(unreal, true), unreal);
+      setTxt(root, 'unreal2', fmtMoney(unreal, true), unreal);
+      setTxt(root, 'holdret', cost ? fmtRet(unreal / cost * 100) : '—', cost ? unreal : undefined);
+      setTxt(root, 'holdcost', fmtMoney(cost, false));
+      if (tbase > 0) setTxt(root, 'today', fmtMoney(tchg, true) + ' (' + fmtRet(tchg / tbase * 100) + ')', tchg);
+      setTxt(root, 'net', fmtMoney(d.p + pnl, false));
+      setTxt(root, 'basis', lab);
+      setTxt(root, 'upd', hhmm(a));
+      root.setAttribute('title', '장중 가격 — 메리츠 보유 시세(10분 간격)에서 가져온 값으로 다시 계산했습니다. 정기 재빌드 때 서버 계산 값으로 돌아옵니다.');
+    }
+  }
   function apply(p) {
     if (!ok(p)) return;
     if (!fresh(p)) { if (CFG.price) { try { fillFinal(p); } catch (e) {} } return; }
     last = p;
-    if (CFG.price) { try { applyPrice(p); } catch (e) {} }
+    if (CFG.price) { try { applyPrice(p); } catch (e) {} try { applySum(p); } catch (e) {} }
     if (CFG.chart) { try { applyChart(p); } catch (e) {} }
   }
   function load() {
