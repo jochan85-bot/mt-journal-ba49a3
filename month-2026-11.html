@@ -202,6 +202,14 @@ body[data-mk="US"] .hhist [data-hm="KR"], body[data-mk="KR"] .hhist [data-hm="US
 .hhist .hwy, .hhist .hsup { font-size:.72rem; margin-top:2px; }
 .hhist .hera { border-top:2px solid; margin:6px 0 0; padding:6px 2px 8px; font-size:.82rem; }
 
+/* [BO-JOURNAL-LAYOUT-R2-20261205] 청산 카드 배지(수익청산 초록·손실청산 빨강) + 아랫줄 「청산일 · 보유일수 · 사유」 — 사유는 390px 에서 한 줄을 넘으면 통째로 다음 줄 */
+.badge.win { background:rgba(74,222,128,0.15); color:var(--green); }
+.badge.loss { background:rgba(248,113,113,0.15); color:var(--red); }
+.l2.l2b.pl-l2b.pl-cx { display:flex; flex-wrap:wrap; align-items:baseline; }
+.l2.pl-cx .clq, .l2.pl-cx .xr { white-space:nowrap; }
+.l2.pl-cx .xr.wr .xd { display:none; }
+.l2.pl-cx .xr.wr { flex:0 0 100%; }
+
 /* [JOURNAL-CARD-SECTOR-DAYS-20261111] 종목명(업종) 은 말줄임 대신 줄바꿈 — 좁은 화면 잘림 0. 상태 배지는 다음 줄(.l2b). */
 .nm.sx { display:inline; white-space:normal; overflow:visible; text-overflow:clip; word-break:keep-all; overflow-wrap:anywhere; }
 .l2.l2b { margin-top:3px; }
@@ -280,15 +288,13 @@ h1 .secw { margin-left:8px; }
 @media (min-width:801px){.l2.pl-in.pl-ef[data-ew="83"]{font-size:0.84rem;font-size:min(0.98rem,max(0.84rem,calc(100cqw / 10.738)))}@container efw (max-width:9.019rem){.l2.pl-in.pl-ef[data-ew="83"]{flex-direction:column;align-items:flex-start;gap:0;font-size:min(0.98rem,max(0.84rem,calc(100cqw / (var(--e2) * 0.12937))))}}.l2.pl-in.pl-ef[data-ew="84"]{font-size:0.84rem;font-size:min(0.98rem,max(0.84rem,calc(100cqw / 10.867)))}@container efw (max-width:9.128rem){.l2.pl-in.pl-ef[data-ew="84"]{flex-direction:column;align-items:flex-start;gap:0;font-size:min(0.98rem,max(0.84rem,calc(100cqw / (var(--e2) * 0.12937))))}}.l2.pl-in.pl-ef[data-ew="85"]{font-size:0.84rem;font-size:min(0.98rem,max(0.84rem,calc(100cqw / 10.997)))}@container efw (max-width:9.236rem){.l2.pl-in.pl-ef[data-ew="85"]{flex-direction:column;align-items:flex-start;gap:0;font-size:min(0.98rem,max(0.84rem,calc(100cqw / (var(--e2) * 0.12937))))}}.l2.pl-in.pl-ef[data-ew="86"]{font-size:0.84rem;font-size:min(0.98rem,max(0.84rem,calc(100cqw / 11.126)))}@container efw (max-width:9.345rem){.l2.pl-in.pl-ef[data-ew="86"]{flex-direction:column;align-items:flex-start;gap:0;font-size:min(0.98rem,max(0.84rem,calc(100cqw / (var(--e2) * 0.12937))))}}.l2.pl-in.pl-ef[data-ew="87"]{font-size:0.84rem;font-size:min(0.98rem,max(0.84rem,calc(100cqw / 11.256)))}@container efw (max-width:9.454rem){.l2.pl-in.pl-ef[data-ew="87"]{flex-direction:column;align-items:flex-start;gap:0;font-size:min(0.98rem,max(0.84rem,calc(100cqw / (var(--e2) * 0.12937))))}}.l2.pl-in.pl-ef[data-ew="88"]{font-size:0.84rem;font-size:min(0.98rem,max(0.84rem,calc(100cqw / 11.385)))}@container efw (max-width:9.562rem){.l2.pl-in.pl-ef[data-ew="88"]{flex-direction:column;align-items:flex-start;gap:0;font-size:min(0.98rem,max(0.84rem,calc(100cqw / (var(--e2) * 0.12937))))}}.l2.pl-in.pl-ef[data-ew="89"]{font-size:0.84rem;font-size:min(0.98rem,max(0.84rem,calc(100cqw / 11.514)))}@container efw (max-width:9.671rem){.l2.pl-in.pl-ef[data-ew="89"]{flex-direction:column;align-items:flex-start;gap:0;font-size:min(0.98rem,max(0.84rem,calc(100cqw / (var(--e2) * 0.12937))))}}.l2.pl-in.pl-ef[data-ew="90"]{font-size:0.84rem;font-size:min(0.98rem,max(0.84rem,calc(100cqw / 11.644)))}@container efw (max-width:9.780rem){.l2.pl-in.pl-ef[data-ew="90"]{flex-direction:column;align-items:flex-start;gap:0;font-size:min(0.98rem,max(0.84rem,calc(100cqw / (var(--e2) * 0.12937))))}}.l2.pl-in.pl-ef[data-ew="91"]{font-size:0.84rem;font-size:min(0.98rem,max(0.84rem,calc(100cqw / 11.773)))}@container efw (max-width:9.888rem){.l2.pl-in.pl-ef[data-ew="91"]{flex-direction:column;align-items:flex-start;gap:0;font-size:min(0.98rem,max(0.84rem,calc(100cqw / (var(--e2) * 0.12937))))}}.l2.pl-in.pl-ef[data-ew="94"]{font-size:0.84rem;font-size:min(0.98rem,max(0.84rem,calc(100cqw / 12.161)))}@container efw (max-width:10.214rem){.l2.pl-in.pl-ef[data-ew="94"]{flex-direction:column;align-items:flex-start;gap:0;font-size:min(0.98rem,max(0.84rem,calc(100cqw / (var(--e2) * 0.12937))))}}.l2.pl-in.pl-ef[data-ew="98"]{font-size:0.84rem;font-size:min(0.98rem,max(0.84rem,calc(100cqw / 12.679)))}@container efw (max-width:10.649rem){.l2.pl-in.pl-ef[data-ew="98"]{flex-direction:column;align-items:flex-start;gap:0;font-size:min(0.98rem,max(0.84rem,calc(100cqw / (var(--e2) * 0.12937))))}}}
 </style></head>
 <body data-mk="US">
-<h1>📓 매매일지 · 2026-11<span class="upd" data-jp-upd>갱신 12-05 23:55</span></h1>
+<h1>📓 매매일지 · 2026-11<span class="upd" data-jp-upd>갱신 12-06 00:22</span></h1>
 <div class="dim">진입월 기준 월별 기록</div>
-<div class="nav"><a class="nv" href="index.html">보유중</a><a class="nv" href="all.html">전체 거래</a><select class="nvsel on" onchange="if(this.value)location.href=this.value"><option value="">월별 거래 ▾</option><option value="month-2026-12.html">2026.12</option><option value="month-2026-11.html" selected>2026.11</option><option value="month-2026-10.html">2026.10</option><option value="month-2026-09.html">2026.09</option><option value="month-2026-08.html">2026.08</option><option value="month-2026-07.html">2026.07</option></select><a class="nv" href="rebuy.html">재매수 대상 (0)</a><a class="nv" href="history.html">시스템 히스토리</a></div><div class="mk-sw"><button class="on" data-mk="US" onclick="setMk('US')">🇺🇸 미장</button><button data-mk="KR" onclick="setMk('KR')">🇰🇷 국장</button></div><section class="hdr mk-pane" data-mk="US"><div class="ht">돌파매매 계좌 · 미장</div><div class="card perf"></div><details class="hfold hperf"><summary>운용 구간별 성적 보기</summary><div class="card eras mk-pane" data-mk="US"><div class="ph">운용 구간별 성적 <span class="dim">(미장 · 진입 시각 기준 · 체결가 기준·수수료 제외)</span></div><div class="erow" data-era="proto"><div class="er1"><i class="ed" style="background:#8b90a3"></i><b>프로토타입</b><span class="dim">~26.09.07</span></div><div class="er2"><span>청산 78건</span><span>26승 52패</span><span>승률 33%</span><span>보유 0건</span><span class="dim">리밸런싱 개설 4건 포함</span></div><div class="er3"><span>실현 <span class="neg">-$775.85</span></span><span>거래당 평균 <span class="neg">-0.86%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow" data-era="toss"><div class="er1"><i class="ed" style="background:#60a5fa"></i><b>토스 운용</b><span class="dim">26.09.07~26.11.09</span></div><div class="er2"><span>청산 65건</span><span>15승 50패</span><span>승률 23%</span><span>보유 5건</span><span class="dim">오너 청산 6건 포함</span></div><div class="er3"><span>실현 <span class="neg">-$4,297.08</span></span><span>거래당 평균 <span class="neg">-3.47%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow" data-era="meritz"><div class="er1"><i class="ed" style="background:#a78bfa"></i><b>메리츠 이관 후</b><span class="dim">26.11.09~26.11.15</span></div><div class="er2"><span>청산 8건</span><span>0승 8패</span><span>승률 0%</span><span>보유 2건</span></div><div class="er3"><span>실현 <span class="neg">-$431.33</span></span><span>거래당 평균 <span class="neg">-2.78%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow" data-era="ai_eval"><div class="er1"><i class="ed" style="background:#4ade80"></i><b>AI 평가 도입 후</b><span class="dim">26.11.15~현재</span></div><div class="er2"><span>청산 2건</span><span>1승 1패</span><span>승률 50%</span><span>보유 6건</span></div><div class="er3"><span>실현 <span class="neg">-$104.05</span></span><span>거래당 평균 <span class="neg">-2.61%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow tot" data-era="ALL"><div class="er1"><b>전체 합계</b><span class="dim">프로토타입 포함 — 「전체」 칩 기준</span></div><div class="er2"><span>청산 153건</span><span>42승 111패</span><span>승률 27%</span><span>보유 13건</span><span class="dim">오너 청산 6건 포함 · 리밸런싱 개설 4건 포함</span></div><div class="er3"><span>실현 <span class="neg">-$5,608.31</span></span><span>거래당 평균 <span class="neg">-2.09%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="dim" style="font-size:.7rem;margin-top:6px">구간 = 거래를 진입한 시각이 속한 운용 구간(경계 전에 진입해 뒤에 청산한 거래는 앞 구간). 승·패는 거래 단위 실현 손익 부호, 미청산은 승패에 넣지 않고 「보유」로 따로 셉니다.</div></div></details></section><section class="hdr mk-pane" data-mk="KR"><div class="ht">돌파매매 계좌 · 국장 <span class="dim">마지막 정규장 종가 기준</span> <span class="pause">신규 진입 정지 중 (11-04~)</span></div><div class="hcard"><div class="hk">계좌 수익률</div><div class="hv"><b class="hb neg" data-bs="">-18.90%</b><span class="ha neg" data-bs="">-7,558,062원</span></div><div class="hs dim">투입원금 4,000만 원 대비</div></div><div class="hcard"><div class="hk">보유 종목 수익률</div><div class="hv"><b class="hb dim" data-bs="">보유 없음</b><span class="ha " data-bs=""></span></div><div class="hs dim"></div></div><details class="hfold"><summary>계좌 수익률 구성 보기</summary><div class="bs-rows"><div class="bs-r"><span class="bs-k">실현<i>청산 116건 22승 94패 · 26.07.07~26.11.05 · 오너 청산 3건 포함</i></span><span class="neg">-7,558,062원</span></div><div class="bs-r"><span class="bs-k">배당·비용<i>일지에 기록 없음 · 체결가 기준(수수료·세금 제외)</i></span><span class="dim">—</span></div><div class="bs-r"><span class="bs-k">보유 미실현<i>0종</i></span><span class="pos">+0원</span></div></div></details><details class="hfold hperf"><summary>운용 구간별 성적 보기</summary><div class="card eras mk-pane" data-mk="KR"><div class="ph">운용 구간별 성적 <span class="dim">(국장 · 진입 시각 기준 · 체결가 기준·수수료 제외)</span></div><div class="erow" data-era="proto"><div class="er1"><i class="ed" style="background:#8b90a3"></i><b>프로토타입</b><span class="dim">~26.09.07</span></div><div class="er2"><span>청산 73건</span><span>12승 61패</span><span>승률 16%</span><span>보유 0건</span></div><div class="er3"><span>실현 <span class="neg">-5,436,247원</span></span><span>거래당 평균 <span class="neg">-2.06%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow" data-era="toss"><div class="er1"><i class="ed" style="background:#60a5fa"></i><b>토스 운용</b><span class="dim">26.09.07~현재</span></div><div class="er2"><span>청산 43건</span><span>10승 33패</span><span>승률 23%</span><span>보유 0건</span><span class="dim">오너 청산 3건 포함</span></div><div class="er3"><span>실현 <span class="neg">-2,121,815원</span></span><span>거래당 평균 <span class="neg">-2.60%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow tot" data-era="ALL"><div class="er1"><b>전체 합계</b><span class="dim">프로토타입 포함 — 「전체」 칩 기준</span></div><div class="er2"><span>청산 116건</span><span>22승 94패</span><span>승률 19%</span><span>보유 0건</span><span class="dim">오너 청산 3건 포함</span></div><div class="er3"><span>실현 <span class="neg">-7,558,062원</span></span><span>거래당 평균 <span class="neg">-2.26%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="dim" style="font-size:.7rem;margin-top:6px">구간 = 거래를 진입한 시각이 속한 운용 구간(경계 전에 진입해 뒤에 청산한 거래는 앞 구간). 승·패는 거래 단위 실현 손익 부호, 미청산은 승패에 넣지 않고 「보유」로 따로 셉니다.</div></div></details></section><div class="mk-pane mperf" data-mk="US" data-era="ALL"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (전체 · 미장)</span></div><div class="prow"><span class="pl">보유 6건</span><span class="pl">청산 29건</span><span class="pl">2승 27패</span><span class="pl">승률 7%</span></div><div class="prow"><span class="pl">실현 <span class="neg">-$1,755.36</span></span><span class="pl">보유 평가 <span class="pos">+$2,527.11</span></span></div><div class="prow"><span class="pl">거래당 평균 <span class="neg">-3.15%</span><i class="dim"> (매수 원가 대비)</i></span><span class="dim">오너 청산 5건 포함</span></div></div></div><div class="mk-pane mperf" data-mk="US" data-era="proto" style="display:none"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (프로토타입 · 미장)</span></div><div class="prow dim">해당 거래 없음</div></div></div><div class="mk-pane mperf" data-mk="US" data-era="toss" style="display:none"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (토스 운용 · 미장)</span></div><div class="prow"><span class="pl">보유 3건</span><span class="pl">청산 19건</span><span class="pl">1승 18패</span><span class="pl">승률 5%</span></div><div class="prow"><span class="pl">실현 <span class="neg">-$1,219.98</span></span><span class="pl">보유 평가 <span class="pos">+$1,746.56</span></span></div><div class="prow"><span class="pl">거래당 평균 <span class="neg">-3.36%</span><i class="dim"> (매수 원가 대비)</i></span><span class="dim">오너 청산 5건 포함</span></div></div></div><div class="mk-pane mperf" data-mk="US" data-era="meritz" style="display:none"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (메리츠 이관 후 · 미장)</span></div><div class="prow"><span class="pl">보유 2건</span><span class="pl">청산 8건</span><span class="pl">0승 8패</span><span class="pl">승률 0%</span></div><div class="prow"><span class="pl">실현 <span class="neg">-$431.33</span></span><span class="pl">보유 평가 <span class="pos">+$693.36</span></span></div><div class="prow"><span class="pl">거래당 평균 <span class="neg">-2.78%</span><i class="dim"> (매수 원가 대비)</i></span></div></div></div><div class="mk-pane mperf" data-mk="US" data-era="ai_eval" style="display:none"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (AI 평가 도입 후 · 미장)</span></div><div class="prow"><span class="pl">보유 1건</span><span class="pl">청산 2건</span><span class="pl">1승 1패</span><span class="pl">승률 50%</span></div><div class="prow"><span class="pl">실현 <span class="neg">-$104.05</span></span><span class="pl">보유 평가 <span class="pos">+$87.20</span></span></div><div class="prow"><span class="pl">거래당 평균 <span class="neg">-2.61%</span><i class="dim"> (매수 원가 대비)</i></span></div></div></div><div class="mk-pane mperf" data-mk="KR" data-era="ALL"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (전체 · 국장)</span></div><div class="prow"><span class="pl">보유 0건</span><span class="pl">청산 2건</span><span class="pl">1승 1패</span><span class="pl">승률 50%</span></div><div class="prow"><span class="pl">실현 <span class="neg">-104,150원</span></span><span class="pl">보유 평가 <span class="pos">+0원</span></span></div><div class="prow"><span class="pl">거래당 평균 <span class="neg">-2.58%</span><i class="dim"> (매수 원가 대비)</i></span><span class="dim">오너 청산 1건 포함</span></div></div></div><div class="mk-pane mperf" data-mk="KR" data-era="proto" style="display:none"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (프로토타입 · 국장)</span></div><div class="prow dim">해당 거래 없음</div></div></div><div class="mk-pane mperf" data-mk="KR" data-era="toss" style="display:none"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (토스 운용 · 국장)</span></div><div class="prow"><span class="pl">보유 0건</span><span class="pl">청산 2건</span><span class="pl">1승 1패</span><span class="pl">승률 50%</span></div><div class="prow"><span class="pl">실현 <span class="neg">-104,150원</span></span><span class="pl">보유 평가 <span class="pos">+0원</span></span></div><div class="prow"><span class="pl">거래당 평균 <span class="neg">-2.58%</span><i class="dim"> (매수 원가 대비)</i></span><span class="dim">오너 청산 1건 포함</span></div></div></div><div class="eodl"><div class="dim mk-pane" data-mk="US">예측/확정 중앙 (이번 달): 예측 1.64x (n=35) · 확정 2.15x (n=35)</div><div class="dim mk-pane" data-mk="KR">예측/확정 중앙 (이번 달): 예측 1.41x (n=2) · 확정 1.61x (n=2)</div></div><div class="fbar">
+<div class="nav"><a class="nv" href="index.html">거래 기록</a><select class="nvsel on" onchange="if(this.value)location.href=this.value"><option value="">월별 거래 ▾</option><option value="month-2026-12.html">2026.12</option><option value="month-2026-11.html" selected>2026.11</option><option value="month-2026-10.html">2026.10</option><option value="month-2026-09.html">2026.09</option><option value="month-2026-08.html">2026.08</option><option value="month-2026-07.html">2026.07</option></select><a class="nv" href="rebuy.html">재매수 대상 (0)</a><a class="nv" href="history.html">시스템 히스토리</a></div><div class="mk-sw"><button class="on" data-mk="US" onclick="setMk('US')">🇺🇸 미장</button><button data-mk="KR" onclick="setMk('KR')">🇰🇷 국장</button></div><section class="hdr mk-pane bosum" data-mk="US" data-bos="{&quot;p&quot;:40000.0,&quot;o&quot;:-4483.9,&quot;r&quot;:-1553.15,&quot;dc&quot;:7.09,&quot;h&quot;:{&quot;RPRX&quot;:[32.0,61.1284,72.76,72.3,0.0,0.0],&quot;GCT&quot;:[33.0,58.5757,71.69,69.92,0.0,0.0],&quot;CON&quot;:[47.0,41.8027,44.485,42.88,0.0,0.0],&quot;REPL&quot;:[108.0,18.4123,26.6,25.69,0.0,0.0],&quot;ETON&quot;:[33.0,59.67,72.22,67.49,0.0,0.0],&quot;XERS&quot;:[144.0,13.8343,18.94,18.48,0.0,0.0],&quot;GRDN&quot;:[41.0,48.31,55.12,52.94,0.0,0.0],&quot;CHYM&quot;:[57.0,34.53,35.25,35.51,0.0,0.0],&quot;SIBN&quot;:[80.0,24.68,25.77,25.94,0.0,0.0],&quot;AMPL&quot;:[109.0,18.26,19.52,19.41,0.0,0.0],&quot;BOX&quot;:[41.0,47.75,50.11,48.01,0.0,0.0],&quot;VSTS&quot;:[122.0,16.27,16.525,16.11,0.0,0.0],&quot;BB&quot;:[184.0,10.8585,10.725,10.83,0.0,0.0]},&quot;sd&quot;:&quot;20261204&quot;,&quot;reg&quot;:false}"><div class="ht">돌파매매 계좌 · 미장 <span class="dim"><span data-bs="basis">12-04 종가 기준</span></span></div><div class="hcard"><div class="hk">계좌 수익률</div><div class="hv"><b class="hb neg" data-bs="pct">-6.04%</b><span class="ha neg" data-bs="pnl">-$2,417.17</span></div><div class="hs dim">투입원금 $40,000.00 대비</div></div><div class="hcard"><div class="hk">보유 종목 수익률</div><div class="hv"><b class="hb pos" data-bs="holdret">+14.08%</b><span class="ha pos" data-bs="unreal">+$3,612.79</span></div><div class="hs dim">13종 · 원가 <span data-bs="holdcost">$25,657.93</span> 대비</div><div class="hs today">오늘 <span class="pos" data-bs="today">+$659.53 (+2.31%)</span></div></div><details class="hfold"><summary>계좌 수익률 구성 보기</summary><div class="bs-rows"><div class="bs-r"><span class="bs-k">이관 전 손실<i>기초 잔액 · 11-06까지</i></span><span class="neg">-$4,483.90</span></div><div class="bs-r"><span class="bs-k">이관 후 실현<i>11-06 이관 이후 · 청산 18건 1승 17패</i></span><span class="neg" data-bs="real">-$1,553.15</span></div><div class="bs-r"><span class="bs-k">배당·비용</span><span class="pos">+$7.09</span></div><div class="bs-r"><span class="bs-k">보유 미실현<i>13종</i></span><span class="pos" data-bs="unreal2">+$3,612.79</span></div></div></details><details class="hfold hperf"><summary>운용 구간별 성적 보기</summary><div class="card eras mk-pane" data-mk="US"><div class="ph">운용 구간별 성적 <span class="dim">(미장 · 진입 시각 기준 · 체결가 기준·수수료 제외)</span></div><div class="erow" data-era="proto"><div class="er1"><i class="ed" style="background:#8b90a3"></i><b>프로토타입</b><span class="dim">~26.09.07</span></div><div class="er2"><span>청산 78건</span><span>26승 52패</span><span>승률 33%</span><span>보유 0건</span><span class="dim">리밸런싱 개설 4건 포함</span></div><div class="er3"><span>실현 <span class="neg">-$775.85</span></span><span>거래당 평균 <span class="neg">-0.86%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow" data-era="toss"><div class="er1"><i class="ed" style="background:#60a5fa"></i><b>토스 운용</b><span class="dim">26.09.07~26.11.09</span></div><div class="er2"><span>청산 65건</span><span>15승 50패</span><span>승률 23%</span><span>보유 5건</span><span class="dim">오너 청산 6건 포함</span></div><div class="er3"><span>실현 <span class="neg">-$4,297.08</span></span><span>거래당 평균 <span class="neg">-3.47%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow" data-era="meritz"><div class="er1"><i class="ed" style="background:#a78bfa"></i><b>메리츠 이관 후</b><span class="dim">26.11.09~26.11.15</span></div><div class="er2"><span>청산 8건</span><span>0승 8패</span><span>승률 0%</span><span>보유 2건</span></div><div class="er3"><span>실현 <span class="neg">-$431.33</span></span><span>거래당 평균 <span class="neg">-2.78%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow" data-era="ai_eval"><div class="er1"><i class="ed" style="background:#4ade80"></i><b>AI 평가 도입 후</b><span class="dim">26.11.15~현재</span></div><div class="er2"><span>청산 2건</span><span>1승 1패</span><span>승률 50%</span><span>보유 6건</span></div><div class="er3"><span>실현 <span class="neg">-$104.05</span></span><span>거래당 평균 <span class="neg">-2.61%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow tot" data-era="ALL"><div class="er1"><b>전체 합계</b><span class="dim">프로토타입 포함 — 「전체」 칩 기준</span></div><div class="er2"><span>청산 153건</span><span>42승 111패</span><span>승률 27%</span><span>보유 13건</span><span class="dim">오너 청산 6건 포함 · 리밸런싱 개설 4건 포함</span></div><div class="er3"><span>실현 <span class="neg">-$5,608.31</span></span><span>거래당 평균 <span class="neg">-2.09%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="dim" style="font-size:.7rem;margin-top:6px">구간 = 거래를 진입한 시각이 속한 운용 구간(경계 전에 진입해 뒤에 청산한 거래는 앞 구간). 승·패는 거래 단위 실현 손익 부호, 미청산은 승패에 넣지 않고 「보유」로 따로 셉니다.</div></div></details><div class="hnet dim">순자산 <span data-bs="net">$37,582.83</span></div></section><section class="hdr mk-pane" data-mk="KR"><div class="ht">돌파매매 계좌 · 국장 <span class="dim">마지막 정규장 종가 기준</span> <span class="pause">신규 진입 정지 중 (11-04~)</span></div><div class="hcard"><div class="hk">계좌 수익률</div><div class="hv"><b class="hb neg" data-bs="">-18.90%</b><span class="ha neg" data-bs="">-7,558,062원</span></div><div class="hs dim">투입원금 4,000만 원 대비</div></div><div class="hcard"><div class="hk">보유 종목 수익률</div><div class="hv"><b class="hb dim" data-bs="">보유 없음</b><span class="ha " data-bs=""></span></div><div class="hs dim"></div></div><details class="hfold"><summary>계좌 수익률 구성 보기</summary><div class="bs-rows"><div class="bs-r"><span class="bs-k">실현<i>청산 116건 22승 94패 · 26.07.07~26.11.05 · 오너 청산 3건 포함</i></span><span class="neg">-7,558,062원</span></div><div class="bs-r"><span class="bs-k">배당·비용<i>일지에 기록 없음 · 체결가 기준(수수료·세금 제외)</i></span><span class="dim">—</span></div><div class="bs-r"><span class="bs-k">보유 미실현<i>0종</i></span><span class="pos">+0원</span></div></div></details><details class="hfold hperf"><summary>운용 구간별 성적 보기</summary><div class="card eras mk-pane" data-mk="KR"><div class="ph">운용 구간별 성적 <span class="dim">(국장 · 진입 시각 기준 · 체결가 기준·수수료 제외)</span></div><div class="erow" data-era="proto"><div class="er1"><i class="ed" style="background:#8b90a3"></i><b>프로토타입</b><span class="dim">~26.09.07</span></div><div class="er2"><span>청산 73건</span><span>12승 61패</span><span>승률 16%</span><span>보유 0건</span></div><div class="er3"><span>실현 <span class="neg">-5,436,247원</span></span><span>거래당 평균 <span class="neg">-2.06%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow" data-era="toss"><div class="er1"><i class="ed" style="background:#60a5fa"></i><b>토스 운용</b><span class="dim">26.09.07~현재</span></div><div class="er2"><span>청산 43건</span><span>10승 33패</span><span>승률 23%</span><span>보유 0건</span><span class="dim">오너 청산 3건 포함</span></div><div class="er3"><span>실현 <span class="neg">-2,121,815원</span></span><span>거래당 평균 <span class="neg">-2.60%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow tot" data-era="ALL"><div class="er1"><b>전체 합계</b><span class="dim">프로토타입 포함 — 「전체」 칩 기준</span></div><div class="er2"><span>청산 116건</span><span>22승 94패</span><span>승률 19%</span><span>보유 0건</span><span class="dim">오너 청산 3건 포함</span></div><div class="er3"><span>실현 <span class="neg">-7,558,062원</span></span><span>거래당 평균 <span class="neg">-2.26%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="dim" style="font-size:.7rem;margin-top:6px">구간 = 거래를 진입한 시각이 속한 운용 구간(경계 전에 진입해 뒤에 청산한 거래는 앞 구간). 승·패는 거래 단위 실현 손익 부호, 미청산은 승패에 넣지 않고 「보유」로 따로 셉니다.</div></div></details></section><div class="mk-pane mperf" data-mk="US" data-era="ALL"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (전체 · 미장)</span></div><div class="prow"><span class="pl">보유 6건</span><span class="pl">청산 29건</span><span class="pl">2승 27패</span><span class="pl">승률 7%</span></div><div class="prow"><span class="pl">실현 <span class="neg">-$1,755.36</span></span><span class="pl">보유 평가 <span class="pos">+$2,527.11</span></span></div><div class="prow"><span class="pl">거래당 평균 <span class="neg">-3.15%</span><i class="dim"> (매수 원가 대비)</i></span><span class="dim">오너 청산 5건 포함</span></div></div></div><div class="mk-pane mperf" data-mk="US" data-era="proto" style="display:none"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (프로토타입 · 미장)</span></div><div class="prow dim">해당 거래 없음</div></div></div><div class="mk-pane mperf" data-mk="US" data-era="toss" style="display:none"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (토스 운용 · 미장)</span></div><div class="prow"><span class="pl">보유 3건</span><span class="pl">청산 19건</span><span class="pl">1승 18패</span><span class="pl">승률 5%</span></div><div class="prow"><span class="pl">실현 <span class="neg">-$1,219.98</span></span><span class="pl">보유 평가 <span class="pos">+$1,746.56</span></span></div><div class="prow"><span class="pl">거래당 평균 <span class="neg">-3.36%</span><i class="dim"> (매수 원가 대비)</i></span><span class="dim">오너 청산 5건 포함</span></div></div></div><div class="mk-pane mperf" data-mk="US" data-era="meritz" style="display:none"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (메리츠 이관 후 · 미장)</span></div><div class="prow"><span class="pl">보유 2건</span><span class="pl">청산 8건</span><span class="pl">0승 8패</span><span class="pl">승률 0%</span></div><div class="prow"><span class="pl">실현 <span class="neg">-$431.33</span></span><span class="pl">보유 평가 <span class="pos">+$693.36</span></span></div><div class="prow"><span class="pl">거래당 평균 <span class="neg">-2.78%</span><i class="dim"> (매수 원가 대비)</i></span></div></div></div><div class="mk-pane mperf" data-mk="US" data-era="ai_eval" style="display:none"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (AI 평가 도입 후 · 미장)</span></div><div class="prow"><span class="pl">보유 1건</span><span class="pl">청산 2건</span><span class="pl">1승 1패</span><span class="pl">승률 50%</span></div><div class="prow"><span class="pl">실현 <span class="neg">-$104.05</span></span><span class="pl">보유 평가 <span class="pos">+$87.20</span></span></div><div class="prow"><span class="pl">거래당 평균 <span class="neg">-2.61%</span><i class="dim"> (매수 원가 대비)</i></span></div></div></div><div class="mk-pane mperf" data-mk="KR" data-era="ALL"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (전체 · 국장)</span></div><div class="prow"><span class="pl">보유 0건</span><span class="pl">청산 2건</span><span class="pl">1승 1패</span><span class="pl">승률 50%</span></div><div class="prow"><span class="pl">실현 <span class="neg">-104,150원</span></span><span class="pl">보유 평가 <span class="pos">+0원</span></span></div><div class="prow"><span class="pl">거래당 평균 <span class="neg">-2.58%</span><i class="dim"> (매수 원가 대비)</i></span><span class="dim">오너 청산 1건 포함</span></div></div></div><div class="mk-pane mperf" data-mk="KR" data-era="proto" style="display:none"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (프로토타입 · 국장)</span></div><div class="prow dim">해당 거래 없음</div></div></div><div class="mk-pane mperf" data-mk="KR" data-era="toss" style="display:none"><div class="card perf"><div class="ph">2026-11 진입 거래 성적<span class="dim"> (토스 운용 · 국장)</span></div><div class="prow"><span class="pl">보유 0건</span><span class="pl">청산 2건</span><span class="pl">1승 1패</span><span class="pl">승률 50%</span></div><div class="prow"><span class="pl">실현 <span class="neg">-104,150원</span></span><span class="pl">보유 평가 <span class="pos">+0원</span></span></div><div class="prow"><span class="pl">거래당 평균 <span class="neg">-2.58%</span><i class="dim"> (매수 원가 대비)</i></span><span class="dim">오너 청산 1건 포함</span></div></div></div><div class="eodl"><div class="dim mk-pane" data-mk="US">예측/확정 중앙 (이번 달): 예측 1.64x (n=35) · 확정 2.15x (n=35)</div><div class="dim mk-pane" data-mk="KR">예측/확정 중앙 (이번 달): 예측 1.41x (n=2) · 확정 1.61x (n=2)</div></div><div class="fbar">
  <div class="frow"><span class="flab">구간</span>
   <button class="on" data-ec="ALL" onclick="setf('era','ALL',this);erasel()">전체<span class="cn"></span></button><button data-ec="proto" data-emk="US,KR" onclick="setf('era','proto',this);erasel()"><i class="ed" style="background:#8b90a3"></i>프로토타입<span class="cn"></span></button><button data-ec="toss" data-emk="US,KR" onclick="setf('era','toss',this);erasel()"><i class="ed" style="background:#60a5fa"></i>토스 운용<span class="cn"></span></button><button data-ec="meritz" data-emk="US" onclick="setf('era','meritz',this);erasel()"><i class="ed" style="background:#a78bfa"></i>메리츠 이관 후<span class="cn"></span></button><button data-ec="ai_eval" data-emk="US" onclick="setf('era','ai_eval',this);erasel()"><i class="ed" style="background:#4ade80"></i>AI 평가 도입 후<span class="cn"></span></button></div>
  <div class="frow"><span class="flab">상태</span>
-  <button class="on" onclick="setf('st','ALL',this)">전체</button>
-  <button onclick="setf('st','open',this)">보유중</button>
-  <button onclick="setf('st','closed',this)">청산</button></div>
+  <button class="on" data-sv="ALL" onclick="setf('st','ALL',this)">전체<span class="cn"></span></button><button data-sv="open" onclick="setf('st','open',this)">보유중<span class="cn"></span></button><button data-sv="closed" onclick="setf('st','closed',this)">청산<span class="cn"></span></button><button data-sv="win" onclick="setf('st','win',this)">수익청산<span class="cn"></span></button><button data-sv="loss" onclick="setf('st','loss',this)">손실청산<span class="cn"></span></button></div>
  <div class="frow"><span class="flab">AI</span>
   <button class="on" onclick="setf('ai','ALL',this)">전체</button>
   <button onclick="setf('ai','매수 대상',this)">대상</button>
@@ -336,13 +342,13 @@ h1 .secw { margin-left:8px; }
  data-conf="1.5928551980412573"
  data-rev="1"
  data-pivot="1.15"
- data-comp="58.2" data-sec="it">
+ data-comp="58.2" data-sec="it" data-wl="win">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/FROG_20261119.html"><span class="tk">FROG</span></a>
      <span class="nm sx">제이프로그</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(응용SW)</span></span><i class="ed" style="background:#4ade80" title="AI 평가 도입 후"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="87" style="--e2:56">26.11.19 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>17주</b> @ <b>$115.77</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.20 @ $119.10</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge win">수익청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-20 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: BREAKOUT_FAIL_PRICE)"><i class="xd">· </i>돌파 실패</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$119.10</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+2.88%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.85x">예측 1.60x → 확정 1.59x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.15%</span></div></div>
  </div>
@@ -357,13 +363,13 @@ h1 .secw { margin-left:8px; }
  data-conf="2.882666828497552"
  data-rev="1"
  data-pivot="1.11"
- data-comp="62.8" data-sec="it">
+ data-comp="62.8" data-sec="it" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/CHYM_20261117.html"><span class="tk">CHYM ☀️</span></a>
      <span class="nm sx">차임 파이낸셜</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(응용SW)</span></span><i class="ed" style="background:#4ade80" title="AI 평가 도입 후"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="85" style="--e2:55">26.11.17 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>58주</b> @ <b>$34.21</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.20 @ $31.44</span> <span class="clq">· 3일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-20 · 3일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: M50_HARD_INTRADAY)"><i class="xd">· </i>손절</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$31.44</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.10%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.48x">예측 1.63x → 확정 2.88x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.11%</span></div></div>
  </div>
@@ -378,13 +384,13 @@ h1 .secw { margin-left:8px; }
  data-conf="1.4898552885029708"
  data-rev="-1"
  data-pivot="0.31"
- data-comp="67.1" data-sec="industrial">
+ data-comp="67.1" data-sec="industrial" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/ECO_20261113.html"><span class="tk">ECO</span></a>
      <span class="nm sx">오케아니스 에코 탱커스</span><span class="secw"><span class="sec1" style="background:#B45309" title="섹터">산업(해운)</span></span><i class="ed" style="background:#a78bfa" title="메리츠 이관 후"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86" style="--e2:56">26.11.13 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>23주</b> @ <b>$86.53</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.17 @ $84.67</span> <span class="clq">· 2일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-17 · 2일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: M50_MA50)"><i class="xd">· </i>이평선 이탈</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$84.67</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-2.15%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.38x">예측 1.68x → 확정 1.49x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.31%</span></div></div>
  </div>
@@ -399,13 +405,13 @@ h1 .secw { margin-left:8px; }
  data-conf="1.6073424606819169"
  data-rev="1"
  data-pivot="0.38"
- data-comp="58.3" data-sec="healthcare">
+ data-comp="58.3" data-sec="healthcare" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/VTRS_20261112.html"><span class="tk">VTRS</span></a>
      <span class="nm sx">비아트리스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(특수제약)</span></span><i class="ed" style="background:#a78bfa" title="메리츠 이관 후"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="87" style="--e2:56">26.11.12 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>95주</b> @ <b>$20.94</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.16 @ $20.86</span> <span class="clq">· 3일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-16 · 3일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: REGIME_TRIM)"><i class="xd">· </i>경보 축소</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$20.86</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-0.38%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.53x">예측 1.83x → 확정 1.61x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.38%</span></div></div>
  </div>
@@ -420,13 +426,13 @@ h1 .secw { margin-left:8px; }
  data-conf="2.276215833040294"
  data-rev="1"
  data-pivot="0.64"
- data-comp="47.2" data-sec="financial">
+ data-comp="47.2" data-sec="financial" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/PRCH_20261111.html"><span class="tk">PRCH</span></a>
      <span class="nm sx">포치 그룹</span><span class="secw"><span class="sec1" style="background:#059669" title="섹터">금융(손해보험)</span></span><i class="ed" style="background:#a78bfa" title="메리츠 이관 후"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="83" style="--e2:53">26.11.11 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>90주</b> @ <b>$22.11</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.11 @ $21.87</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-11 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: BREAKOUT_FAIL_PRICE)"><i class="xd">· </i>돌파 실패</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$21.87</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-1.09%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.90x">예측 1.60x → 확정 2.28x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.64%</span></div></div>
  </div>
@@ -441,13 +447,13 @@ h1 .secw { margin-left:8px; }
  data-conf="1.6225285166126608"
  data-rev="2"
  data-pivot="0.32"
- data-comp="67.1" data-sec="financial">
+ data-comp="67.1" data-sec="financial" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/AIZ_20261111.html"><span class="tk">AIZ</span></a>
      <span class="nm sx">어슈런트</span><span class="secw"><span class="sec1" style="background:#059669" title="섹터">금융(손해보험)</span></span><i class="ed" style="background:#a78bfa" title="메리츠 이관 후"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="85" style="--e2:55">26.11.11 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>6주</b> @ <b>$319.00</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.12.03 @ $311.04</span> <span class="clq">· 16일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">12-03 · 16일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: REPLACE)"><i class="xd">· </i>교체</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$311.04</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-2.49%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.12x">예측 1.63x → 확정 1.62x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.32%</span></div></div>
  </div>
@@ -483,13 +489,13 @@ h1 .secw { margin-left:8px; }
  data-conf="1.4323965372860472"
  data-rev="1"
  data-pivot="0.57"
- data-comp="57.8" data-sec="healthcare">
+ data-comp="57.8" data-sec="healthcare" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/SEPN_20261111.html"><span class="tk">SEPN</span></a>
      <span class="nm sx">셉터나</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(바이오)</span></span><i class="ed" style="background:#a78bfa" title="메리츠 이관 후"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="84" style="--e2:55">26.11.11 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>38주</b> @ <b>$51.28</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.12 @ $47.13</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-12 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: M50_HARD_INTRADAY)"><i class="xd">· </i>손절</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$47.13</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.10%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.27x">예측 1.61x → 확정 1.43x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.57%</span></div></div>
  </div>
@@ -504,13 +510,13 @@ h1 .secw { margin-left:8px; }
  data-conf="3.1656075821050247"
  data-rev="-1"
  data-pivot="2.74"
- data-comp="55.3" data-sec="healthcare">
+ data-comp="55.3" data-sec="healthcare" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/TGTX_20261111.html"><span class="tk">TGTX</span></a>
      <span class="nm sx">TG 테라퓨틱스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(바이오)</span></span><i class="ed" style="background:#a78bfa" title="메리츠 이관 후"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86" style="--e2:56">26.11.11 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>30주</b> @ <b>$65.38</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.16 @ $64.01</span> <span class="clq">· 4일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-16 · 4일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: REGIME_TRIM)"><i class="xd">· </i>경보 축소</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$64.01</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-2.10%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.15x">예측 1.72x → 확정 3.17x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.74%</span></div></div>
  </div>
@@ -525,13 +531,13 @@ h1 .secw { margin-left:8px; }
  data-conf="1.8731870131703836"
  data-rev="1"
  data-pivot="0.45"
- data-comp="72.3" data-sec="financial">
+ data-comp="72.3" data-sec="financial" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/PLMR_20261110.html"><span class="tk">PLMR</span></a>
      <span class="nm sx">팔로마 홀딩스</span><span class="secw"><span class="sec1" style="background:#059669" title="섹터">금융(손해보험)</span></span><i class="ed" style="background:#a78bfa" title="메리츠 이관 후"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="89" style="--e2:58">26.11.10 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>12주</b> @ <b>$157.68</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.20 @ $155.92</span> <span class="clq">· 8일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-20 · 8일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: OWNER_SELL)"><i class="xd">· </i>오너 매도</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$155.92</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-1.12%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.25x">예측 1.78x → 확정 1.87x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.45%</span></div></div>
  </div>
@@ -546,13 +552,13 @@ h1 .secw { margin-left:8px; }
  data-conf="1.728029656208458"
  data-rev="-1"
  data-pivot="1.37"
- data-comp="39.5" data-sec="healthcare">
+ data-comp="39.5" data-sec="healthcare" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/ORKA_20261110.html"><span class="tk">ORKA ☀️</span></a>
      <span class="nm sx">오루카 테라퓨틱스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(바이오)</span></span><i class="ed" style="background:#a78bfa" title="메리츠 이관 후"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="89" style="--e2:59">26.11.10 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>18주</b> @ <b>$105.20</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.17 @ $100.11</span> <span class="clq">· 5일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-17 · 5일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: REPLACE)"><i class="xd">· </i>교체</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$100.11</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-4.84%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.01x">예측 1.60x → 확정 1.73x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.37%</span></div></div>
  </div>
@@ -588,13 +594,13 @@ h1 .secw { margin-left:8px; }
  data-conf="2.145262474145741"
  data-rev="-1"
  data-pivot="2.7"
- data-comp="-1" data-sec="healthcare">
+ data-comp="-1" data-sec="healthcare" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/PVLA_20261107.html"><span class="tk">PVLA</span></a>
      <span class="nm sx">팔벨라 테라퓨틱스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(바이오)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86" style="--e2:55">26.11.07 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>11주</b> @ <b>$171.72</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.12 @ $157.81</span> <span class="clq">· 4일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-12 · 4일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: M50_HARD_INTRADAY)"><i class="xd">· </i>손절</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$157.81</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.10%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.96x">예측 2.15x → 확정 2.15x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.70%</span></div></div>
  </div>
@@ -609,13 +615,13 @@ h1 .secw { margin-left:8px; }
  data-conf="1.9769112239322746"
  data-rev="1"
  data-pivot="0.35"
- data-comp="52.8" data-sec="healthcare">
+ data-comp="52.8" data-sec="healthcare" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/HUM_20261107.html"><span class="tk">HUM</span></a>
      <span class="nm sx">휴매나</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(건강보험)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86" style="--e2:55">26.11.07 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>4주</b> @ <b>$428.15</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.19 @ $393.32</span> <span class="clq">· 8일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-19 · 8일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: M50_HARD_INTRADAY)"><i class="xd">· </i>손절</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$393.32</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.13%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.74x">예측 1.83x → 확정 1.98x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.35%</span></div></div>
  </div>
@@ -630,13 +636,13 @@ h1 .secw { margin-left:8px; }
  data-conf="1.9151862383070275"
  data-rev="1"
  data-pivot="0.49"
- data-comp="-1" data-sec="healthcare">
+ data-comp="-1" data-sec="healthcare" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/CERT_20261107.html"><span class="tk">CERT</span></a>
      <span class="nm sx">서타라</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(헬스IT)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="89" style="--e2:57">26.11.07 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>161주</b> @ <b>$12.30</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.09 @ $12.26</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-09 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: BREAKOUT_FAIL_PRICE)"><i class="xd">· </i>돌파 실패</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$12.26</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-0.33%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.21x">예측 1.61x → 확정 1.92x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.49%</span></div></div>
  </div>
@@ -651,13 +657,13 @@ h1 .secw { margin-left:8px; }
  data-conf="2.640652800785324"
  data-rev="1"
  data-pivot="0.63"
- data-comp="-1" data-sec="cons-cyclical">
+ data-comp="-1" data-sec="cons-cyclical" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/SG_20261107.html"><span class="tk">SG</span></a>
      <span class="nm sx">스위트그린</span><span class="secw"><span class="sec1" style="background:#BE185D" title="섹터">경기소비(외식)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="89" style="--e2:57">26.11.07 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>167주</b> @ <b>$11.90</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.16 @ $11.87</span> <span class="clq">· 6일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-16 · 6일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: REGIME_TRIM)"><i class="xd">· </i>경보 축소</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$11.87</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-0.25%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.57x">예측 1.60x → 확정 2.64x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.63%</span></div></div>
  </div>
@@ -693,13 +699,13 @@ h1 .secw { margin-left:8px; }
  data-conf="2.2361271362780193"
  data-rev="-1"
  data-pivot="0.31"
- data-comp="59.7" data-sec="cons-defensive">
+ data-comp="59.7" data-sec="cons-defensive" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/TBBB_20260821-L2.html"><span class="tk">TBBB</span></a>
      <span class="nm sx">비비비 푸즈</span><span class="secw"><span class="sec1" style="background:#65A30D" title="섹터">필수소비(할인점)</span></span> <span class="badge" title="같은 종목의 2개 왕복 중 2번째. 원장을 시간순으로 훑어 매도 누계가 매수 누계에 도달한 시점마다 끊었다.">2/2다리</span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="88" style="--e2:56">26.11.06 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>30주</b> @ <b>$65.33</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.06 @ $64.45</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-06 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: OWNER_LIQUIDATION)"><i class="xd">· </i>오너 매도</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$64.45</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-1.35%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.43x">예측 1.80x → 확정 2.24x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.31%</span></div></div>
  </div>
@@ -714,13 +720,13 @@ h1 .secw { margin-left:8px; }
  data-conf="1.5118873823684642"
  data-rev="1"
  data-pivot="1.11"
- data-comp="50.2" data-sec="it">
+ data-comp="50.2" data-sec="it" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/RPD_20261106.html"><span class="tk">RPD</span></a>
      <span class="nm sx">래피드7</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(인프라SW)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="91" style="--e2:59">26.11.06 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>124주</b> @ <b>$16.04</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.06 @ $15.37</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-06 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: OWNER_LIQUIDATION)"><i class="xd">· </i>오너 매도</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$15.37</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-4.18%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.42x">예측 1.72x → 확정 1.51x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.11%</span></div></div>
  </div>
@@ -735,13 +741,13 @@ h1 .secw { margin-left:8px; }
  data-conf="1.8700933914090259"
  data-rev="1"
  data-pivot="0.51"
- data-comp="39.1" data-sec="healthcare">
+ data-comp="39.1" data-sec="healthcare" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/ADPT_20261106.html"><span class="tk">ADPT</span></a>
      <span class="nm sx">어댑티브 바이오테크놀로지스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(진단·연구)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="87" style="--e2:55">26.11.06 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>73주</b> @ <b>$27.04</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.06 @ $26.97</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-06 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: OWNER_LIQUIDATION)"><i class="xd">· </i>오너 매도</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$26.97</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-0.26%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.30x">예측 1.94x → 확정 1.87x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.51%</span></div></div>
  </div>
@@ -756,13 +762,13 @@ h1 .secw { margin-left:8px; }
  data-conf="2.584507289653961"
  data-rev="1"
  data-pivot="2.8"
- data-comp="57.4" data-sec="healthcare">
+ data-comp="57.4" data-sec="healthcare" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/LFST_20261106.html"><span class="tk">LFST</span></a>
      <span class="nm sx">라이프스탠스 헬스 그룹</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(의료시설)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="90" style="--e2:58">26.11.06 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>135주</b> @ <b>$14.72</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.06 @ $13.51</span> <span class="clq">· 0일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-06 · 0일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: M50_HARD_INTRADAY)"><i class="xd">· </i>손절</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$13.51</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.21%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.36x">예측 1.61x → 확정 2.58x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.80%</span></div></div>
  </div>
@@ -777,13 +783,13 @@ h1 .secw { margin-left:8px; }
  data-conf="2.2660240066234567"
  data-rev="1"
  data-pivot="1.31"
- data-comp="54.3" data-sec="healthcare">
+ data-comp="54.3" data-sec="healthcare" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/BDX_20261106.html"><span class="tk">BDX</span></a>
      <span class="nm sx">벡톤 디킨슨</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(의료용품)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86" style="--e2:54">26.11.06 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>9주</b> @ <b>$212.87</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.06 @ $209.02</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-06 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: OWNER_LIQUIDATION)"><i class="xd">· </i>오너 매도</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$209.02</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-1.81%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.81x">예측 1.60x → 확정 2.27x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.31%</span></div></div>
  </div>
@@ -798,13 +804,13 @@ h1 .secw { margin-left:8px; }
  data-conf="2.2491025434846352"
  data-rev="1"
  data-pivot="1.49"
- data-comp="55.2" data-sec="healthcare">
+ data-comp="55.2" data-sec="healthcare" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/OSCR_20261105.html"><span class="tk">OSCR</span></a>
      <span class="nm sx">오스카 헬스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(건강보험)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="88" style="--e2:56">26.11.05 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>54주</b> @ <b>$36.64</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.06 @ $33.69</span> <span class="clq">· 0일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-06 · 0일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: M50_HARD_INTRADAY)"><i class="xd">· </i>손절</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$33.69</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.05%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 6.15x">예측 1.72x → 확정 2.25x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.49%</span></div></div>
  </div>
@@ -819,13 +825,13 @@ h1 .secw { margin-left:8px; }
  data-conf="2.3716662346313573"
  data-rev="1"
  data-pivot="2.17"
- data-comp="62.1" data-sec="it">
+ data-comp="62.1" data-sec="it" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/RELY_20261105.html"><span class="tk">RELY</span></a>
      <span class="nm sx">레미틀리 글로벌</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(인프라SW)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="87" style="--e2:55">26.11.05 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>75주</b> @ <b>$26.45</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.05 @ $23.08</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-05 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: M50_HARD_INTRADAY)"><i class="xd">· </i>손절</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$23.08</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-12.73%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.83x">예측 2.24x → 확정 2.37x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.17%</span></div></div>
  </div>
@@ -840,13 +846,13 @@ h1 .secw { margin-left:8px; }
  data-conf="1.682663152021864"
  data-rev="1"
  data-pivot="1.59"
- data-comp="53.9" data-sec="healthcare">
+ data-comp="53.9" data-sec="healthcare" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/GKOS_20260731-L3.html"><span class="tk">GKOS</span></a>
      <span class="nm sx">글라우코스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(의료기기)</span></span> <span class="badge" title="같은 종목의 3개 왕복 중 3번째. 원장을 시간순으로 훑어 매도 누계가 매수 누계에 도달한 시점마다 끊었다.">3/3다리</span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86" style="--e2:54">26.11.05 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>7주</b> @ <b>$252.87</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.05 @ $245.76</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-05 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: BREAKOUT_FAIL_PRICE)"><i class="xd">· </i>돌파 실패</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$245.76</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-2.81%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.85x">예측 1.61x → 확정 1.68x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.59%</span></div></div>
  </div>
@@ -861,13 +867,13 @@ h1 .secw { margin-left:8px; }
  data-conf="2.223715567350543"
  data-rev="2"
  data-pivot="0.35"
- data-comp="58.8" data-sec="healthcare">
+ data-comp="58.8" data-sec="healthcare" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/KYMR_20261105.html"><span class="tk">KYMR</span></a>
      <span class="nm sx">키메라 테라퓨틱스</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(바이오)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="91" style="--e2:59">26.11.05 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>14주</b> @ <b>$134.34</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.06 @ $127.20</span> <span class="clq">· 2일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-06 · 2일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: OWNER_LIQUIDATION)"><i class="xd">· </i>오너 매도</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$127.20</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-5.31%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.22x">예측 1.79x → 확정 2.22x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.35%</span></div></div>
  </div>
@@ -882,13 +888,13 @@ h1 .secw { margin-left:8px; }
  data-conf="2.3143707388456973"
  data-rev="1"
  data-pivot="2.26"
- data-comp="55.3" data-sec="healthcare">
+ data-comp="55.3" data-sec="healthcare" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/PACS_20261105.html"><span class="tk">PACS</span></a>
      <span class="nm sx">팍스 그룹</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(의료시설)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="87" style="--e2:55">26.11.05 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>38주</b> @ <b>$51.60</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.05 @ $50.43</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-05 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: BREAKOUT_FAIL_PRICE)"><i class="xd">· </i>돌파 실패</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$50.43</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-2.27%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.11x">예측 1.61x → 확정 2.31x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.26%</span></div></div>
  </div>
@@ -903,13 +909,13 @@ h1 .secw { margin-left:8px; }
  data-conf="3.2693996711909175"
  data-rev="1"
  data-pivot="0.31"
- data-comp="56.7" data-sec="healthcare">
+ data-comp="56.7" data-sec="healthcare" data-wl="win">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/ACHC_20261105.html"><span class="tk">ACHC</span></a>
      <span class="nm sx">아카디아 헬스케어</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(의료시설)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="85" style="--e2:53">26.11.05 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>61주</b> @ <b>$32.51</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.05 @ $37.28</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge win">수익청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-05 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: BREAKOUT_FAIL_PRICE)"><i class="xd">· </i>돌파 실패</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$37.28</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+14.67%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.81x">예측 1.72x → 확정 3.27x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.31%</span></div></div>
  </div>
@@ -945,13 +951,13 @@ h1 .secw { margin-left:8px; }
  data-conf="4.5267674774858415"
  data-rev="2"
  data-pivot="2.47"
- data-comp="64.1" data-sec="it">
+ data-comp="64.1" data-sec="it" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/FLYW_20261104.html"><span class="tk">FLYW</span></a>
      <span class="nm sx">플라이와이어</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(인프라SW)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="87" style="--e2:55">26.11.04 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>95주</b> @ <b>$20.75</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.05 @ $20.71</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-05 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: M50_PROMOTED)"><i class="xd">· </i>보호선</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$20.71</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-0.20%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 7.02x">예측 1.92x → 확정 4.53x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+2.47%</span></div></div>
  </div>
@@ -966,13 +972,13 @@ h1 .secw { margin-left:8px; }
  data-conf="1.4838804907037428"
  data-rev="-1"
  data-pivot="0.66"
- data-comp="-1" data-sec="it">
+ data-comp="-1" data-sec="it" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/059090_20261104.html"><span class="tk">059090 ☀️</span></a>
      <span class="nm sx">미코</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(반도체)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="94" style="--e2:62">26.11.04 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>87주</b> @ <b>₩22,750</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge kr">KR</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.05 @ ₩20,900</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge kr">KR</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-05 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: M50_HARD_INTRADAY)"><i class="xd">· </i>손절</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">₩20,900</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.13%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.53x">예측 1.41x → 확정 1.48x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.66%</span></div></div>
  </div>
@@ -987,13 +993,13 @@ h1 .secw { margin-left:8px; }
  data-conf="1.733222213489731"
  data-rev="-1"
  data-pivot="1.59"
- data-comp="54.3" data-sec="cons-cyclical">
+ data-comp="54.3" data-sec="cons-cyclical" data-wl="win">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/282330_20261104.html"><span class="tk">282330</span></a>
      <span class="nm sx">BGF리테일</span><span class="secw"><span class="sec1" style="background:#BE185D" title="섹터">경기소비(백화점)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="98" style="--e2:66">26.11.04 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>13주</b> @ <b>₩147,300</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge kr">KR</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.05 @ ₩151,669</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge kr">KR</span><span class="badge win">수익청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-05 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: OWNER_LIQUIDATION)"><i class="xd">· </i>오너 매도</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">₩151,669</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="pos">+2.97%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 1.68x">예측 1.41x → 확정 1.73x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+1.59%</span></div></div>
  </div>
@@ -1008,13 +1014,13 @@ h1 .secw { margin-left:8px; }
  data-conf="2.0524696459936087"
  data-rev="-1"
  data-pivot="0.38"
- data-comp="-1" data-sec="unknown">
+ data-comp="-1" data-sec="unknown" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/TEVA_20261104.html"><span class="tk">TEVA</span></a>
      <span class="nm sx">테바 파머슈티컬 인더스트리스</span><span class="secw"><span class="sec1" style="background:#64748B" title="섹터">기타</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="88" style="--e2:56">26.11.04 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>46주</b> @ <b>$42.79</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.04 @ $41.45</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-04 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: BREAKOUT_FAIL_PRICE)"><i class="xd">· </i>돌파 실패</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$41.45</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-3.13%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 3.25x">예측 1.61x → 확정 2.05x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.38%</span></div></div>
  </div>
@@ -1029,13 +1035,13 @@ h1 .secw { margin-left:8px; }
  data-conf="1.805601744356648"
  data-rev="2"
  data-pivot="0.4"
- data-comp="64.1" data-sec="it">
+ data-comp="64.1" data-sec="it" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/FLYW_20261103.html"><span class="tk">FLYW</span></a>
      <span class="nm sx">플라이와이어</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(인프라SW)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="91" style="--e2:59">26.11.03 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>100주</b> @ <b>$19.86</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.03 @ $19.22</span> <span class="clq">· 1일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-03 · 1일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: BREAKOUT_FAIL_PRICE)"><i class="xd">· </i>돌파 실패</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$19.22</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-3.22%</span></div></div><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.07x">예측 1.62x → 확정 1.81x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.40%</span></div></div>
  </div>
@@ -1071,13 +1077,13 @@ h1 .secw { margin-left:8px; }
  data-conf="2.438379996496428"
  data-rev="1"
  data-pivot="0.51"
- data-comp="35.3" data-sec="healthcare">
+ data-comp="35.3" data-sec="healthcare" data-wl="loss">
  <div class="hd">
   <div class="hl">
    <div class="l1"><a href="stocks/TEM_20261102.html"><span class="tk">TEM</span></a>
      <span class="nm sx">템퍼스 AI</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(헬스IT)</span></span><i class="ed" style="background:#60a5fa" title="토스 운용"></i></div>
    <div class="efw"><div class="l2 pl-in pl-ef" data-ew="86" style="--e2:54">26.11.02 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(매도행 정정열 가중 원가)"><b>25주</b> @ <b>$78.77</b></span></div></div>
-   <div class="l2 l2b pl-l2b pl-lead pl-cl"><span class="badge us">US</span><span class="pe2 cl" title="→ 청산일 · 청산가(매도 체결 가중평균) · 보유 세션 수"><span class="clq">→ 26.11.05 @ $72.32</span> <span class="clq">· 3일</span></span></div>
+   <div class="l2 l2b pl-l2b pl-cx pl-lead"><span class="badge us">US</span><span class="badge loss">손실청산</span><span class="pe2 clq" title="청산일 · 보유 세션 수">11-05 · 3일 보유</span><span class="pe2 xr" title="청산 사유(장부 기록: M50_HARD_INTRADAY)"><i class="xd">· </i>손절</span></div>
   </div>
   <div class="rt"><div class="prl pl2"><div class="p1"><span class="px fl" title="청산 체결가(매도 체결 가중평균)">$72.32</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-8.19%</span></div></div><div class="evr"><span class="ev" style="color:#fb923c;font-weight:700" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 4.30x">예측 1.67x → 확정 2.44x</span><span class="ev" title="피벗 대비 진입 돌파율">피벗+0.51%</span></div></div>
  </div>
@@ -1115,7 +1121,7 @@ function apply(){
   let n=0;
   cs.forEach(c=>{
     const ok=(S.mkt==='ALL'||c.dataset.mkt===S.mkt)
-          && (S.st==='ALL'||c.dataset.st===S.st)
+          && stok(c)
           && (S.ai==='ALL'||c.dataset.ai===S.ai)
           && (S.era==='ALL'?!(window.JERA_HIDE&&c.dataset.era==='proto'):c.dataset.era===S.era)
           && (S.mon==='ALL'||c.dataset.mon===S.mon)
@@ -1136,18 +1142,28 @@ function apply(){
     return S.dir<0 ? -r : r;});
   cs.forEach(c=>L.appendChild(c));
   if(window.secnt)secnt();
+  if(window.stcnt)stcnt();
+  if(window.xrfix)xrfix();
   const nr=document.getElementById('nores'); if(nr) nr.style.display = n?'none':'block';
 }
+
+function stok(c){var s=S.st;if(s==='ALL')return true;var d=c.dataset;if(s==='closed')return d.st==='closed';if(s==='win'||s==='loss')return d.wl===s;return d.st===s;}
+function stcnt(){if(window.LZP)return;var c={ALL:0,open:0,closed:0,win:0,loss:0};document.querySelectorAll('#list .tr').forEach(function(x){if(x.dataset.mkt!==S.mkt)return;var k=x.dataset.era;
+  if(S.era==='ALL'){if(window.JERA_HIDE&&k==='proto')return;}else if(k!==S.era)return;c.ALL++;c[x.dataset.st]++;if(x.dataset.wl==='win')c.win++;else if(x.dataset.wl==='loss')c.loss++;});
+  document.querySelectorAll('.fbar [data-sv]').forEach(function(b){var s=b.querySelector('.cn');if(s)s.textContent=' '+(c[b.getAttribute('data-sv')]||0);});}
+function xrfix(){var xs=[].slice.call(document.querySelectorAll('#list .xr'));xs.forEach(function(x){x.classList.remove('wr');});
+  var w=xs.filter(function(x){var p=x.previousElementSibling;return p&&x.offsetParent!==null&&x.offsetTop>p.offsetTop+2;});w.forEach(function(x){x.classList.add('wr');});}
+window.addEventListener('resize',function(){if(window.xrfix)xrfix();});
 
 window.JERA_HIDE=false;
 function erachips(){document.querySelectorAll('.fbar [data-emk]').forEach(function(b){b.style.display=(b.getAttribute('data-emk').split(',').indexOf(S.mkt)>=0)?'':'none';});
   if(S.era!=='ALL'){var cur=document.querySelector('.fbar [data-ec="'+S.era+'"]');if(!cur||cur.style.display==='none'){var all=document.querySelector('.fbar [data-ec="ALL"]');if(all){setf('era','ALL',all);}else{S.era='ALL';}}}}
 function erasel(){erachips();document.querySelectorAll('.mperf').forEach(x=>{x.style.display=(x.dataset.era===S.era)?'':'none';});
   document.querySelectorAll('.erow').forEach(r=>r.classList.toggle('sel',S.era!=='ALL'&&r.dataset.era===S.era));
-  var c={ALL:0};document.querySelectorAll('#list .tr').forEach(function(x){if(x.dataset.mkt!==S.mkt)return;var k=x.dataset.era;c[k]=(c[k]||0)+1;if(!(window.JERA_HIDE&&k==='proto'))c.ALL++;});
+  if(window.LZP)return;var c={ALL:0};document.querySelectorAll('#list .tr').forEach(function(x){if(x.dataset.mkt!==S.mkt)return;var k=x.dataset.era;c[k]=(c[k]||0)+1;if(!(window.JERA_HIDE&&k==='proto'))c.ALL++;});
   document.querySelectorAll('.fbar [data-ec]').forEach(function(b){var s=b.querySelector('.cn');if(s)s.textContent=' '+(c[b.getAttribute('data-ec')]||0);});}
-function secnt(){var c={ALL:0};document.querySelectorAll('#list .tr').forEach(function(x){if(x.dataset.mkt!==S.mkt)return;
-  if(S.st!=='ALL'&&x.dataset.st!==S.st)return;if(S.ai!=='ALL'&&x.dataset.ai!==S.ai)return;if(S.mon!=='ALL'&&x.dataset.mon!==S.mon)return;
+function secnt(){if(window.LZP)return;var c={ALL:0};document.querySelectorAll('#list .tr').forEach(function(x){if(x.dataset.mkt!==S.mkt)return;
+  if(!stok(x))return;if(S.ai!=='ALL'&&x.dataset.ai!==S.ai)return;if(S.mon!=='ALL'&&x.dataset.mon!==S.mon)return;
   var k=x.dataset.era;if(S.era==='ALL'){if(window.JERA_HIDE&&k==='proto')return;}else if(k!==S.era)return;
   var g=x.dataset.sec||'unknown';c[g]=(c[g]||0)+1;c.ALL++;});
   document.querySelectorAll('.fbar [data-sc]').forEach(function(b){b.textContent=b.textContent.replace(/\d+$/,String(c[b.getAttribute('data-sc')]||0));});}
@@ -1156,5 +1172,5 @@ function setMk(m){document.body.setAttribute('data-mk',m);try{localStorage.setIt
   S.mkt=m; apply(); erasel();}
 (function(){var m='US';try{var v=localStorage.getItem('jmk');if(v==='KR'||v==='US')m=v;}catch(e){} var h=(location.hash||'').toUpperCase();if(h==='#KR'||h==='#US')m=h.slice(1); setMk(m); erasel();})();
 </script>
-<script src="jlive.v1.js?v=ef07ffc5" data-cfg='{"u":"https://jochan85-bot.github.io/mt-jpx-3016e9/p.json","price":1,"chart":0,"built":"2026-12-05T23:55:26+09:00","lag":25}' defer></script>
+<script src="jlive.v1.js?v=ef07ffc5" data-cfg='{"u":"https://jochan85-bot.github.io/mt-jpx-3016e9/p.json","price":1,"chart":0,"built":"2026-12-06T00:22:54+09:00","lag":25}' defer></script>
 </body></html>
