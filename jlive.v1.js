@@ -198,15 +198,25 @@
       if (tbase > 0) setTxt(root, 'today', fmtMoney(tchg, true) + ' (' + fmtRet(tchg / tbase * 100) + ')', tchg);
       setTxt(root, 'net', fmtMoney(d.p + pnl, false));
       setTxt(root, 'basis', lab);
-      setTxt(root, 'upd', hhmm(a));
       root.setAttribute('title', '장중 가격 — 메리츠 보유 시세(10분 간격)에서 가져온 값으로 다시 계산했습니다. 정기 재빌드 때 서버 계산 값으로 돌아옵니다.');
     }
+  }
+  // ── [BO-JOURNAL-LAYOUT-R1-20261205 §1④] 갱신 시각 — 맨 위 제목 줄 오른쪽 「갱신 MM-DD HH:MM」(KST)을 가격 틱의 기준 시각으로 다시 쓴다(머리말 안 「갱신」은 없앴다).
+  function mdhm(ms) {
+    try {
+      var o = {}; new Intl.DateTimeFormat('en-GB', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' }).formatToParts(new Date(ms)).forEach(function (x) { o[x.type] = x.value; });
+      return o.month + '-' + o.day + ' ' + o.hour + ':' + o.minute;
+    } catch (e) { var d = new Date(ms + 9 * 3600000); return ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2) + ' ' + ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2); }
+  }
+  function stampUpd(p) {
+    var u = document.querySelector('[data-jp-upd]');
+    if (u) u.textContent = '갱신 ' + mdhm(Date.parse(p.asof));
   }
   function apply(p) {
     if (!ok(p)) return;
     if (!fresh(p)) { if (CFG.price) { try { fillFinal(p); } catch (e) {} } return; }
     last = p;
-    if (CFG.price) { try { applyPrice(p); } catch (e) {} try { applySum(p); } catch (e) {} }
+    if (CFG.price) { try { applyPrice(p); } catch (e) {} try { applySum(p); } catch (e) {} try { stampUpd(p); } catch (e) {} }
     if (CFG.chart) { try { applyChart(p); } catch (e) {} }
   }
   function load() {
