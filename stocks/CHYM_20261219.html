@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CHYM — 매매일지</title><style>
+:root { --bg:#0f1117; --card:#1a1d27; --border:#2a2e3d; --text:#e2e5ee;
+        --dim:#8b90a3; --green:#4ade80; --red:#f87171; --accent:#60a5fa; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text);
+       font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+       max-width:960px; margin:0 auto; padding:24px 16px; line-height:1.6; }
+h1 { font-size:1.5rem; margin-bottom:4px; }
+h2 { font-size:1.15rem; margin:28px 0 12px; color:var(--accent); }
+h3 { font-size:1rem; margin:20px 0 8px; }
+.dim { color:var(--dim); font-size:0.85rem; }
+.card { background:var(--card); border:1px solid var(--border);
+        border-radius:12px; padding:16px 20px; margin:12px 0; }
+table { width:100%; border-collapse:collapse; margin:12px 0; }
+th, td { padding:10px 8px; text-align:left; border-bottom:1px solid var(--border);
+         font-size:0.9rem; }
+th { color:var(--dim); font-weight:600; cursor:pointer; user-select:none;
+     white-space:nowrap; }
+th:hover { color:var(--accent); }
+tr:hover td { background:rgba(96,165,250,0.05); }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.pos { color:var(--green); font-weight:600; }
+.neg { color:var(--red); font-weight:600; }
+.badge { display:inline-block; padding:2px 8px; border-radius:6px;
+         font-size:0.75rem; font-weight:600; }
+.badge.open { background:rgba(74,222,128,0.15); color:var(--green); }
+.badge.closed { background:rgba(139,144,163,0.15); color:var(--dim); }
+.badge.us { background:rgba(96,165,250,0.15); color:var(--accent); }
+.badge.kr { background:rgba(248,113,113,0.15); color:#fca5a5; }
+.timeline { border-left:2px solid var(--border); padding-left:16px; margin:8px 0; }
+.tl-item { margin-bottom:14px; position:relative; }
+.tl-item::before { content:''; position:absolute; left:-21px; top:6px;
+                   width:8px; height:8px; border-radius:50%; background:var(--accent); }
+.tl-item.sell::before { background:var(--red); }
+.tl-item.buy::before { background:var(--green); }
+.section-body { white-space:pre-wrap; font-size:0.92rem; }
+.empty { text-align:center; padding:60px 20px; color:var(--dim); }
+.footer { margin-top:40px; text-align:center; font-size:0.75rem; color:var(--dim); }
+.table-wrap { overflow-x:auto; margin:12px 0; -webkit-overflow-scrolling:touch; }
+.table-wrap table { margin:0; }
+@media (max-width:520px) {
+  body { padding:14px 8px; }
+  h1 { font-size:1.25rem; }
+  th, td { padding:8px 4px; font-size:0.8rem; }
+  .badge { padding:2px 5px; font-size:0.68rem; }
+  .card { padding:12px 14px; }
+}
+
+/* ── [CARD-UI 2026-08-11] 목록 카드형 전환 (테이블 폐기) ───────────── */
+.fbar { margin:12px 0 4px; }
+.frow { display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:5px; }
+.flab { font-size:0.68rem; color:#5f6478; width:34px; flex-shrink:0; }
+.fbar button { background:#161923; border:1px solid var(--border); color:var(--dim);
+               border-radius:14px; padding:3px 10px; font-size:0.73rem; font-weight:600;
+               cursor:pointer; }
+.fbar button.on { border-color:var(--accent); color:var(--accent);
+                  background:rgba(96,165,250,0.10); }
+.list { display:grid; grid-template-columns:1fr; gap:8px; margin-top:8px; }
+@media (min-width:720px) { .list { grid-template-columns:1fr 1fr; gap:9px; } }
+.tr { background:var(--card); border:1px solid var(--border); border-radius:11px;
+      padding:10px 12px; position:relative; }
+.tr.hide { display:none; }
+/* [CARD-FMT-20260901] 모바일 겹침 수리 — 절대배치 폐기, 헤더 flex 2열.
+   구 구조: .rt 가 position:absolute(top:10 right:12) 3단 스택(≈72px)인데 회피용
+   padding-right 는 .l1 에만 있었다. .rt 가 .l2 를 지나 .l3 까지 내려오고 .l3/.l4 는
+   카드 우변까지 차므로 그 아래로 파고들었다(실측 rt 588~660 / l3 645~668, 우변 동일).
+   신 구조: .rt 를 정상 흐름에 넣어 겹침을 구조적으로 불가능하게 만든다.
+   → padding-right 회피값 자체가 불필요. 320·360·390·414·480px 전폭 겹침 0 실측. */
+.hd { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.hl { flex:1 1 auto; min-width:0; }   /* min-width:0 = 긴 종목명이 .rt 를 밀지 못하게 */
+.l1 { padding-right:0; }
+.tk { font-weight:700; font-size:1rem; }
+.nm { color:var(--dim); font-size:0.78rem; margin-left:5px; font-weight:400;
+      display:inline-block; max-width:100%; overflow:hidden;
+      text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; }
+.rt { font-size:1rem; white-space:nowrap; text-align:right;
+      position:static; flex:0 0 auto; }
+.l2 { display:flex; align-items:center; gap:6px; margin-top:4px;
+      font-size:0.74rem; color:var(--dim); flex-wrap:wrap; }
+.l3 { display:flex; align-items:center; gap:7px; row-gap:5px; margin-top:6px;
+      flex-wrap:wrap; }
+.l4 { margin-top:5px; padding-top:5px; border-top:1px dashed #232734;
+      font-size:0.68rem; color:#6b7080; }
+.rs { display:inline-block; padding:1px 6px; border-radius:5px; font-size:0.72rem;
+      font-weight:700; background:rgba(96,165,250,0.16); color:#93c5fd; }
+.rs.hi { background:rgba(96,165,250,0.30); color:#dbeafe; }
+.ptag { display:inline-flex; align-items:center; gap:4px; font-size:0.75rem; color:#cbd0de; }
+.ptag i { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.ptag b { color:var(--text); }
+.ai { display:inline-block; padding:1px 6px; border-radius:5px;
+      font-size:0.71rem; font-weight:700; color:#111; }
+/* [RVOL-PIVOT 2026-08-13] 진입 활성도 뱃지 (RVOL · 피벗 대비 돌파율) — 수익률 아래 스택 */
+.ev { display:inline-block; margin-left:5px; padding:1px 5px; border-radius:5px;
+      font-size:0.67rem; font-weight:600; white-space:nowrap;
+      background:#171a24; border:1px solid var(--border); color:#8f95a8; }
+.ev.na { color:#5f6478; background:transparent; border-color:transparent; }
+/* [JOURNAL-REVAMP-20260905 §7] 위 뱃지 폭을 따라 늘어나지 않게 fit-content + 우측 정렬 */
+.rt .ev { display:block; width:fit-content; margin:2px 0 0 auto; }
+/* [CARD-FMT-20260901] 지표 칩 — 리포트 .g 칩과 같은 어법(라벨 dim + 값 bold + 색점) */
+.chip { display:inline-flex; align-items:center; gap:4px; padding:1px 7px;
+        border:1px solid var(--border); border-radius:5px; font-size:0.72rem;
+        color:#cbd0de; background:#161923; white-space:nowrap; }
+.chip i { width:7px; height:7px; border-radius:50%; flex-shrink:0; background:#4b5163; }
+.chip em { font-style:normal; color:var(--dim); }
+.chip b { font-weight:700; }
+.chip.fail { border-color:#7f1d1d; background:#1d1113; }
+.chip.fail b { color:#f87171; }
+.chip.na b, .chip.na em { color:#9ca3af; }
+.chip.na i { background:#4b5163; }
+@media (max-width:520px) {
+  .chip { font-size:0.68rem; padding:1px 6px; gap:3px; }
+  .l3 { gap:5px; }
+  .rt { font-size:0.92rem; }
+}
+.nores { text-align:center; padding:26px 10px; color:var(--dim); font-size:0.85rem; }
+
+/* [JOURNAL-NAV-SECTOR-20261117-v2] 섹터 칩 — 대섹터(색 채움)·소섹터(옅게). 한 덩어리로 줄바꿈(좁은 화면에서는 종목명 아랫줄 맨 앞). */
+.secw { display:inline-block; white-space:nowrap; margin-left:5px; vertical-align:baseline; }
+.sec1 { display:inline-block; font-size:.68rem; font-weight:700; color:#fff; border-radius:5px; padding:1px 7px; line-height:1.4; }
+.sec2 { display:inline-block; font-size:.66rem; font-weight:500; color:var(--dim); border:1px solid var(--border); border-radius:5px;
+        padding:0 6px; margin-left:3px; line-height:1.4; }
+h1 .secw { margin-left:8px; }
+.gh { margin:12px 2px 2px; font-size:.85rem; font-weight:700; color:var(--accent); }
+</style></head>
+<body>
+<div class="dim"><a href="../index.html">← 매매일지</a></div>
+<h1>CHYM <span class="dim" style="font-size:1rem">차임 파이낸셜</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(응용SW)</span></span></h1>
+<div><span class="badge open">보유중</span> <span class="badge us">US</span> <span style="font-size:0.8rem;padding:2px 6px;border-radius:4px;background:#1E293B;color:#94A3B8">Stage2 (0.33yr, B2)</span></div>
+
+<div class="card">
+평균 매수가 <b>$34.77</b> <span class="dim" title="브로커 이동평균 기준 [U56-CORRECT-20260922 §4-4]">· 브로커 평단 <b>$34.77</b></span>
+
+· 수익률 <span data-jp-ret="CHYM"><span class="neg">-0.14%</span></span><span data-jp-basis="CHYM"> <span class="dim">(브로커 평단 · 전기간 평균 <span class="neg">-0.14%</span>)</span></span> · 현재가 <b data-jp-px="CHYM">$34.73</b> <span class="dim" data-jp-asof hidden></span>
+· 보유 57주
+<div style="margin-top:6px">리포트 AI 판단: <span class="dim">매수 추천도</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#2ecc71;color:#fff;font-size:0.8rem;font-weight:700">매수 고려</span> <span class="dim">패스1 매수 가능 (20261218 기준)</span></div>
+<div style="margin-top:6px">거래량: <span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.94x">예측 1.76x → 확정 —</span></div>
+<div class="dim">2026-12-19 진입</div><div class="dim" style="margin-top:6px">진입가 34.774385964912284 vs MA50 31.93 (+8.90%)</div>
+</div>
+
+<div class="mtc-slot" data-mtc-market="US" data-mtc-ticker="CHYM" data-mtc-pivot="34.63" data-mtc-markers="[{&quot;date&quot;:&quot;2026-12-18&quot;,&quot;side&quot;:&quot;buy&quot;,&quot;price&quot;:34.77}]" data-mtc-focus="{&quot;from&quot;:&quot;2026-09-17&quot;,&quot;to&quot;:&quot;2026-12-18&quot;}"></div>
+<h2>거래 타임라인</h2>
+<div class="timeline"><div class="tl-item buy">
+<b>매수</b> · 57주 @ $34.77
+<div class="dim">2026-12-19 01:10 </div>
+</div></div>
+
+<h2>📋 진입 전 기업 리포트 <span class="dim" style="font-size:0.8rem;font-weight:400">(2026-12-17 기준)</span></h2>
+<div class="card"><b>기업 개요</b><div class="section-body">Chime Financial은 수수료 없는 모바일 입출금 계좌와 체크카드, 급여 선지급·소액 대출 상품을 제공해 미국 개인 고객에게 파는 디지털 은행 서비스 회사다. 주력 상품은 SpotMe(잔액 초과 결제 허용), MyPay(급여 선수령), Instant Loans, 신용 쌓기용 Credit Builder 카드이고, 고객 결제 때 발생하는 수수료와 금융 서비스 이용료로 돈을 버는 개인 대상(B2C) 구조다.
+
+SoFi, Dave, Cash App(Block) 같은 모바일 금융 업체와 전통 은행의 디지털 채널이 경쟁자이며, Chime은 지금까지 제휴 은행에 계좌 운영을 맡기는 구조였다. 최근 약 5.9억 달러에 Stride Bank, N.A. 인수 합의를 발표해 은행 면허를 직접 갖게 됐고, 제휴 은행에 내던 수수료를 없애고 대출 상품을 넓힐 여력이 커진 점이 전환점이다.</div></div>
+<div class="card"><b>상승 동력 진단</b><div class="section-body">9월 중 Chime이 Stride Bank, N.A. 인수(현금 5.9억 달러)와 3분기·연간 매출 가이던스 상향을 함께 발표하자 장전 10.5% 상승하며 직전 52주 고점 $34.44를 넘어섰고, Morgan Stanley·Loop Capital 등이 목표가를 $40~45로 올렸다. 이후 11월 4일 분기 EPS 0.11로 추정치를 웃돌며 실적 근거가 더해졌고, 12개월 최대 상승폭은 123.5%에 이른다.
+
+12월 들어서도 Intuit TurboTax 제휴(12/14), 신임 CFO 선임(12/15), Intuit의 Chime 관련 언급(12/16) 등 뉴스가 이어지고 EPS 추정치도 상향 중이라 동력은 살아 있다. 다만 최고점 대비 -9.3% 조정 상태이고 &#x27;Chime이 매출 대비 비싸다&#x27;는 시각도 나오고 있어, 신규 촉매가 약해질 때 추가 확산 속도는 둔해질 수 있다.</div></div>
+<div class="card"><b>카탈리스트</b><div class="section-body">2027-02-24(추정) 분기 실적 발표 / Stride Bank 인수 규제 승인 진행 소식(OCC·연준) / Intuit TurboTax 제휴 이용 확대 여부</div></div>
+<div class="card"><b>🤖 돌파 적합도 (AI 분석) · 매수 고려</b><div class="section-body"><div style="font-weight:600;margin-top:8px">이익 전환과 은행 인수로 싹이 보입니다</div><div style="margin-top:8px"><b>상승 원인</b> 매출 성장 속도가 빨라지고 이익률이 개선되면서 가이던스를 올렸고, 오래 협력해 온 은행을 인수하기로 하고 터보택스 제휴까지 발표하면서 주가가 올랐습니다.</div><div style="margin-top:8px"><b>핵심 동인</b> 매출이 30%대로 늘면서 이익을 내기 시작했고, 자체 은행 인수로 사업 구조가 바뀌고 있다는 점입니다.</div><div style="margin-top:8px"><b>① 주도주 여부</b> <span class="dim">[좋음]</span> RS(최근 1년 주가 흐름의 전체 순위)는 전체 종목 중 상위 13%이고, 최근 반년 수익률 순위는 전체 최상위권입니다. 단기와 중기 수익률 모두 지수를 앞섰지만, 1년 전과 비교하면 주가는 아직 그때보다 낮습니다. 소속 업종은 전체 2위의 강세 업종이지만, 이 종목은 업종 안에서 14위로 선두는 아닙니다.</div><div style="margin-top:8px"><b>② 가격 패턴</b> VCP(돌파 전 변동 폭이 줄어드는 수축 패턴) 판정은 미통과입니다. 수축하면서 폭은 줄었지만 전체 형태는 변동 폭이 커지는 확장형입니다. 현재가는 피벗(돌파 기준가)보다 1.2% 낮고 최근 고점보다 조금 아래이며, 50일·200일 평균선 위에서 정배열을 이루고 있습니다.</div><div style="margin-top:8px"><b>③ 거래량</b> 수축 구간 거래량은 평소보다 다소 줄었습니다. 12월 17일 거래량은 직전 50거래일 평균의 0.96배였습니다.</div><div style="margin-top:8px"><b>④ 수급</b> <span class="dim">[보통]</span> 공매도 잔고는 유통주의 6.8%이며 직전월보다 15% 줄었습니다. 잔고를 모두 갚는 데 걸리는 상환 일수는 약 2.8일로 짧습니다. 그래서 공매도 청산만으로 오른 흐름으로 보기는 어렵습니다.</div><div style="margin-top:8px"><b>⑤ 실적·전망</b> <span class="dim">[좋음]</span> 최근 분기 매출은 전년 동기보다 32% 늘었고, 순이익률은 전년보다 16%p 높아졌습니다. 회사는 남은 분기와 연간 가이던스를 다시 올렸습니다. 최근 30일 동안 올해 이익 추정치를 올린 애널리스트가 내린 애널리스트보다 훨씬 많았고, 내년 이익 추정치도 석 달 전보다 꾸준히 올라왔습니다.</div><div style="margin-top:8px"><b>⑥ 공시·물량 부담</b> <span class="dim">[보통]</span> 최근 90일 동안 증자 관련 서류는 접수되지 않았습니다. 8-K(미국 수시 공시)는 두 건으로 실적 발표와 경영진 변경 관련이며, 12월 15일에는 인튜이트 출신의 새 최고재무책임자 선임이 발표됐습니다. 공동창업자의 사전 계획 매도를 포함한 내부자 매도 신고가 이어지고 있으며, 결격 사유 검토에서는 회피 대상이 아니고 해당 범주도 없었습니다.</div><div style="margin-top:8px"><b>⑦ 증권사 평가</b> <span class="dim">[좋음]</span> 커버하는 애널리스트는 22명이고 평균 의견은 적극 매수입니다. 평균 목표가는 현재가보다 26% 높습니다. 최근 60일 동안의 등급 변경은 올린 쪽과 내린 쪽이 서로 상쇄돼 순변화가 없었습니다.</div><div style="margin-top:8px"><b>⑧ 뉴스·재료</b> <span class="dim">[좋음]</span> 지금 주가를 움직이는 재료는 스트라이드 은행 인수, 가이던스 상향, 그리고 12월 14일 발표된 인튜이트 터보택스 무료 세금 신고 제휴입니다. 은행 인수는 감독당국 승인을 거쳐 2027년 상반기에 끝날 예정이고, 제휴 대상은 약 1,090만 명의 회원이지만 금전 조건은 공개되지 않았습니다. 이 종목은 핀테크 테마 안에서 후발 위치이며, 이번 달 중순 하루 큰 폭으로 떨어진 이유와 희석·소송 같은 논지 훼손 사실은 확인되지 않았습니다.</div><div style="margin-top:8px"><b>⑨ 시장 환경</b> 미장 진입 경보 4/4단계입니다. 이 점수에는 반영하지 않았습니다.</div><div style="margin-top:8px"><b>⑩ 종합·주의할 점</b> 실제 매출 성장과 이익 전환이 확인되는 회사여서 쭉정이는 아니며, 주가가 두 배 이상 갈 싹이 보이는 편입니다. 매출이 빠르게 늘면서 이익률이 넓어지고, 가이던스와 이익 추정치도 함께 올라가고 있습니다. 여기에 자체 은행 확보와 대형 세금 신고 제휴라는 구체적인 사업 변화가 더해져 기대의 근거가 숫자와 계약으로 뒷받침됩니다. 가장 큰 리스크는 은행 인수 승인이 늦어지거나 조건이 붙는 것, 그리고 반년 사이 두 배 넘게 오른 주가가 성장 둔화 신호에 크게 흔들릴 수 있다는 점입니다. 매수는 거래량이 동반된 돌파가 확인될 때만 하고, 손절선(진입가 대비 −8%)은 시스템이 관리합니다.</div></div></div>
+
+
+
+<div class="dim" style="font-size:0.7rem;margin-top:12px">
+예측·확정배수는 2026-09-04 이전 진입분의 경우 당시 기록된 상대거래량으로 소급 산출한 값.</div>
+<div class="footer">MacTrader auto-journal</div>
+<style>.mtc-slot{margin:14px 0 4px;}.mtc-slot .mtc-fb{font-size:12px;color:var(--dim);padding:4px 0;}</style>
+<link rel="stylesheet" href="https://jochan85-bot.github.io/mt-charts/assets/mtchart.v1.css">
+<script src="https://jochan85-bot.github.io/mt-charts/assets/mtchart.v1.js" id="mtc-js" defer></script>
+<script>
+(function(){
+  try{
+    var FAIL='차트를 불러오지 못했습니다.';
+    function fb(s){s.setAttribute('data-mtc','0');s.innerHTML='<div class="mtc-fb"></div>';s.firstChild.textContent=FAIL;}
+    function J(s,k){try{var v=s.getAttribute(k);return v?JSON.parse(v):undefined;}catch(e){return undefined;}}
+    function run(failed){
+      var ss=document.querySelectorAll('.mtc-slot[data-mtc-ticker]');
+      for(var i=0;i<ss.length;i++){
+        var s=ss[i]; if(s.getAttribute('data-mtc'))continue;
+        if(!failed&&window.MTChart&&window.MTChart.mount){
+          s.setAttribute('data-mtc','1');
+          try{window.MTChart.mount(s,{market:s.getAttribute('data-mtc-market'),ticker:s.getAttribute('data-mtc-ticker'),pivot:s.getAttribute('data-mtc-pivot'),markers:J(s,'data-mtc-markers'),focus:J(s,'data-mtc-focus'),range:'y1'});}catch(e){fb(s);}
+        }else{fb(s);}
+      }
+    }
+    var js=document.getElementById('mtc-js');
+    if(js){
+      js.addEventListener('load',function(){try{run(!window.MTChart);}catch(e){}});
+      js.addEventListener('error',function(){try{run(true);}catch(e){}});
+    }else{run(true);}
+  }catch(e){}
+})();
+</script>
+<script src="../jlive.v1.js?v=ef07ffc5" data-cfg='{"u":"https://jochan85-bot.github.io/mt-jpx-3016e9/p.json","price":1,"chart":1,"built":"2026-12-19T01:12:26+09:00","lag":25}' defer></script>
+</body></html>
