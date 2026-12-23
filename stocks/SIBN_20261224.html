@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SIBN — 매매일지</title><style>
+:root { --bg:#0f1117; --card:#1a1d27; --border:#2a2e3d; --text:#e2e5ee;
+        --dim:#8b90a3; --green:#4ade80; --red:#f87171; --accent:#60a5fa; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text);
+       font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+       max-width:960px; margin:0 auto; padding:24px 16px; line-height:1.6; }
+h1 { font-size:1.5rem; margin-bottom:4px; }
+h2 { font-size:1.15rem; margin:28px 0 12px; color:var(--accent); }
+h3 { font-size:1rem; margin:20px 0 8px; }
+.dim { color:var(--dim); font-size:0.85rem; }
+.card { background:var(--card); border:1px solid var(--border);
+        border-radius:12px; padding:16px 20px; margin:12px 0; }
+table { width:100%; border-collapse:collapse; margin:12px 0; }
+th, td { padding:10px 8px; text-align:left; border-bottom:1px solid var(--border);
+         font-size:0.9rem; }
+th { color:var(--dim); font-weight:600; cursor:pointer; user-select:none;
+     white-space:nowrap; }
+th:hover { color:var(--accent); }
+tr:hover td { background:rgba(96,165,250,0.05); }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.pos { color:var(--green); font-weight:600; }
+.neg { color:var(--red); font-weight:600; }
+.badge { display:inline-block; padding:2px 8px; border-radius:6px;
+         font-size:0.75rem; font-weight:600; }
+.badge.open { background:rgba(74,222,128,0.15); color:var(--green); }
+.badge.closed { background:rgba(139,144,163,0.15); color:var(--dim); }
+.badge.us { background:rgba(96,165,250,0.15); color:var(--accent); }
+.badge.kr { background:rgba(248,113,113,0.15); color:#fca5a5; }
+.timeline { border-left:2px solid var(--border); padding-left:16px; margin:8px 0; }
+.tl-item { margin-bottom:14px; position:relative; }
+.tl-item::before { content:''; position:absolute; left:-21px; top:6px;
+                   width:8px; height:8px; border-radius:50%; background:var(--accent); }
+.tl-item.sell::before { background:var(--red); }
+.tl-item.buy::before { background:var(--green); }
+.section-body { white-space:pre-wrap; font-size:0.92rem; }
+.empty { text-align:center; padding:60px 20px; color:var(--dim); }
+.footer { margin-top:40px; text-align:center; font-size:0.75rem; color:var(--dim); }
+.table-wrap { overflow-x:auto; margin:12px 0; -webkit-overflow-scrolling:touch; }
+.table-wrap table { margin:0; }
+@media (max-width:520px) {
+  body { padding:14px 8px; }
+  h1 { font-size:1.25rem; }
+  th, td { padding:8px 4px; font-size:0.8rem; }
+  .badge { padding:2px 5px; font-size:0.68rem; }
+  .card { padding:12px 14px; }
+}
+
+/* ── [CARD-UI 2026-08-11] 목록 카드형 전환 (테이블 폐기) ───────────── */
+.fbar { margin:12px 0 4px; }
+.frow { display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:5px; }
+.flab { font-size:0.68rem; color:#5f6478; width:34px; flex-shrink:0; }
+.fbar button { background:#161923; border:1px solid var(--border); color:var(--dim);
+               border-radius:14px; padding:3px 10px; font-size:0.73rem; font-weight:600;
+               cursor:pointer; }
+.fbar button.on { border-color:var(--accent); color:var(--accent);
+                  background:rgba(96,165,250,0.10); }
+.list { display:grid; grid-template-columns:1fr; gap:8px; margin-top:8px; }
+@media (min-width:720px) { .list { grid-template-columns:1fr 1fr; gap:9px; } }
+.tr { background:var(--card); border:1px solid var(--border); border-radius:11px;
+      padding:10px 12px; position:relative; }
+.tr.hide { display:none; }
+/* [CARD-FMT-20260901] 모바일 겹침 수리 — 절대배치 폐기, 헤더 flex 2열.
+   구 구조: .rt 가 position:absolute(top:10 right:12) 3단 스택(≈72px)인데 회피용
+   padding-right 는 .l1 에만 있었다. .rt 가 .l2 를 지나 .l3 까지 내려오고 .l3/.l4 는
+   카드 우변까지 차므로 그 아래로 파고들었다(실측 rt 588~660 / l3 645~668, 우변 동일).
+   신 구조: .rt 를 정상 흐름에 넣어 겹침을 구조적으로 불가능하게 만든다.
+   → padding-right 회피값 자체가 불필요. 320·360·390·414·480px 전폭 겹침 0 실측. */
+.hd { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.hl { flex:1 1 auto; min-width:0; }   /* min-width:0 = 긴 종목명이 .rt 를 밀지 못하게 */
+.l1 { padding-right:0; }
+.tk { font-weight:700; font-size:1rem; }
+.nm { color:var(--dim); font-size:0.78rem; margin-left:5px; font-weight:400;
+      display:inline-block; max-width:100%; overflow:hidden;
+      text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; }
+.rt { font-size:1rem; white-space:nowrap; text-align:right;
+      position:static; flex:0 0 auto; }
+.l2 { display:flex; align-items:center; gap:6px; margin-top:4px;
+      font-size:0.74rem; color:var(--dim); flex-wrap:wrap; }
+.l3 { display:flex; align-items:center; gap:7px; row-gap:5px; margin-top:6px;
+      flex-wrap:wrap; }
+.l4 { margin-top:5px; padding-top:5px; border-top:1px dashed #232734;
+      font-size:0.68rem; color:#6b7080; }
+.rs { display:inline-block; padding:1px 6px; border-radius:5px; font-size:0.72rem;
+      font-weight:700; background:rgba(96,165,250,0.16); color:#93c5fd; }
+.rs.hi { background:rgba(96,165,250,0.30); color:#dbeafe; }
+.ptag { display:inline-flex; align-items:center; gap:4px; font-size:0.75rem; color:#cbd0de; }
+.ptag i { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.ptag b { color:var(--text); }
+.ai { display:inline-block; padding:1px 6px; border-radius:5px;
+      font-size:0.71rem; font-weight:700; color:#111; }
+/* [RVOL-PIVOT 2026-08-13] 진입 활성도 뱃지 (RVOL · 피벗 대비 돌파율) — 수익률 아래 스택 */
+.ev { display:inline-block; margin-left:5px; padding:1px 5px; border-radius:5px;
+      font-size:0.67rem; font-weight:600; white-space:nowrap;
+      background:#171a24; border:1px solid var(--border); color:#8f95a8; }
+.ev.na { color:#5f6478; background:transparent; border-color:transparent; }
+/* [JOURNAL-REVAMP-20260905 §7] 위 뱃지 폭을 따라 늘어나지 않게 fit-content + 우측 정렬 */
+.rt .ev { display:block; width:fit-content; margin:2px 0 0 auto; }
+/* [CARD-FMT-20260901] 지표 칩 — 리포트 .g 칩과 같은 어법(라벨 dim + 값 bold + 색점) */
+.chip { display:inline-flex; align-items:center; gap:4px; padding:1px 7px;
+        border:1px solid var(--border); border-radius:5px; font-size:0.72rem;
+        color:#cbd0de; background:#161923; white-space:nowrap; }
+.chip i { width:7px; height:7px; border-radius:50%; flex-shrink:0; background:#4b5163; }
+.chip em { font-style:normal; color:var(--dim); }
+.chip b { font-weight:700; }
+.chip.fail { border-color:#7f1d1d; background:#1d1113; }
+.chip.fail b { color:#f87171; }
+.chip.na b, .chip.na em { color:#9ca3af; }
+.chip.na i { background:#4b5163; }
+@media (max-width:520px) {
+  .chip { font-size:0.68rem; padding:1px 6px; gap:3px; }
+  .l3 { gap:5px; }
+  .rt { font-size:0.92rem; }
+}
+.nores { text-align:center; padding:26px 10px; color:var(--dim); font-size:0.85rem; }
+
+/* [JOURNAL-NAV-SECTOR-20261117-v2] 섹터 칩 — 대섹터(색 채움)·소섹터(옅게). 한 덩어리로 줄바꿈(좁은 화면에서는 종목명 아랫줄 맨 앞). */
+.secw { display:inline-block; white-space:nowrap; margin-left:5px; vertical-align:baseline; }
+.sec1 { display:inline-block; font-size:.68rem; font-weight:700; color:#fff; border-radius:5px; padding:1px 7px; line-height:1.4; }
+.sec2 { display:inline-block; font-size:.66rem; font-weight:500; color:var(--dim); border:1px solid var(--border); border-radius:5px;
+        padding:0 6px; margin-left:3px; line-height:1.4; }
+h1 .secw { margin-left:8px; }
+.gh { margin:12px 2px 2px; font-size:.85rem; font-weight:700; color:var(--accent); }
+</style></head>
+<body>
+<div class="dim"><a href="../index.html">← 매매일지</a></div>
+<h1>SIBN <span class="dim" style="font-size:1rem">SI 본</span><span class="secw"><span class="sec1" style="background:#0891B2" title="섹터">헬스케어(의료기기)</span></span></h1>
+<div><span class="badge open">보유중</span> <span class="badge us">US</span> <span style="font-size:0.8rem;padding:2px 6px;border-radius:4px;background:#1E293B;color:#94A3B8">Stage2 (0.31yr, B1)</span></div>
+
+<div class="card">
+평균 매수가 <b>$25.49</b> <span class="dim" title="브로커 이동평균 기준 [U56-CORRECT-20260922 §4-4]">· 브로커 평단 <b>$25.49</b></span>
+
+· 수익률 <span data-jp-ret="SIBN"><span class="neg">-0.06%</span></span><span data-jp-basis="SIBN"> <span class="dim">(브로커 평단 · 전기간 평균 <span class="neg">-0.06%</span>)</span></span> · 현재가 <b data-jp-px="SIBN">$25.48</b> <span class="dim" data-jp-asof hidden></span>
+· 보유 78주
+<div style="margin-top:6px">리포트 AI 판단: <span class="dim">매수 추천도</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;background:#f1c40f;color:#fff;font-size:0.8rem;font-weight:700">매수 가능</span> <span class="dim">패스1 매수 가능 (20261223 기준)</span></div>
+<div style="margin-top:6px">거래량: <span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2) · 중간값(RVOL) 2.48x">예측 1.81x → 확정 —</span></div>
+<div class="dim">2026-12-24 진입</div><div class="dim" style="margin-top:6px">진입가 25.494358974358974 vs MA50 23.55 (+8.27%)</div>
+</div>
+
+<div class="mtc-slot" data-mtc-market="US" data-mtc-ticker="SIBN" data-mtc-pivot="25.37" data-mtc-markers="[{&quot;date&quot;:&quot;2026-12-23&quot;,&quot;side&quot;:&quot;buy&quot;,&quot;price&quot;:25.49}]" data-mtc-focus="{&quot;from&quot;:&quot;2026-09-22&quot;,&quot;to&quot;:&quot;2026-12-23&quot;}"></div>
+<h2>거래 타임라인</h2>
+<div class="timeline"><div class="tl-item buy">
+<b>매수</b> · 78주 @ $25.49
+<div class="dim">2026-12-24 02:52 </div>
+</div></div>
+
+<h2>📋 진입 전 기업 리포트 <span class="dim" style="font-size:0.8rem;font-weight:400">(2026-12-22 기준)</span></h2>
+<div class="card"><b>기업 개요</b><div class="section-body">SI-BONE은 뼈가 약하거나 손상된 환자용 임플란트를 만들어 병원과 외과의에게 파는 의료기기 회사다. 천장관절(척추와 골반이 만나는 관절)을 고정하는 삼각형 티타늄 임플란트 iFuse, 여러 마디 척추 고정술의 밑단을 받치는 iFuse Bedrock Granite가 주력이며, 수술에 쓰는 임플란트와 기구를 공급해 매출을 올리는 B2B 구조다.
+
+Medtronic·Globus Medical 등 대형 척추기기 업체와 경쟁하는 가운데, 3D 프린팅 골유합(뼈가 임플란트에 붙는 성질) 기술과 천장관절·골반 특화가 차별점이다. 2026년 9월 iFuse Granite Onyx의 FDA 510(k) 허가(기존 제품과의 동등성을 확인받는 판매 허가)로 골반 밖 척추 유합술 시장까지 공략 범위를 넓히는 전환점에 진입한 상황이다.</div></div>
+<div class="card"><b>상승 동력 진단</b><div class="section-body">2026년 5월 연간 매출 가이던스 제시 이후 8월 분기 실적에서 EPS(+40%)와 매출(+1.98%)이 예상을 웃돌았고 Canaccord가 매수 의견을 재확인. 9월 28일 Onyx의 FDA 허가로 골반 밖 확장 서사가 더해졌고, 11월 2일 발표 분기에도 EPS가 예상을 상회하며 실적과 신제품이 함께 주가를 뒷받침.
+
+추정치 상향 우위와 공매도 잔고 감소를 보면 동력은 유지되는 모습이나, 최근 1주일 내 새 촉매는 확인되지 않은 상태. 주가 반영이 충분하다는 평가의 기사가 이어지는 만큼, 다음 실적에서 Onyx 채택과 적자 축소가 확인되지 않으면 열기가 식을 가능성.</div></div>
+<div class="card"><b>카탈리스트</b><div class="section-body">다음 실적 발표 2027-02-22(추정) · iFuse Granite Onyx 상용화 및 채택 진척 · Ray Baker 이사회 합류(2026년 12월 보도)</div></div>
+<div class="card"><b>🤖 돌파 적합도 (AI 분석) · 매수 가능</b><div class="section-body"><div style="font-weight:600;margin-top:8px">사업은 탄탄하나 폭발적 가속은 아직입니다</div><div style="margin-top:8px"><b>상승 원인</b> 11월 2일 발표한 3분기 실적에서 매출이 늘고 손실이 예상보다 작게 나오면서 주가가 크게 뛰었고, 이후 그 상승분을 지키고 있습니다.</div><div style="margin-top:8px"><b>핵심 동인</b> 9월 미국 승인을 받은 신제품 iFuse Granite Onyx의 1월 본격 출시와, 10월부터 오른 복합 척추수술 입원 보상이 핵심 동인입니다.</div><div style="margin-top:8px"><b>① 주도주 여부</b> <span class="dim">[좋음]</span> RS(최근 1년 주가 흐름의 전체 순위)는 상위 13%이며, 최근 12주 수익률은 +31%로 같은 기간 하락한 시장 지수를 크게 앞섰습니다. 의료기기 업종은 전체 업종 중 7위로 강세이지만, 이 종목은 업종 안에서 선두가 아니라 중상위권입니다. 최근 4주는 주가가 제자리에 머물러 상승 속도가 쉬어 가는 모습이며, 시가총액은 소형주 규모입니다.</div><div style="margin-top:8px"><b>② 가격 패턴</b> VCP(돌파 전 변동 폭이 줄어드는 수축 패턴) 판정은 통과하지 못했으며, 옆으로 움직이는 형태에서 수축 폭이 12%에서 6.0%로 줄었습니다. 현재가는 피벗(돌파 기준가)보다 3.0% 낮고, 52주 고가에도 조금 못 미칩니다. 주가는 50일 평균선과 200일 평균선 위에 있습니다.</div><div style="margin-top:8px"><b>③ 거래량</b> 수축 구간의 거래량은 평소와 비슷하거나 더 많았습니다. 12월 22일 거래량은 평소의 0.61배였습니다.</div><div style="margin-top:8px"><b>④ 수급</b> <span class="dim">[보통]</span> 공매도 잔고는 유통주의 9.6%이며, 직전월보다 18% 줄었습니다. 잔고를 모두 되사는 데는 평균 거래량 기준으로 5.8일이 걸리는 규모입니다. 기관 보유 비중은 높지만 최근에 늘었는지는 확인되지 않았습니다.</div><div style="margin-top:8px"><b>⑤ 실적·전망</b> <span class="dim">[보통]</span> 3분기 매출은 전년보다 14.5% 늘었고, 순손실은 360만 달러로 줄었습니다. 미국 시술 건수는 약 20% 늘었지만 평균 판매가격이 낮아져 매출 증가는 그보다 느렸습니다. 회사는 연간 매출 전망을 올리지 않고 유지했으며, 비용 증가 전망은 낮췄고 증권가의 올해 주당손익 추정치는 개선됐습니다.</div><div style="margin-top:8px"><b>⑥ 공시·물량 부담</b> <span class="dim">[보통]</span> 최근 90일 동안 증자 관련 서류 접수는 없었고, 별도의 결격 사유 검토에서도 해당 사항이 없었습니다. 내부자의 주식 매도 예정 신고서가 10건 접수됐으나 실제 매도 규모는 확인되지 않았습니다. 12월 4일에는 주요 계약과 임원 변동 항목이 담긴 8-K(미국 수시 공시)가 나왔지만 구체적인 내용은 확인되지 않았습니다.</div><div style="margin-top:8px"><b>⑦ 증권사 평가</b> <span class="dim">[좋음]</span> 애널리스트 9명이 다루고 있으며 종합 의견은 적극 매수입니다. 평균 목표가는 28.11달러로 현재가보다 14% 높습니다. 최근 60일간 투자의견의 상향과 하향은 균형을 이뤘습니다.</div><div style="margin-top:8px"><b>⑧ 뉴스·재료</b> <span class="dim">[보통]</span> 주가를 움직이는 재료는 3분기 실적과 신제품 iFuse Granite Onyx의 1월 본격 출시, 그리고 건당 최대 약 5만 달러 늘어난 복합 척추수술 입원 보상입니다. 최근 2주 안에 나온 새 소식은 찾지 못했고, 의료기기 종목들 가운데 선두보다는 뒤따르는 위치입니다. 2027년 메디케어에서 척추 수술 의사의 보수가 전반적으로 줄어든다는 보도가 있어, 보상 개선에 대한 기대를 일부 낮춰 보았습니다.</div><div style="margin-top:8px"><b>⑨ 시장 환경</b> 미장 진입 경보 3/4단계입니다. 미국 10년물 금리가 5.01%까지 오르고 시장이 2027년 추가 금리 인상을 반영하고 있어, 아직 순손실을 내는 소형 성장기업의 주가 평가에는 부담으로 작용합니다. 달러도 최근 20일간 1.73% 올랐지만, 매출 대부분이 미국에서 나와 환율이 실적에 미치는 직접적인 영향은 작은 편입니다.</div><div style="margin-top:8px"><b>⑩ 종합·주의할 점</b> 들어가면 안 되는 쭉정이는 아니지만, 여러 배로 클 싹이 뚜렷하다고 말하기도 어렵습니다. 시술 건수 증가와 손실 축소, 신제품 승인과 입원 보상 인상처럼 상승을 뒷받침하는 사업 근거는 구체적입니다. 그러나 매출 증가율이 10%대 중반이고 연간 매출 전망도 유지에 그쳐, 회사의 크기를 바꿀 만한 가속은 아직 숫자로 확인되지 않았습니다. 가장 큰 리스크는 판매가격 하락과 의사 보수 축소가 겹쳐 신제품 효과가 매출 성장으로 이어지지 못하는 것입니다. 매수는 거래량이 동반된 돌파가 확인될 때만 하고, 손절선(진입가 대비 −8%)은 시스템이 관리합니다.</div></div></div>
+
+
+
+<div class="dim" style="font-size:0.7rem;margin-top:12px">
+예측·확정배수는 2026-09-04 이전 진입분의 경우 당시 기록된 상대거래량으로 소급 산출한 값.</div>
+<div class="footer">MacTrader auto-journal</div>
+<style>.mtc-slot{margin:14px 0 4px;}.mtc-slot .mtc-fb{font-size:12px;color:var(--dim);padding:4px 0;}</style>
+<link rel="stylesheet" href="https://jochan85-bot.github.io/mt-charts/assets/mtchart.v1.css">
+<script src="https://jochan85-bot.github.io/mt-charts/assets/mtchart.v1.js" id="mtc-js" defer></script>
+<script>
+(function(){
+  try{
+    var FAIL='차트를 불러오지 못했습니다.';
+    function fb(s){s.setAttribute('data-mtc','0');s.innerHTML='<div class="mtc-fb"></div>';s.firstChild.textContent=FAIL;}
+    function J(s,k){try{var v=s.getAttribute(k);return v?JSON.parse(v):undefined;}catch(e){return undefined;}}
+    function run(failed){
+      var ss=document.querySelectorAll('.mtc-slot[data-mtc-ticker]');
+      for(var i=0;i<ss.length;i++){
+        var s=ss[i]; if(s.getAttribute('data-mtc'))continue;
+        if(!failed&&window.MTChart&&window.MTChart.mount){
+          s.setAttribute('data-mtc','1');
+          try{window.MTChart.mount(s,{market:s.getAttribute('data-mtc-market'),ticker:s.getAttribute('data-mtc-ticker'),pivot:s.getAttribute('data-mtc-pivot'),markers:J(s,'data-mtc-markers'),focus:J(s,'data-mtc-focus'),range:'y1'});}catch(e){fb(s);}
+        }else{fb(s);}
+      }
+    }
+    var js=document.getElementById('mtc-js');
+    if(js){
+      js.addEventListener('load',function(){try{run(!window.MTChart);}catch(e){}});
+      js.addEventListener('error',function(){try{run(true);}catch(e){}});
+    }else{run(true);}
+  }catch(e){}
+})();
+</script>
+<script src="../jlive.v1.js?v=ef07ffc5" data-cfg='{"u":"https://jochan85-bot.github.io/mt-jpx-3016e9/p.json","price":1,"chart":1,"built":"2026-12-24T02:54:07+09:00","lag":25}' defer></script>
+</body></html>
