@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>📓 매매일지 · 2027-01</title><style>
+:root { --bg:#0f1117; --card:#1a1d27; --border:#2a2e3d; --text:#e2e5ee;
+        --dim:#8b90a3; --green:#4ade80; --red:#f87171; --accent:#60a5fa; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text);
+       font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+       max-width:960px; margin:0 auto; padding:24px 16px; line-height:1.6; }
+h1 { font-size:1.5rem; margin-bottom:4px; }
+h2 { font-size:1.15rem; margin:28px 0 12px; color:var(--accent); }
+h3 { font-size:1rem; margin:20px 0 8px; }
+.dim { color:var(--dim); font-size:0.85rem; }
+.card { background:var(--card); border:1px solid var(--border);
+        border-radius:12px; padding:16px 20px; margin:12px 0; }
+table { width:100%; border-collapse:collapse; margin:12px 0; }
+th, td { padding:10px 8px; text-align:left; border-bottom:1px solid var(--border);
+         font-size:0.9rem; }
+th { color:var(--dim); font-weight:600; cursor:pointer; user-select:none;
+     white-space:nowrap; }
+th:hover { color:var(--accent); }
+tr:hover td { background:rgba(96,165,250,0.05); }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.pos { color:var(--green); font-weight:600; }
+.neg { color:var(--red); font-weight:600; }
+.badge { display:inline-block; padding:2px 8px; border-radius:6px;
+         font-size:0.75rem; font-weight:600; }
+.badge.open { background:rgba(74,222,128,0.15); color:var(--green); }
+.badge.closed { background:rgba(139,144,163,0.15); color:var(--dim); }
+.badge.us { background:rgba(96,165,250,0.15); color:var(--accent); }
+.badge.kr { background:rgba(248,113,113,0.15); color:#fca5a5; }
+.timeline { border-left:2px solid var(--border); padding-left:16px; margin:8px 0; }
+.tl-item { margin-bottom:14px; position:relative; }
+.tl-item::before { content:''; position:absolute; left:-21px; top:6px;
+                   width:8px; height:8px; border-radius:50%; background:var(--accent); }
+.tl-item.sell::before { background:var(--red); }
+.tl-item.buy::before { background:var(--green); }
+.section-body { white-space:pre-wrap; font-size:0.92rem; }
+.empty { text-align:center; padding:60px 20px; color:var(--dim); }
+.footer { margin-top:40px; text-align:center; font-size:0.75rem; color:var(--dim); }
+.table-wrap { overflow-x:auto; margin:12px 0; -webkit-overflow-scrolling:touch; }
+.table-wrap table { margin:0; }
+@media (max-width:520px) {
+  body { padding:14px 8px; }
+  h1 { font-size:1.25rem; }
+  th, td { padding:8px 4px; font-size:0.8rem; }
+  .badge { padding:2px 5px; font-size:0.68rem; }
+  .card { padding:12px 14px; }
+}
+
+/* ── [CARD-UI 2026-08-11] 목록 카드형 전환 (테이블 폐기) ───────────── */
+.fbar { margin:12px 0 4px; }
+.frow { display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:5px; }
+.flab { font-size:0.68rem; color:#5f6478; width:34px; flex-shrink:0; }
+.fbar button { background:#161923; border:1px solid var(--border); color:var(--dim);
+               border-radius:14px; padding:3px 10px; font-size:0.73rem; font-weight:600;
+               cursor:pointer; }
+.fbar button.on { border-color:var(--accent); color:var(--accent);
+                  background:rgba(96,165,250,0.10); }
+.list { display:grid; grid-template-columns:1fr; gap:8px; margin-top:8px; }
+@media (min-width:720px) { .list { grid-template-columns:1fr 1fr; gap:9px; } }
+.tr { background:var(--card); border:1px solid var(--border); border-radius:11px;
+      padding:10px 12px; position:relative; }
+.tr.hide { display:none; }
+/* [CARD-FMT-20260901] 모바일 겹침 수리 — 절대배치 폐기, 헤더 flex 2열.
+   구 구조: .rt 가 position:absolute(top:10 right:12) 3단 스택(≈72px)인데 회피용
+   padding-right 는 .l1 에만 있었다. .rt 가 .l2 를 지나 .l3 까지 내려오고 .l3/.l4 는
+   카드 우변까지 차므로 그 아래로 파고들었다(실측 rt 588~660 / l3 645~668, 우변 동일).
+   신 구조: .rt 를 정상 흐름에 넣어 겹침을 구조적으로 불가능하게 만든다.
+   → padding-right 회피값 자체가 불필요. 320·360·390·414·480px 전폭 겹침 0 실측. */
+.hd { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.hl { flex:1 1 auto; min-width:0; }   /* min-width:0 = 긴 종목명이 .rt 를 밀지 못하게 */
+.l1 { padding-right:0; }
+.tk { font-weight:700; font-size:1rem; }
+.nm { color:var(--dim); font-size:0.78rem; margin-left:5px; font-weight:400;
+      display:inline-block; max-width:100%; overflow:hidden;
+      text-overflow:ellipsis; white-space:nowrap; vertical-align:bottom; }
+.rt { font-size:1rem; white-space:nowrap; text-align:right;
+      position:static; flex:0 0 auto; }
+.l2 { display:flex; align-items:center; gap:6px; margin-top:4px;
+      font-size:0.74rem; color:var(--dim); flex-wrap:wrap; }
+.l3 { display:flex; align-items:center; gap:7px; row-gap:5px; margin-top:6px;
+      flex-wrap:wrap; }
+.l4 { margin-top:5px; padding-top:5px; border-top:1px dashed #232734;
+      font-size:0.68rem; color:#6b7080; }
+.rs { display:inline-block; padding:1px 6px; border-radius:5px; font-size:0.72rem;
+      font-weight:700; background:rgba(96,165,250,0.16); color:#93c5fd; }
+.rs.hi { background:rgba(96,165,250,0.30); color:#dbeafe; }
+.ptag { display:inline-flex; align-items:center; gap:4px; font-size:0.75rem; color:#cbd0de; }
+.ptag i { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.ptag b { color:var(--text); }
+.ai { display:inline-block; padding:1px 6px; border-radius:5px;
+      font-size:0.71rem; font-weight:700; color:#111; }
+/* [RVOL-PIVOT 2026-08-13] 진입 활성도 뱃지 (RVOL · 피벗 대비 돌파율) — 수익률 아래 스택 */
+.ev { display:inline-block; margin-left:5px; padding:1px 5px; border-radius:5px;
+      font-size:0.67rem; font-weight:600; white-space:nowrap;
+      background:#171a24; border:1px solid var(--border); color:#8f95a8; }
+.ev.na { color:#5f6478; background:transparent; border-color:transparent; }
+/* [JOURNAL-REVAMP-20260905 §7] 위 뱃지 폭을 따라 늘어나지 않게 fit-content + 우측 정렬 */
+.rt .ev { display:block; width:fit-content; margin:2px 0 0 auto; }
+/* [CARD-FMT-20260901] 지표 칩 — 리포트 .g 칩과 같은 어법(라벨 dim + 값 bold + 색점) */
+.chip { display:inline-flex; align-items:center; gap:4px; padding:1px 7px;
+        border:1px solid var(--border); border-radius:5px; font-size:0.72rem;
+        color:#cbd0de; background:#161923; white-space:nowrap; }
+.chip i { width:7px; height:7px; border-radius:50%; flex-shrink:0; background:#4b5163; }
+.chip em { font-style:normal; color:var(--dim); }
+.chip b { font-weight:700; }
+.chip.fail { border-color:#7f1d1d; background:#1d1113; }
+.chip.fail b { color:#f87171; }
+.chip.na b, .chip.na em { color:#9ca3af; }
+.chip.na i { background:#4b5163; }
+@media (max-width:520px) {
+  .chip { font-size:0.68rem; padding:1px 6px; gap:3px; }
+  .l3 { gap:5px; }
+  .rt { font-size:0.92rem; }
+}
+.nores { text-align:center; padding:26px 10px; color:var(--dim); font-size:0.85rem; }
+
+.nav { display:flex; gap:6px; flex-wrap:wrap; margin:12px 0 4px; }
+.nav .nv { background:#161923; border:1px solid var(--border); color:var(--dim);
+           border-radius:14px; padding:4px 11px; font-size:0.76rem; font-weight:600;
+           text-decoration:none; }
+.nav .nv:hover { color:var(--text); text-decoration:none; }
+.nav .nv.on { border-color:var(--accent); color:var(--accent);
+              background:rgba(96,165,250,0.10); }
+.card.perf { padding:13px 16px; }
+.perf .ph { font-size:0.8rem; color:var(--accent); font-weight:700; margin-bottom:6px; }
+.perf .prow { font-size:0.86rem; display:flex; align-items:center; gap:8px;
+              flex-wrap:wrap; margin-top:3px; }
+.perf .prow .pl { white-space:nowrap; }
+.perf .badge { flex:0 0 auto; }
+.perf .tag { flex:0 0 auto; font-size:0.66rem; font-weight:700; color:var(--dim);
+             border:1px solid var(--border); border-radius:5px; padding:1px 5px; }
+.nav .nvsel { background:#161923; border:1px solid var(--border); color:var(--dim);
+              border-radius:14px; padding:4px 11px; font-size:0.76rem; font-weight:600;
+              -webkit-appearance:none; appearance:none; cursor:pointer; }
+.nav .nvsel.on { border-color:var(--accent); color:var(--accent);
+                 background:rgba(96,165,250,0.10); }
+/* [JOURNAL-REVAMP-20260905 §2] 모바일 실적 행 — 항목 단위로만 줄바꿈되게 축소 */
+@media (max-width:520px) {
+  .perf .prow { font-size:0.78rem; gap:6px; row-gap:3px; }
+}
+
+/* [BO-DISPLAY-ACCURACY-R4-20261205] 머리말·시장 전환·운용 구간 — 390px 기준, 카드는 전체 폭 */
+body[data-mk="US"] .mk-pane[data-mk="KR"], body[data-mk="KR"] .mk-pane[data-mk="US"] { display:none; }
+.mk-sw { display:flex; margin:10px 0 6px; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.mk-sw button { flex:1; background:#161923; color:var(--dim); border:0; padding:9px 0; font-size:.95rem; font-weight:700; cursor:pointer; }
+.mk-sw button.on { background:rgba(96,165,250,0.14); color:var(--accent); }
+.hdr { margin:4px 0 8px; }
+.hdr .ht { font-size:.84rem; font-weight:700; margin:6px 2px; }
+.hdr .ht .dim { font-weight:400; font-size:.72rem; margin-left:4px; }
+.hdr .pause { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:6px; background:rgba(248,113,113,0.14); color:var(--red); font-size:.72rem; font-weight:700; }
+.hcard { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin-bottom:8px; }
+.hcard .hk { font-size:.78rem; color:var(--dim); font-weight:600; }
+.hcard .hv { display:flex; align-items:baseline; gap:10px; margin-top:2px; flex-wrap:wrap; }
+.hcard .hb { font-size:2rem; line-height:1.15; font-weight:800; }
+.hcard .hb.dim { font-size:1.5rem; font-weight:700; color:var(--dim); }
+.hcard .ha { font-size:1rem; font-weight:700; }
+.hcard .hs { font-size:.76rem; margin-top:2px; }
+.hcard .hs.today { font-size:.86rem; margin-top:5px; color:var(--text); }
+.hfold { margin:0 0 6px; }
+.hfold summary { cursor:pointer; color:var(--accent); font-size:.82rem; font-weight:600; padding:4px 2px; list-style:none; }
+.hfold summary::before { content:"\25B8  "; }
+.hfold[open] summary::before { content:"\25BE  "; }
+.hfold summary::-webkit-details-marker { display:none; }
+.hfold .bs-rows { margin:3px 0 2px; padding-left:10px; border-left:2px solid var(--border); }
+.hfold .bs-r { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:.84rem; margin-top:3px; }
+.hfold .bs-k i { display:block; font-style:normal; color:var(--dim); font-size:.68rem; }
+.hfold .bs-r > span:last-child { white-space:nowrap; font-weight:600; }
+.hnet { font-size:.72rem; text-align:right; margin:2px 4px 6px; }
+/* [BO-JOURNAL-LAYOUT-R1-20261205] 제목 줄 오른쪽 「갱신」·예측/확정 한 줄·접힘 줄 안 성적표 */
+body[data-mk] h1 { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0 8px; }
+h1 .upd { font-size:.66rem; font-weight:400; color:var(--dim); margin-left:auto; white-space:nowrap; }
+.eodl { margin:8px 2px 2px; }
+.eodl .dim { font-size:.72rem; }
+.hfold .card.eras { margin:3px 0 6px; }
+.ed { display:inline-block; width:8px; height:8px; border-radius:50%; margin:0 4px 0 2px; vertical-align:middle; }
+.tr { position:relative; }
+.tr > .hd .l1 .ed { position:absolute; left:3px; top:13px; width:7px; height:7px; margin:0; }
+.fbar button .ed { margin:0 4px 0 0; }
+.eras .erow { border-top:1px solid var(--border); padding:7px 2px; }
+.eras .erow.sel { background:rgba(96,165,250,0.08); }
+.eras .er1 { display:flex; gap:6px; align-items:center; flex-wrap:wrap; font-size:.86rem; }
+.eras .er1 .dim { font-size:.72rem; }
+.eras .er2, .eras .er3 { display:flex; gap:4px 12px; flex-wrap:wrap; font-size:.8rem; margin-top:2px; }
+.eras .erow.tot { border-top:2px solid var(--border); }
+.eras .er3 i.dim { font-style:normal; font-size:.68rem; }
+body[data-mk="US"] .hhist [data-hm="KR"], body[data-mk="KR"] .hhist [data-hm="US"] { display:none; }
+.perf i.dim { font-style:normal; font-size:.68rem; }
+.hhist .he { border-top:1px solid var(--border); padding:9px 2px; }
+.hhist .hh { display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; font-size:.78rem; }
+.hhist .hd { font-weight:800; font-size:.92rem; }
+.hhist .hest { font-size:.62rem; color:var(--dim); }
+.hhist .hcat, .hhist .hmk { padding:0 6px; border-radius:6px; background:rgba(96,165,250,0.12); color:var(--accent); font-size:.68rem; }
+.hhist .hmk { background:rgba(167,139,250,0.14); color:#a78bfa; }
+.hhist .htt { font-weight:700; font-size:.92rem; margin:3px 0 2px; }
+.hhist .hbf, .hhist .haf { font-size:.8rem; margin-top:1px; }
+.hhist .hbf b, .hhist .haf b { color:var(--dim); margin-right:4px; }
+.hhist .hwy, .hhist .hsup { font-size:.72rem; margin-top:2px; }
+.hhist .hera { border-top:2px solid; margin:6px 0 0; padding:6px 2px 8px; font-size:.82rem; }
+
+/* [BO-JOURNAL-LAYOUT-R2-20261205] 청산 카드 배지(수익청산 초록·손실청산 빨강) + 아랫줄 「청산일 · 보유일수 · 사유」 — 사유는 390px 에서 한 줄을 넘으면 통째로 다음 줄 */
+.badge.win { background:rgba(74,222,128,0.15); color:var(--green); }
+.badge.loss { background:rgba(248,113,113,0.15); color:var(--red); }
+.l2.l2b.pl-l2b.pl-cx { display:flex; flex-wrap:wrap; align-items:baseline; }
+.l2.pl-cx .clq, .l2.pl-cx .xr { white-space:nowrap; }
+.l2.pl-cx .xr.wr .xd { display:none; }
+.l2.pl-cx .xr.wr { flex:0 0 100%; }
+
+/* [JOURNAL-CARD-SECTOR-DAYS-20261111] 종목명(업종) 은 말줄임 대신 줄바꿈 — 좁은 화면 잘림 0. 상태 배지는 다음 줄(.l2b). */
+.nm.sx { display:inline; white-space:normal; overflow:visible; text-overflow:clip; word-break:keep-all; overflow-wrap:anywhere; }
+.l2.l2b { margin-top:3px; }
+
+/* [JOURNAL-NAV-SECTOR-20261117-v2] 섹터 칩 — 대섹터(색 채움)·소섹터(옅게). 한 덩어리로 줄바꿈(좁은 화면에서는 종목명 아랫줄 맨 앞). */
+.secw { display:inline-block; white-space:nowrap; margin-left:5px; vertical-align:baseline; }
+.sec1 { display:inline-block; font-size:.68rem; font-weight:700; color:#fff; border-radius:5px; padding:1px 7px; line-height:1.4; }
+.sec2 { display:inline-block; font-size:.66rem; font-weight:500; color:var(--dim); border:1px solid var(--border); border-radius:5px;
+        padding:0 6px; margin-left:3px; line-height:1.4; }
+h1 .secw { margin-left:8px; }
+.gh { margin:12px 2px 2px; font-size:.85rem; font-weight:700; color:var(--accent); }
+
+/* [JOURNAL-CARD-LAYOUT-20261202] 우측 열: 가격+손익 % 한 줄(손익 % 축소) · 손절 칩 · 예측→확정+피벗 한 행 */
+.rt .prl { display:flex; align-items:baseline; justify-content:flex-end; gap:5px; white-space:nowrap; }
+.rt .prl .px { font-size:0.72rem; color:var(--dim); font-weight:400; }
+.rt .prl .pos, .rt .prl .neg, .rt .prl .dim { font-size:0.84rem; }
+.rt .ev.stp { font-size:0.64rem; color:#cbd0de; }
+.rt .ev.stp.na { color:#9ca3af; border-color:var(--border); background:#171a24; }
+.rt .evr { display:flex; justify-content:flex-end; align-items:center; gap:4px; margin-top:2px; flex-wrap:nowrap; }
+.rt .evr .ev { display:inline-block; margin:0; width:auto; font-size:0.64rem; }
+@media (max-width:520px) {
+  .rt .prl { gap:4px; }
+  .rt .prl .px { font-size:0.66rem; }
+  .rt .prl .pos, .rt .prl .neg, .rt .prl .dim { font-size:0.78rem; }
+  .rt .ev.stp { font-size:0.6rem; }
+  .rt .evr { gap:3px; }
+  .rt .evr .ev { font-size:0.58rem; padding:1px 4px; }
+}
+
+/* [JOURNAL-CARD-ENTRYPX-20261202] 진입가·청산가 — 줄 안에서 쪼개지지 않게 */
+.l2 .ep, .l2 .eh { white-space:nowrap; }
+@media (max-width:520px) { .l2:not(.l2b) { font-size:.62rem; gap:4px; } }   /* 390px 에서 진입일 줄을 한 줄에 맞추려 글자 축소(좌측 열 폭 ≈159px) */
+
+/* [JOURNAL-CARD-PRICELINE-20261202] 왼쪽 진입 줄(키우고 밝게·주수/진입가 굵게) · 오른쪽 가격 2행 */
+.l2.pl-in { font-size:.88rem; color:var(--text); gap:5px; }
+.l2.pl-in b { font-weight:700; color:var(--text); }
+.l2 .pe, .l2 .pe2 { white-space:nowrap; }
+.l2.pl-l2b { font-size:.74rem; }
+.rt .prl.pl2 { display:block; text-align:right; white-space:nowrap; }
+.rt .prl.pl2 .p1 { display:flex; justify-content:flex-end; align-items:baseline; gap:4px; }
+.rt .prl.pl2 .px { font-size:1.12rem; font-weight:700; color:var(--text); }
+.rt .prl.pl2 .dc { font-size:.8rem; font-weight:600; }
+.rt .prl.pl2 .up { color:var(--green); }
+.rt .prl.pl2 .dn { color:var(--red); }
+.rt .prl.pl2 .fl { color:var(--text); }
+.rt .prl.pl2 .p2 { font-size:.72rem; color:var(--dim); margin-top:1px; }
+.rt .prl.pl2 .p2 .pos, .rt .prl.pl2 .p2 .neg, .rt .prl.pl2 .p2 .dim { font-size:.84rem; }
+@media (max-width:520px) {                              /* 390px: 가독 하한(≈9.3px = .58rem) 안에서 줄바꿈 없이 들어가게 — 진입 줄 .62rem·2행 .58rem, 배지 축소 */
+  .l2.pl-in { font-size:.62rem; gap:3px; }
+  .l2.pl-l2b { font-size:.58rem; gap:2px; }
+  .l2.pl-in .badge, .l2.pl-l2b .badge { font-size:.58rem; padding:1px 4px; border-radius:4px; }
+  .l2.pl-l2b .pe2 { word-spacing:-1.5px; }
+  .rt .prl.pl2 .px { font-size:1rem; }
+  .rt .prl.pl2 .dc { font-size:.7rem; }
+  .rt .prl.pl2 .p2 { font-size:.66rem; }
+  .rt .prl.pl2 .p2 .pos, .rt .prl.pl2 .p2 .neg, .rt .prl.pl2 .p2 .dim { font-size:.78rem; }
+}
+
+/* [JOURNAL-CARD-ENTRYFONT-20261202-R3] 왼쪽 진입 줄 = 한 줄(진입일 + 주수 @ 진입가, nowrap), 390px 14px·안 들어가면 12px 하한까지 연속 축소·하한에서도 불가면 넘침 없는 크기. 오른쪽 현재가 15px·괄호 12px */
+.efw { container-type:inline-size; container-name:efw; }
+.l2.pl-in.pl-ef { white-space:nowrap; flex-wrap:nowrap; gap:.3em; font-size:.75rem; }
+.l2.pl-in.pl-ef .pe { flex:0 0 auto; white-space:nowrap; }
+/* [R3A] 청산 카드 아랫줄 = 「→ 날짜 @ 가격」「· N일」 두 그룹 각각 nowrap, 그룹 사이에서만 줄바꿈 가능 */
+.l2.l2b.pl-l2b.pl-cl { flex-wrap:nowrap; align-items:flex-start; }
+.l2.pl-l2b .pe2.cl { white-space:normal; min-width:0; }
+.l2.pl-l2b .pe2.cl .clq { white-space:nowrap; }
+@media (max-width:520px) { .rt .prl.pl2 .px { font-size:.9375rem; } .rt .prl.pl2 .dc { font-size:.75rem; } }
+@media (min-width:521px) { .rt .prl.pl2 .px { font-size:1.05rem; } .rt .prl.pl2 .dc { font-size:.84rem; } }
+/* 아랫줄 맨 앞에 시장 배지가 들어와 생기는 폭 부족을 글자 크기가 아니라 배지 안쪽 여백·간격으로 흡수(글자 크기 현행 유지) */
+@media (max-width:520px) { .l2.pl-l2b.pl-lead { gap:1px; } .l2.pl-l2b.pl-lead .badge { padding:1px 2px; } }
+@media (min-width:521px) { .l2.pl-l2b.pl-lead { gap:3px; } .l2.pl-l2b.pl-lead .badge { padding:2px 4px; } }
+
+@media (max-width:375px){.l2.pl-in.pl-ef[data-ew="87"]{font-size:0.75rem;font-size:min(0.875rem,max(0.75rem,calc(100cqw / 11.799)))}@container efw (max-width:8.849rem){.l2.pl-in.pl-ef[data-ew="87"]{flex-direction:column;align-items:flex-start;gap:0;font-size:min(0.875rem,max(0.75rem,calc(100cqw / (var(--e2) * 0.13562))))}}}
+@media (min-width:376px) and (max-width:520px){.l2.pl-in.pl-ef[data-ew="87"]{font-size:0.75rem;font-size:min(0.875rem,max(0.75rem,calc(100cqw / 11.527)))}@container efw (max-width:8.645rem){.l2.pl-in.pl-ef[data-ew="87"]{flex-direction:column;align-items:flex-start;gap:0;font-size:min(0.875rem,max(0.75rem,calc(100cqw / (var(--e2) * 0.13250))))}}}
+@media (min-width:521px) and (max-width:800px){.l2.pl-in.pl-ef[data-ew="87"]{font-size:0.84rem;font-size:min(0.98rem,max(0.84rem,calc(100cqw / 11.527)))}@container efw (max-width:9.682rem){.l2.pl-in.pl-ef[data-ew="87"]{flex-direction:column;align-items:flex-start;gap:0;font-size:min(0.98rem,max(0.84rem,calc(100cqw / (var(--e2) * 0.13250))))}}}
+@media (min-width:801px){.l2.pl-in.pl-ef[data-ew="87"]{font-size:0.84rem;font-size:min(0.98rem,max(0.84rem,calc(100cqw / 11.256)))}@container efw (max-width:9.454rem){.l2.pl-in.pl-ef[data-ew="87"]{flex-direction:column;align-items:flex-start;gap:0;font-size:min(0.98rem,max(0.84rem,calc(100cqw / (var(--e2) * 0.12937))))}}}
+</style></head>
+<body data-mk="US">
+<h1>📓 매매일지 · 2027-01<span class="upd" data-jp-upd>갱신 01-01 05:55</span></h1>
+<div class="dim">진입월 기준 월별 기록</div>
+<div class="nav"><a class="nv" href="index.html">거래 기록</a><select class="nvsel on" onchange="if(this.value)location.href=this.value"><option value="">월별 거래 ▾</option><option value="month-2027-01.html" selected>2027.01</option><option value="month-2026-12.html">2026.12</option><option value="month-2026-11.html">2026.11</option><option value="month-2026-10.html">2026.10</option><option value="month-2026-09.html">2026.09</option><option value="month-2026-08.html">2026.08</option><option value="month-2026-07.html">2026.07</option></select><a class="nv" href="rebuy.html">재매수 대상 (0)</a><a class="nv" href="history.html">시스템 히스토리</a></div><div class="mk-sw"><button class="on" data-mk="US" onclick="setMk('US')">🇺🇸 미장</button><button data-mk="KR" onclick="setMk('KR')">🇰🇷 국장</button></div><section class="hdr mk-pane bosum" data-mk="US" data-bos="{&quot;p&quot;:40000.0,&quot;o&quot;:-4483.9,&quot;r&quot;:-1890.62,&quot;dc&quot;:14.61,&quot;h&quot;:{&quot;CON&quot;:[47.0,41.8027,45.24,45.84,0.0,0.0],&quot;REPL&quot;:[108.0,18.4123,23.23,22.85,0.0,0.0],&quot;XERS&quot;:[144.0,13.8343,21.0,20.81,0.0,0.0],&quot;GRDN&quot;:[41.0,48.31,49.87,50.94,0.0,0.0],&quot;AMPL&quot;:[109.0,18.26,19.54,19.54,0.0,0.0],&quot;BB&quot;:[184.0,10.8585,14.255,14.46,0.0,0.0]},&quot;sd&quot;:&quot;20261231&quot;,&quot;reg&quot;:true}"><div class="ht">돌파매매 계좌 · 미장 <span class="dim"><span data-bs="basis">현재가 기준 05:50</span></span></div><div class="hcard"><div class="hk">계좌 수익률</div><div class="hv"><b class="hb neg" data-bs="pct">-9.54%</b><span class="ha neg" data-bs="pnl">-$3,817.75</span></div><div class="hs dim">투입원금 $40,000.00 대비</div></div><div class="hcard"><div class="hk">보유 종목 수익률</div><div class="hv"><b class="hb pos" data-bs="holdret">+21.34%</b><span class="ha pos" data-bs="unreal">+$2,542.16</span></div><div class="hs dim">6종 · 원가 <span data-bs="holdcost">$11,914.41</span> 대비</div><div class="hs today">오늘 <span class="neg" data-bs="today">-$41.39 (-0.29%)</span></div></div><details class="hfold"><summary>계좌 수익률 구성 보기</summary><div class="bs-rows"><div class="bs-r"><span class="bs-k">이관 전 손실<i>기초 잔액 · 11-06까지</i></span><span class="neg">-$4,483.90</span></div><div class="bs-r"><span class="bs-k">이관 후 실현<i>11-06 이관 이후 · 청산 31건 4승 27패</i></span><span class="neg" data-bs="real">-$1,890.62</span></div><div class="bs-r"><span class="bs-k">배당·비용</span><span class="pos">+$14.61</span></div><div class="bs-r"><span class="bs-k">보유 미실현<i>6종</i></span><span class="pos" data-bs="unreal2">+$2,542.16</span></div></div></details><details class="hfold hperf"><summary>운용 구간별 성적 보기</summary><div class="card eras mk-pane" data-mk="US"><div class="ph">운용 구간별 성적 <span class="dim">(미장 · 진입 시각 기준 · 체결가 기준·수수료 제외)</span></div><div class="erow" data-era="proto"><div class="er1"><i class="ed" style="background:#8b90a3"></i><b>프로토타입</b><span class="dim">~26.09.07</span></div><div class="er2"><span>청산 78건</span><span>26승 52패</span><span>승률 33%</span><span>보유 0건</span><span class="dim">리밸런싱 개설 4건 포함</span></div><div class="er3"><span>실현 <span class="neg">-$775.85</span></span><span>거래당 평균 <span class="neg">-0.86%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow" data-era="toss"><div class="er1"><i class="ed" style="background:#60a5fa"></i><b>토스 운용</b><span class="dim">26.09.07~26.11.09</span></div><div class="er2"><span>청산 67건</span><span>17승 50패</span><span>승률 25%</span><span>보유 3건</span><span class="dim">오너 청산 6건 포함</span></div><div class="er3"><span>실현 <span class="neg">-$3,970.56</span></span><span>거래당 평균 <span class="neg">-3.11%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow" data-era="meritz"><div class="er1"><i class="ed" style="background:#a78bfa"></i><b>메리츠 이관 후</b><span class="dim">26.11.09~26.11.15</span></div><div class="er2"><span>청산 9건</span><span>0승 9패</span><span>승률 0%</span><span>보유 1건</span></div><div class="er3"><span>실현 <span class="neg">-$433.82</span></span><span>거래당 평균 <span class="neg">-2.49%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow" data-era="ai_eval"><div class="er1"><i class="ed" style="background:#4ade80"></i><b>AI 평가 도입 후</b><span class="dim">26.11.15~현재</span></div><div class="er2"><span>청산 12건</span><span>2승 10패</span><span>승률 17%</span><span>보유 4건</span></div><div class="er3"><span>실현 <span class="neg">-$765.12</span></span><span>거래당 평균 <span class="neg">-3.21%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow tot" data-era="ALL"><div class="er1"><b>전체 합계</b><span class="dim">프로토타입 포함 — 「전체」 칩 기준</span></div><div class="er2"><span>청산 166건</span><span>45승 121패</span><span>승률 27%</span><span>보유 8건</span><span class="dim">오너 청산 6건 포함 · 리밸런싱 개설 4건 포함</span></div><div class="er3"><span>실현 <span class="neg">-$5,945.35</span></span><span>거래당 평균 <span class="neg">-2.03%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="dim" style="font-size:.7rem;margin-top:6px">구간 = 거래를 진입한 시각이 속한 운용 구간(경계 전에 진입해 뒤에 청산한 거래는 앞 구간). 승·패는 거래 단위 실현 손익 부호, 미청산은 승패에 넣지 않고 「보유」로 따로 셉니다.</div></div></details><div class="hnet dim">순자산 <span data-bs="net">$36,182.25</span></div></section><section class="hdr mk-pane" data-mk="KR"><div class="ht">돌파매매 계좌 · 국장 <span class="dim">마지막 정규장 종가 기준</span> <span class="pause">신규 진입 정지 중 (11-04~)</span></div><div class="hcard"><div class="hk">계좌 수익률</div><div class="hv"><b class="hb neg" data-bs="">-18.90%</b><span class="ha neg" data-bs="">-7,558,062원</span></div><div class="hs dim">투입원금 4,000만 원 대비</div></div><div class="hcard"><div class="hk">보유 종목 수익률</div><div class="hv"><b class="hb dim" data-bs="">보유 없음</b><span class="ha " data-bs=""></span></div><div class="hs dim"></div></div><details class="hfold"><summary>계좌 수익률 구성 보기</summary><div class="bs-rows"><div class="bs-r"><span class="bs-k">실현<i>청산 116건 22승 94패 · 26.07.07~26.11.05 · 오너 청산 3건 포함</i></span><span class="neg">-7,558,062원</span></div><div class="bs-r"><span class="bs-k">배당·비용<i>일지에 기록 없음 · 체결가 기준(수수료·세금 제외)</i></span><span class="dim">—</span></div><div class="bs-r"><span class="bs-k">보유 미실현<i>0종</i></span><span class="pos">+0원</span></div></div></details><details class="hfold hperf"><summary>운용 구간별 성적 보기</summary><div class="card eras mk-pane" data-mk="KR"><div class="ph">운용 구간별 성적 <span class="dim">(국장 · 진입 시각 기준 · 체결가 기준·수수료 제외)</span></div><div class="erow" data-era="proto"><div class="er1"><i class="ed" style="background:#8b90a3"></i><b>프로토타입</b><span class="dim">~26.09.07</span></div><div class="er2"><span>청산 73건</span><span>12승 61패</span><span>승률 16%</span><span>보유 0건</span></div><div class="er3"><span>실현 <span class="neg">-5,436,247원</span></span><span>거래당 평균 <span class="neg">-2.06%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow" data-era="toss"><div class="er1"><i class="ed" style="background:#60a5fa"></i><b>토스 운용</b><span class="dim">26.09.07~현재</span></div><div class="er2"><span>청산 43건</span><span>10승 33패</span><span>승률 23%</span><span>보유 0건</span><span class="dim">오너 청산 3건 포함</span></div><div class="er3"><span>실현 <span class="neg">-2,121,815원</span></span><span>거래당 평균 <span class="neg">-2.60%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="erow tot" data-era="ALL"><div class="er1"><b>전체 합계</b><span class="dim">프로토타입 포함 — 「전체」 칩 기준</span></div><div class="er2"><span>청산 116건</span><span>22승 94패</span><span>승률 19%</span><span>보유 0건</span><span class="dim">오너 청산 3건 포함</span></div><div class="er3"><span>실현 <span class="neg">-7,558,062원</span></span><span>거래당 평균 <span class="neg">-2.26%</span><i class="dim"> (매수 원가 대비)</i></span></div></div><div class="dim" style="font-size:.7rem;margin-top:6px">구간 = 거래를 진입한 시각이 속한 운용 구간(경계 전에 진입해 뒤에 청산한 거래는 앞 구간). 승·패는 거래 단위 실현 손익 부호, 미청산은 승패에 넣지 않고 「보유」로 따로 셉니다.</div></div></details></section><div class="mk-pane mperf" data-mk="US" data-era="ALL"><div class="card perf"><div class="ph">2027-01 진입 거래 성적<span class="dim"> (전체 · 미장)</span></div><div class="prow"><span class="pl">보유 1건</span><span class="pl">청산 0건</span><span class="pl">0승 0패</span><span class="pl">청산 실적 없음</span></div><div class="prow"><span class="pl">실현 <span class="pos">+$0.00</span></span><span class="pl">보유 평가 <span class="neg">-$12.54</span></span></div><div class="prow"><span class="pl">거래당 평균 —<i class="dim"> (매수 원가 대비)</i></span></div></div></div><div class="mk-pane mperf" data-mk="US" data-era="proto" style="display:none"><div class="card perf"><div class="ph">2027-01 진입 거래 성적<span class="dim"> (프로토타입 · 미장)</span></div><div class="prow dim">해당 거래 없음</div></div></div><div class="mk-pane mperf" data-mk="US" data-era="toss" style="display:none"><div class="card perf"><div class="ph">2027-01 진입 거래 성적<span class="dim"> (토스 운용 · 미장)</span></div><div class="prow dim">해당 거래 없음</div></div></div><div class="mk-pane mperf" data-mk="US" data-era="meritz" style="display:none"><div class="card perf"><div class="ph">2027-01 진입 거래 성적<span class="dim"> (메리츠 이관 후 · 미장)</span></div><div class="prow dim">해당 거래 없음</div></div></div><div class="mk-pane mperf" data-mk="US" data-era="ai_eval" style="display:none"><div class="card perf"><div class="ph">2027-01 진입 거래 성적<span class="dim"> (AI 평가 도입 후 · 미장)</span></div><div class="prow"><span class="pl">보유 1건</span><span class="pl">청산 0건</span><span class="pl">0승 0패</span><span class="pl">청산 실적 없음</span></div><div class="prow"><span class="pl">실현 <span class="pos">+$0.00</span></span><span class="pl">보유 평가 <span class="neg">-$12.54</span></span></div><div class="prow"><span class="pl">거래당 평균 —<i class="dim"> (매수 원가 대비)</i></span></div></div></div><div class="mk-pane mperf" data-mk="KR" data-era="ALL"><div class="card perf"><div class="ph">2027-01 진입 거래 성적<span class="dim"> (전체 · 국장)</span></div><div class="prow dim">해당 거래 없음</div></div></div><div class="mk-pane mperf" data-mk="KR" data-era="proto" style="display:none"><div class="card perf"><div class="ph">2027-01 진입 거래 성적<span class="dim"> (프로토타입 · 국장)</span></div><div class="prow dim">해당 거래 없음</div></div></div><div class="mk-pane mperf" data-mk="KR" data-era="toss" style="display:none"><div class="card perf"><div class="ph">2027-01 진입 거래 성적<span class="dim"> (토스 운용 · 국장)</span></div><div class="prow dim">해당 거래 없음</div></div></div><div class="eodl"><div class="dim mk-pane" data-mk="US">예측/확정 중앙 (이번 달): 표본 없음</div><div class="dim mk-pane" data-mk="KR">예측/확정 중앙 (이번 달): 표본 없음</div></div><div class="fbar">
+ <div class="frow"><span class="flab">구간</span>
+  <button class="on" data-ec="ALL" onclick="setf('era','ALL',this);erasel()">전체<span class="cn"></span></button><button data-ec="proto" data-emk="US,KR" onclick="setf('era','proto',this);erasel()"><i class="ed" style="background:#8b90a3"></i>프로토타입<span class="cn"></span></button><button data-ec="toss" data-emk="US,KR" onclick="setf('era','toss',this);erasel()"><i class="ed" style="background:#60a5fa"></i>토스 운용<span class="cn"></span></button><button data-ec="meritz" data-emk="US" onclick="setf('era','meritz',this);erasel()"><i class="ed" style="background:#a78bfa"></i>메리츠 이관 후<span class="cn"></span></button><button data-ec="ai_eval" data-emk="US" onclick="setf('era','ai_eval',this);erasel()"><i class="ed" style="background:#4ade80"></i>AI 평가 도입 후<span class="cn"></span></button></div>
+ <div class="frow"><span class="flab">상태</span>
+  <button class="on" data-sv="ALL" onclick="setf('st','ALL',this)">전체<span class="cn"></span></button><button data-sv="open" onclick="setf('st','open',this)">보유중<span class="cn"></span></button><button data-sv="closed" onclick="setf('st','closed',this)">청산<span class="cn"></span></button><button data-sv="win" onclick="setf('st','win',this)">수익청산<span class="cn"></span></button><button data-sv="loss" onclick="setf('st','loss',this)">손실청산<span class="cn"></span></button></div>
+ <div class="frow"><span class="flab">AI</span>
+  <button class="on" onclick="setf('ai','ALL',this)">전체</button>
+  <button onclick="setf('ai','매수 대상',this)">대상</button>
+  <button onclick="setf('ai','매수 고려',this)">고려</button>
+  <button onclick="setf('ai','매수 가능',this)">가능</button>
+  <button onclick="setf('ai','관망',this)">관망</button>
+  <button onclick="setf('ai','회피',this)">회피</button></div>
+ <div class="frow"><span class="flab">정렬</span>
+  <button class="on" data-lab="매수일" onclick="setsort('date',this)">매수일 ↓</button>
+  <button data-lab="수익률" onclick="setsort('ret',this)">수익률</button>
+  <button data-lab="RS" onclick="setsort('rs',this)">RS</button>
+  <button data-lab="예측량" onclick="setsort('pred',this)">예측량</button>
+  <button data-lab="확정량" onclick="setsort('conf',this)">확정량</button>
+  <button data-lab="피벗%" onclick="setsort('pivot',this)">피벗%</button>
+  <button data-lab="매출감속" onclick="setsort('rev',this)">매출감속</button>
+  <button data-lab="COMP" onclick="setsort('comp',this)">COMP</button></div>
+</div>
+<div class="list" id="list"><div class="tr" data-mkt="US" data-st="open" data-ai="NA"
+ data-mon="2027-01" data-era="ai_eval"
+ data-date="2027-01-01T05:55:12.929226+09:00" data-ret="-0.58443555828975"
+ data-rs="-1"
+ data-rvol="-1"
+ data-pred="-1"
+ data-conf="-1"
+ data-rev="1"
+ data-pivot="-9999"
+ data-comp="62.7" data-sec="it">
+ <div class="hd">
+  <div class="hl">
+   <div class="l1"><a href="stocks/GCT_20270101.html"><span class="tk">GCT</span></a>
+     <span class="nm sx">기가클라우드 테크놀로지</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(인프라SW)</span></span><i class="ed" style="background:#4ade80" title="AI 평가 도입 후"></i></div>
+   <div class="efw"><div class="l2 pl-in pl-ef" data-ew="87" style="--e2:56">27.01.01 <span class="pe" title="매수 주수 = 그 사이클의 매수 체결 수량 합계(부분 매도가 있어도 불변) @ 진입가 = 손익 % 계산에 쓰는 평단(장부 매수 가중평균)"><b>33주</b> @ <b>$65.02</b></span></div></div>
+   <div class="l2 l2b pl-l2b pl-lead"><span class="badge us">US</span><span class="badge open">보유중</span> <span class="pe2">0일 보유</span></div>
+  </div>
+  <div class="rt"><div class="prl pl2" data-jp-tk="GCT" data-jp-m="US" data-jp-sd="20261231"><div class="p1"><span class="px up" title="현재가 — 손익 % 계산에 쓴 가격">$64.64</span><span class="dc up" title="당일 등락률 = 정규장 중 현재가 64.64 ÷ 직전 정규장(2026-12-30) 확정 종가 61.81 − 1 (차트 확정 봉 자료)">(↑+4.58%)</span></div><div class="p2"><span class="lb">진입가 대비</span> <span class="neg">-0.58%</span></div></div><span class="ev stp na" title="엔진 상태 파일에서 읽지 못함 — trailing_stop 값 없음">손절 확인 불가</span><div class="evr"><span class="ev" title="예측 EOD 배수 → D+1 확정 EOD 배수 (B2 예측기 v1.2)">예측 — → 확정 —</span><span class="ev na" title="진입 기록 미보유">피벗 —</span></div></div>
+ </div>
+ <div class="l3"><span class="dim" style="font-size:.72rem">RS —</span><span class="chip" title="리포트 2026-12-29 기준"><i></i><em>수축깊이</em> <b>10.9%</b></span></div>
+ <div class="l4"><span class="chip"><i></i><em>Stage</em> <b>Stage2 (1.40yr, B1)</b></span><span class="chip" title="원전 COMP 100점 · 최신 관찰값(20261230) — 진입 시점 값 아님 · 판정 무영향"><i style="background:#1E3A8A"></i><em>COMP</em> <b>62.7</b></span><span class="chip"><i style="background:#4ade80"></i><em>매출 감속</em> <b>X</b></span></div>
+</div></div>
+<div class="nores" id="nores" style="display:none">조건에 맞는 거래가 없습니다.</div>
+<div class="dim" style="font-size:0.7rem;margin-top:12px">
+VCP 패턴·수축깊이·거래량·Stage = 관찰 태그 (매매 판정 무관) · RS·AI = 진입 시점 기록값<br>
+수축깊이는 진입일 이전 최신 리포트값(툴팁에 출처) — 값이 없으면 항목을 생략합니다.
+매출 감속 O = 매출 성장 감속 전환 관찰 태그이며 역성장이 아닙니다(성장 지속 중 속도 감소). NA = 산출 불가(칩에 마우스를 올리면 사유) — 정상(X)과 구별해 표기합니다.<br>
+예측→확정 = B2 예측기(v1.2) EOD 배수, 문턱 KR≥1.4 / US≥1.6(US 이번
+배선 무접촉 — 등재만). 예측 —=진입 기록 미보유(9/4 이전 등) · 확정 —=D+1 미도달 또는 미청산.<br>
+예측·확정배수는 2026-09-04 이전 진입분의 경우 당시 기록된 상대거래량으로 소급 산출한 값.</div>
+<div class="footer">MacTrader auto-journal</div>
+<script>
+const S={mkt:'US',era:'ALL',st:'ALL',ai:'ALL',mon:'ALL',sec:'ALL',sort:'date',dir:-1};  // dir -1=내림차순 / 1=오름차순
+function setf(g,v,el){S[g]=v;
+  el.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on'); apply();}
+// 같은 정렬 버튼 재클릭 = 방향 토글 / 다른 버튼 = 내림차순부터
+function setsort(v,el){
+  if(S.sort===v){ S.dir=-S.dir; } else { S.sort=v; S.dir=-1; }
+  el.parentNode.querySelectorAll('button').forEach(b=>{
+    b.classList.remove('on');
+    b.textContent=b.dataset.lab;
+  });
+  el.classList.add('on');
+  el.textContent=el.dataset.lab+(S.dir<0?' ↓':' ↑');
+  apply();
+}
+function apply(){
+  const L=document.getElementById('list'); if(!L) return;
+  const cs=[...L.querySelectorAll('.tr')];
+  let n=0;
+  cs.forEach(c=>{
+    const ok=(S.mkt==='ALL'||c.dataset.mkt===S.mkt)
+          && stok(c)
+          && (S.ai==='ALL'||c.dataset.ai===S.ai)
+          && (S.era==='ALL'?!(window.JERA_HIDE&&c.dataset.era==='proto'):c.dataset.era===S.era)
+          && (S.mon==='ALL'||c.dataset.mon===S.mon)
+          && (S.sec==='ALL'||(c.dataset.sec||'unknown')===S.sec);
+    c.classList.toggle('hide',!ok); if(ok) n++;
+  });
+  const num={date:false,ret:true,rs:true,rvol:true,pred:true,conf:true,pivot:true,rev:true,comp:true}[S.sort];
+  const key={date:c=>c.dataset.date,ret:c=>parseFloat(c.dataset.ret),
+             rs:c=>parseFloat(c.dataset.rs),
+             rvol:c=>parseFloat(c.dataset.rvol),
+             pred:c=>parseFloat(c.dataset.pred),
+             conf:c=>parseFloat(c.dataset.conf),
+             pivot:c=>parseFloat(c.dataset.pivot),
+             rev:c=>parseFloat(c.dataset.rev),
+             comp:c=>parseFloat(c.dataset.comp)}[S.sort];
+  cs.sort((a,b)=>{const x=key(a),y=key(b);
+    const r = num ? (x-y) : (x<y?-1:x>y?1:0);
+    return S.dir<0 ? -r : r;});
+  cs.forEach(c=>L.appendChild(c));
+  if(window.secnt)secnt();
+  if(window.stcnt)stcnt();
+  if(window.xrfix)xrfix();
+  const nr=document.getElementById('nores'); if(nr) nr.style.display = n?'none':'block';
+}
+
+function stok(c){var s=S.st;if(s==='ALL')return true;var d=c.dataset;if(s==='closed')return d.st==='closed';if(s==='win'||s==='loss')return d.wl===s;return d.st===s;}
+function stcnt(){if(window.LZP)return;var c={ALL:0,open:0,closed:0,win:0,loss:0};document.querySelectorAll('#list .tr').forEach(function(x){if(x.dataset.mkt!==S.mkt)return;var k=x.dataset.era;
+  if(S.era==='ALL'){if(window.JERA_HIDE&&k==='proto')return;}else if(k!==S.era)return;c.ALL++;c[x.dataset.st]++;if(x.dataset.wl==='win')c.win++;else if(x.dataset.wl==='loss')c.loss++;});
+  document.querySelectorAll('.fbar [data-sv]').forEach(function(b){var s=b.querySelector('.cn');if(s)s.textContent=' '+(c[b.getAttribute('data-sv')]||0);});}
+function xrfix(){var xs=[].slice.call(document.querySelectorAll('#list .xr'));xs.forEach(function(x){x.classList.remove('wr');});
+  var w=xs.filter(function(x){var p=x.previousElementSibling;return p&&x.offsetParent!==null&&x.offsetTop>p.offsetTop+2;});w.forEach(function(x){x.classList.add('wr');});}
+window.addEventListener('resize',function(){if(window.xrfix)xrfix();});
+
+window.JERA_HIDE=false;
+function erachips(){document.querySelectorAll('.fbar [data-emk]').forEach(function(b){b.style.display=(b.getAttribute('data-emk').split(',').indexOf(S.mkt)>=0)?'':'none';});
+  if(S.era!=='ALL'){var cur=document.querySelector('.fbar [data-ec="'+S.era+'"]');if(!cur||cur.style.display==='none'){var all=document.querySelector('.fbar [data-ec="ALL"]');if(all){setf('era','ALL',all);}else{S.era='ALL';}}}}
+function erasel(){erachips();document.querySelectorAll('.mperf').forEach(x=>{x.style.display=(x.dataset.era===S.era)?'':'none';});
+  document.querySelectorAll('.erow').forEach(r=>r.classList.toggle('sel',S.era!=='ALL'&&r.dataset.era===S.era));
+  if(window.LZP)return;var c={ALL:0};document.querySelectorAll('#list .tr').forEach(function(x){if(x.dataset.mkt!==S.mkt)return;var k=x.dataset.era;c[k]=(c[k]||0)+1;if(!(window.JERA_HIDE&&k==='proto'))c.ALL++;});
+  document.querySelectorAll('.fbar [data-ec]').forEach(function(b){var s=b.querySelector('.cn');if(s)s.textContent=' '+(c[b.getAttribute('data-ec')]||0);});}
+function secnt(){if(window.LZP)return;var c={ALL:0};document.querySelectorAll('#list .tr').forEach(function(x){if(x.dataset.mkt!==S.mkt)return;
+  if(!stok(x))return;if(S.ai!=='ALL'&&x.dataset.ai!==S.ai)return;if(S.mon!=='ALL'&&x.dataset.mon!==S.mon)return;
+  var k=x.dataset.era;if(S.era==='ALL'){if(window.JERA_HIDE&&k==='proto')return;}else if(k!==S.era)return;
+  var g=x.dataset.sec||'unknown';c[g]=(c[g]||0)+1;c.ALL++;});
+  document.querySelectorAll('.fbar [data-sc]').forEach(function(b){b.textContent=b.textContent.replace(/\d+$/,String(c[b.getAttribute('data-sc')]||0));});}
+function setMk(m){document.body.setAttribute('data-mk',m);try{localStorage.setItem('jmk',m);}catch(e){}
+  document.querySelectorAll('.mk-sw button').forEach(b=>b.classList.toggle('on',b.dataset.mk===m));
+  S.mkt=m; apply(); erasel();}
+(function(){var m='US';try{var v=localStorage.getItem('jmk');if(v==='KR'||v==='US')m=v;}catch(e){} var h=(location.hash||'').toUpperCase();if(h==='#KR'||h==='#US')m=h.slice(1); setMk(m); erasel();})();
+</script>
+<script src="jlive.v1.js?v=ef07ffc5" data-cfg='{"u":"https://jochan85-bot.github.io/mt-jpx-3016e9/p.json","price":1,"chart":0,"built":"2027-01-01T05:55:52+09:00","lag":25}' defer></script>
+</body></html>
