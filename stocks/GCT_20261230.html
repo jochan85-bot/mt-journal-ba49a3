@@ -126,11 +126,16 @@ a:hover { text-decoration:underline; }
         padding:0 6px; margin-left:3px; line-height:1.4; }
 h1 .secw { margin-left:8px; }
 .gh { margin:12px 2px 2px; font-size:.85rem; font-weight:700; color:var(--accent); }
+
+.badge.rb { background:rgba(167,139,250,0.16); color:#c4b5fd; margin-left:4px; }
+.rbl { font-size:.72rem; color:var(--dim); margin-top:3px; }
+.rbl a { color:var(--dim); text-decoration:underline; text-decoration-color:#3a3f55; white-space:nowrap; }
+.rbh { width:100%; border-collapse:collapse; margin:6px 0 2px; } .rbh td { padding:7px 4px; font-size:.82rem; border-bottom:1px solid var(--border); vertical-align:top; } .rbh tr.cur td { background:rgba(167,139,250,0.08); } .rbh .n { color:#c4b5fd; font-weight:700; white-space:nowrap; } .rbh .r { text-align:right; white-space:nowrap; } .rbh .n ~ td a { white-space:nowrap; }
 </style></head>
 <body>
 <div class="dim"><a href="../index.html">← 매매일지</a></div>
 <h1>GCT <span class="dim" style="font-size:1rem">기가클라우드 테크놀로지</span><span class="secw"><span class="sec1" style="background:#1D4ED8" title="섹터">IT(인프라SW)</span></span></h1>
-<div><span class="badge closed">청산 완료</span> <span class="badge us">US</span> <span style="font-size:0.8rem;padding:2px 6px;border-radius:4px;background:#1E293B;color:#94A3B8">Stage2 (1.40yr, B1)</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록">📔 청산 전 마지막 점검 2026-12-30 · 보유</span></div>
+<div><span class="badge closed">청산 완료</span> <span class="badge us">US</span> <span class="badge rb">재매수 · 2번째 매수</span> <span style="font-size:0.8rem;padding:2px 6px;border-radius:4px;background:#1E293B;color:#94A3B8">Stage2 (1.40yr, B1)</span> <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.75rem;font-weight:600;background:rgba(74,222,128,0.15);color:#4ade80" title="보유 종목 경과 기록">📔 청산 전 마지막 점검 2026-12-30 · 보유</span></div>
 
 <div class="card">
 평균 매수가 <b>$64.40</b> <span class="dim" title="브로커 이동평균 기준 [U56-CORRECT-20260922 §4-4]">· 브로커 평단 <b>$64.40</b></span> <span class="dim" title="1건 매도 정정값 합계">· 실현(브로커) <b>-$81.47</b></span>
@@ -142,7 +147,18 @@ h1 .secw { margin-left:8px; }
 <div class="dim">2026-12-30 진입 → 2026-12-31 청산</div>
 </div>
 
-<div class="mtc-slot" data-mtc-market="US" data-mtc-ticker="GCT" data-mtc-markers="[{&quot;date&quot;:&quot;2026-12-29&quot;,&quot;side&quot;:&quot;buy&quot;,&quot;price&quot;:64.4},{&quot;date&quot;:&quot;2026-12-30&quot;,&quot;side&quot;:&quot;sell&quot;,&quot;price&quot;:61.93}]" data-mtc-focus="{&quot;from&quot;:&quot;2026-09-28&quot;,&quot;to&quot;:&quot;2027-01-30&quot;}"></div>
+<div class="card">
+<b>이 종목 매수 이력</b> <span class="dim">(처음 매수부터 이어 보기)</span>
+<table class="rbh">
+<tr><td class="n">① 첫 매수</td><td>26.10.15 <b>$58.57</b> → 12.29 <b>$63.17</b><div class="dim">50일 보유 · 이평선 이탈(수익 확정 뒤) · <a href="GCT_20261015.html">일지 보기</a></div></td><td class="r"><span class="pos">+7.84%</span><div class="dim">+$151.61</div></td></tr>
+<tr class="cur"><td class="n">② 재매수</td><td>26.12.30 <b>$64.40</b> → 12.31 <b>$61.93</b><div class="dim">1일 보유 · 이평선 이탈 · 지금 보고 있는 매수</div></td><td class="r"><span class="neg">-3.83%</span><div class="dim">-$81.47</div></td></tr>
+<tr><td class="n">③ 재매수</td><td>27.01.01 <b>$65.02</b> → 보유중<div class="dim"><a href="GCT_20270101.html">일지 보기</a></div></td><td class="r"><span data-jp-ret="GCT"><span class="neg">-0.52%</span></span><div class="dim">평가 <span class="neg" data-jp-upl="GCT" data-jp-q="33" data-jp-e="65.020000">-$11.22</span></div></td></tr>
+</table>
+<div class="dim">처음 매수부터 합계: 실현 <b class="pos">+$70.14</b> · 보유분 평가 <span class="neg" data-jp-upl="GCT" data-jp-q="33" data-jp-e="65.020000">-$11.22</span></div>
+<div class="dim" style="font-size:.72rem"><span data-jp-asof>보유분 평가 = 01-02 17:28 생성 시점 가격</span></div>
+</div>
+
+<div class="mtc-slot" data-mtc-market="US" data-mtc-ticker="GCT" data-mtc-markers="[{&quot;date&quot;:&quot;2026-10-15&quot;,&quot;side&quot;:&quot;buy&quot;,&quot;price&quot;:58.57},{&quot;date&quot;:&quot;2026-12-28&quot;,&quot;side&quot;:&quot;sell&quot;,&quot;price&quot;:63.17},{&quot;date&quot;:&quot;2026-12-29&quot;,&quot;side&quot;:&quot;buy&quot;,&quot;price&quot;:64.4},{&quot;date&quot;:&quot;2026-12-30&quot;,&quot;side&quot;:&quot;sell&quot;,&quot;price&quot;:61.93},{&quot;date&quot;:&quot;2026-12-31&quot;,&quot;side&quot;:&quot;buy&quot;,&quot;price&quot;:65.02}]" data-mtc-focus="{&quot;from&quot;:&quot;2026-08-15&quot;,&quot;to&quot;:&quot;2027-01-30&quot;}"></div>
 <h2>거래 타임라인</h2>
 <div class="timeline"><div class="tl-item buy">
 <b>재매수</b> · 33주 @ $64.40
@@ -208,4 +224,5 @@ h1 .secw { margin-left:8px; }
   }catch(e){}
 })();
 </script>
+<script src="../jlive.v1.js?v=4872b813" data-cfg='{"u":"https://jochan85-bot.github.io/mt-jpx-3016e9/p.json","price":1,"chart":0,"built":"2027-01-02T17:28:35+09:00","lag":25}' defer></script>
 </body></html>

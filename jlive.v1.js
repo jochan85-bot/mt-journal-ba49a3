@@ -94,6 +94,14 @@
     }
     var bs = document.querySelectorAll('[data-jp-basis]');                       // 정기 재빌드 기준 「전기간 평균」 병기 — 덮어쓴 종목은 숨김
     for (i = 0; i < bs.length; i++) { it = p.items[bs[i].getAttribute('data-jp-basis')]; if (it && typeof it.r === 'number' && isFinite(it.r)) bs[i].hidden = true; }
+    var ups = document.querySelectorAll('[data-jp-upl]');                        // [BO-JOURNAL-REBUY-LINK-20270102] 이력 카드 「보유분 평가」 = 수량 × (현재가 − 진입 기준가)
+    for (i = 0; i < ups.length; i++) {
+      var u = ups[i], q = parseFloat(u.getAttribute('data-jp-q')), e0 = parseFloat(u.getAttribute('data-jp-e'));
+      it = p.items[u.getAttribute('data-jp-upl')];
+      if (!(it && it.p > 0 && q > 0 && e0 > 0)) continue;
+      var amt = Math.round(q * (it.p - e0) * 100) / 100;
+      u.textContent = fmtMoney(amt, true); u.classList.remove('pos', 'neg'); u.classList.add(amt >= 0 ? 'pos' : 'neg'); n++;
+    }
     if (n) stamp(p, n);
   }
 
